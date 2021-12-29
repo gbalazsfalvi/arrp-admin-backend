@@ -3,9 +3,6 @@
 
 <configuration>
 	<mappers>
-		<mapper class="com.arenim.project.translator.repository.project.ProjectDaoMapper"/>
-		<mapper class="com.arenim.project.translator.repository.project.ProjectDetailsKeyDaoMapper"/>
-		<mapper class="com.arenim.project.translator.repository.project.ProjectDetailsValueDaoMapper"/>
 		<mapper class="com.arenim.project.translator.repository.language.LanguageDaoMapper"/>
 		<mapper class="com.arenim.project.translator.repository.admin.AdminDaoMapper"/>
 		<mapper class="com.arenim.project.translator.repository.auth.AdminSessionDaoMapper"/>

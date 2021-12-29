@@ -1,11 +1,9 @@
 package com.arenim.project.translator.domain.admin;
 
-import com.arenim.project.translator.domain.project.ProjectDO;
 
 public class OwnedPermissionDO {
 	private Long projectId;
 	private Boolean owner;
-	private ProjectDO project;
 
 	public Long getProjectId() {
 		return projectId;
@@ -23,11 +21,4 @@ public class OwnedPermissionDO {
 		this.owner = owner;
 	}
 
-	public ProjectDO getProject() {
-		return project;
-	}
-
-	public void setProject(ProjectDO project) {
-		this.project = project;
-	}
 }

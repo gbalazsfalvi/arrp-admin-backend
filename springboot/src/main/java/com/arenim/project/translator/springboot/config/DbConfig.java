@@ -3,9 +3,6 @@ package com.arenim.project.translator.springboot.config;
 import com.arenim.project.translator.repository.admin.AdminDaoMapper;
 import com.arenim.project.translator.repository.auth.AdminSessionDaoMapper;
 import com.arenim.project.translator.repository.language.LanguageDaoMapper;
-import com.arenim.project.translator.repository.project.ProjectDaoMapper;
-import com.arenim.project.translator.repository.project.ProjectDetailsKeyDaoMapper;
-import com.arenim.project.translator.repository.project.ProjectDetailsValueDaoMapper;
 import org.apache.ibatis.session.SqlSessionFactory;
 import org.mybatis.spring.SqlSessionFactoryBean;
 import org.mybatis.spring.SqlSessionTemplate;
@@ -49,21 +46,6 @@ public class DbConfig {
 	@Bean(name = "translatorSqlSessionTemplate")
 	public SqlSessionTemplate sqlSessionTemplate(@Qualifier("translatorSqlSessionFactoryBean") SqlSessionFactory sqlSessionFactory) {
 		return new SqlSessionTemplate(sqlSessionFactory);
-	}
-
-	@Bean
-	public ProjectDaoMapper projectDaoMapper(@Qualifier("translatorSqlSessionTemplate") SqlSessionTemplate sqlSessionTemplate) {
-		return sqlSessionTemplate.getMapper(ProjectDaoMapper.class);
-	}
-
-	@Bean
-	public ProjectDetailsKeyDaoMapper projectDetailsDaoMapper(@Qualifier("translatorSqlSessionTemplate") SqlSessionTemplate sqlSessionTemplate) {
-		return sqlSessionTemplate.getMapper(ProjectDetailsKeyDaoMapper.class);
-	}
-
-	@Bean
-	public ProjectDetailsValueDaoMapper projectDetailsValueDaoMapper(@Qualifier("translatorSqlSessionTemplate") SqlSessionTemplate sqlSessionTemplate) {
-		return sqlSessionTemplate.getMapper(ProjectDetailsValueDaoMapper.class);
 	}
 
 	@Bean

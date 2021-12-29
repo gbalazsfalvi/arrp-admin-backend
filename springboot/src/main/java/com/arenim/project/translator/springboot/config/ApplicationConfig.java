@@ -11,24 +11,18 @@ import com.arenim.project.translator.domain.otp.DefaultOtpService;
 import com.arenim.project.translator.domain.otp.OtpConfigParameter;
 import com.arenim.project.translator.domain.otp.OtpService;
 import com.arenim.project.translator.domain.otp.RandomSource;
-import com.arenim.project.translator.domain.project.ProjectDao;
 import com.arenim.project.translator.repository.admin.AdminDaoImpl;
 import com.arenim.project.translator.repository.admin.AdminDaoMapper;
 import com.arenim.project.translator.repository.auth.AdminSessionDaoImpl;
 import com.arenim.project.translator.repository.auth.AdminSessionDaoMapper;
 import com.arenim.project.translator.repository.language.LanguageDaoImpl;
 import com.arenim.project.translator.repository.language.LanguageDaoMapper;
-import com.arenim.project.translator.repository.project.*;
 import com.arenim.project.translator.springboot.api.*;
 import com.arenim.project.translator.springboot.security.AdminAuthenticationManager;
 import com.arenim.project.translator.springboot.security.AdminAuthenticationManagerImpl;
 import com.arenim.project.translator.springboot.security.AdminSecurityManagerImpl;
 import com.arenim.project.translator.springboot.service.admin.AdminService;
 import com.arenim.project.translator.springboot.service.auth.AuthenticationService;
-import com.arenim.project.translator.springboot.service.clientapi.ClientApiService;
-import com.arenim.project.translator.springboot.service.language.LanguageService;
-import com.arenim.project.translator.springboot.service.project.ProjectService;
-import com.arenim.project.translator.springboot.service.projectdetails.ProjectDetailsService;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
 import org.springframework.security.web.AuthenticationEntryPoint;
@@ -67,20 +61,13 @@ public class ApplicationConfig {
 	}
 
 	// Services
-	@Bean
-	public ProjectApiDelegate projectApiDelegate(ProjectDao projectDao) {
-		return new ProjectService(projectDao);
-	}
 
 	@Bean
 	public AdminApiDelegate adminApiDelegate(AdminDao adminDao, AdminAuthenticationManager adminAuthenticationManager, AdminSecurityManager adminSecurityManager, SendAdminPassword sendAdminPassword) {
 		return new AdminService(adminDao, adminAuthenticationManager, adminSecurityManager, sendAdminPassword);
 	}
 
-	@Bean
-	public ProjectDetailsApiDelegate projectDetailsApiDelegate(ProjectDao projectDao, LanguageDao languageDao) {
-		return new ProjectDetailsService(projectDao, languageDao);
-	}
+
 
 	@Bean
 	public AuthApiDelegate authApiDelegate(AdminDao adminDao, SendAdminVerification sendAdminVerification) {
@@ -92,22 +79,11 @@ public class ApplicationConfig {
 		return new AdminAuthenticationManagerImpl();
 	}
 
-	@Bean
-	LanguageApiDelegate languageApiDelegate(LanguageDao languageDao) {
-		return new LanguageService(languageDao);
-	}
 
-	@Bean
-	ClientApiApiDelegate clientApiApiDelegate(ProjectDao projectDao, LanguageDao languageDao) {
-		return new ClientApiService(projectDao, languageDao);
-	}
+
 
 	// Dao's
-	@Bean
 
-	public ProjectDao projectDao(ProjectDaoMapper projectDaoMapper, ProjectDetailsKeyDaoMapper projectDetailsKeyDaoMapper, ProjectDetailsValueDaoMapper projectDetailsValueDaoMapper) {
-		return new ProjectDaoImpl(projectDaoMapper, projectDetailsKeyDaoMapper, projectDetailsValueDaoMapper);
-	}
 
 	@Bean
 	public LanguageDao languageDao(LanguageDaoMapper languageDaoMapper) {

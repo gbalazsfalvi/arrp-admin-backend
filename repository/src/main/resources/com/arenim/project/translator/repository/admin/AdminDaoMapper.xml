@@ -201,22 +201,9 @@
 	<resultMap id="permissionMap" type="com.arenim.project.translator.domain.admin.OwnedPermissionDO">
 		<id property="projectId" column="PROJECT_ID"/>
 		<result property="owner" column="OWNER"/>
-		<association property="project" resultMap="projectMap"/>
 	</resultMap>
 
-	<resultMap id="projectMap" type="com.arenim.project.translator.domain.project.ProjectDO">
-		<id property="id" column="ID"/>
-		<result property="name" column="NAME"/>
-		<result property="created" column="CREATED"/>
-		<result property="createdBy" column="CREATED_BY"/>
-		<result property="modified" column="MODIFIED"/>
-		<result property="modifiedBy" column="MODIFIED_BY"/>
-		<result property="totalTerms" column="TOTAL_TERMS"/>
-		<result property="totalTranslated" column="TOTAL_TRANSLATED"/>
-		<result property="totalRawTranslated" column="TOTAL_RAW_TRANSLATED"/>
-		<result property="totalStrings" column="TOTAL_STRINGS"/>
-		<collection property="languages" select="getLanguages" column="ID"/>
-	</resultMap>
+
 
 	<resultMap id="languageMap" type="com.arenim.project.translator.domain.language.LanguageDO">
 		<id property="id" column="ID"/>
