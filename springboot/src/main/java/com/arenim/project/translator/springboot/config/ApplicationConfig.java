@@ -85,10 +85,7 @@ public class ApplicationConfig {
 	// Dao's
 
 
-	@Bean
-	public LanguageDao languageDao(LanguageDaoMapper languageDaoMapper) {
-		return new LanguageDaoImpl(languageDaoMapper);
-	}
+
 
 	@Bean
 	public AdminDao adminDao(AdminDaoMapper adminDaoMapper, AdminSecurityManager adminSecurityManager) {
