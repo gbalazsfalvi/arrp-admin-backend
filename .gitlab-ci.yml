@@ -1,0 +1,20 @@
+image: maven:3.6-jdk-11
+
+stages:
+    #  - run-tests
+    - jib-build
+
+#run-tests:
+#  stage: run-tests
+#  script:
+#    - mvn test
+
+
+jib-build:
+    stage: jib-build
+    script:
+        - export NEXUS_AUTH=`echo $DOCKER_AUTH_CONFIG|awk '{print $7}'|sed -e 's/^"//' -e 's/"$//'|base64 -d|sed 's/:/\ /'`
+        - export NEXUS_USERNAME=`echo $NEXUS_AUTH|awk '{print $1}'`
+        - export NEXUS_PASSWORD=`echo $NEXUS_AUTH|awk '{print $2}'`
+        - mvn -DskipTests=false -Djib.to.auth.username=$NEXUS_USERNAME -Djib.to.auth.password=$NEXUS_PASSWORD clean package jib:build
+#  when: manual

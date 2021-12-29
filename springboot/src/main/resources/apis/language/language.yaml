@@ -1,0 +1,35 @@
+openapi: 3.0.0
+info:
+  description: Api Documentation
+  title: Api Documentation
+  version: "1.0"
+
+paths:
+  /language/getall:
+    get:
+      tags:
+        - language-controller
+      operationId: getAllLanguages
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/LanguageDTO'
+components:
+  schemas:
+    LanguageDTO:
+      type: object
+      properties:
+        id:
+          $ref: '../common/common.yaml#/components/schemas/id'
+        name:
+          $ref: '../common/common.yaml#/components/schemas/name'
+        alpha2:
+          $ref: '../common/common.yaml#/components/schemas/name'
+        comment:
+          $ref: '../common/common.yaml#/components/schemas/comment'
+

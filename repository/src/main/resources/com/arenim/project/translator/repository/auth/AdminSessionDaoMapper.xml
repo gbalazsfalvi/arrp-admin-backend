@@ -1,0 +1,131 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd" >
+<mapper namespace="com.arenim.project.translator.repository.auth.AdminSessionDaoMapper">
+	<select id="getSession" resultMap="adminSessionMap">
+		SELECT
+		s.*,
+		admin.*
+		FROM TRANSLATOR_ADMIN_SESSION s
+		LEFT OUTER JOIN TRANSLATOR_ADMIN admin ON admin.ID = s.ADMIN_ID
+		WHERE
+		1=1
+		<if test="sessionId != null">
+			AND s.SESSION_ID like #{sessionId}
+		</if>
+		<if test="adminId != null">
+			AND s.ADMIN_ID like #{adminId}
+		</if>
+	</select>
+
+
+	<insert id="insert">
+		INSERT INTO TRANSLATOR_ADMIN_SESSION (ID,
+								   SESSION_ID,
+								   ADMIN_ID,
+								   EXPIRY,
+								   OTP_KEY,
+								   OTP_COUNTER)
+		VALUES (#{session.id},
+				#{session.sessionId},
+				#{session.adminId},
+				#{session.expiry},
+				#{session.otpKey},
+				#{session.otpCounter})
+	</insert>
+	<update id="update">
+		UPDATE TRANSLATOR_ADMIN_SESSION
+		SET OTP_COUNTER=#{session.otpCounter},
+			EXPIRY=#{session.expiry}
+		WHERE SESSION_ID like #{session.sessionId}
+		  AND ADMIN_ID like #{session.adminId}
+	</update>
+	<select id="existById" resultType="java.lang.Boolean">
+		SELECT COUNT(*) > 0
+		FROM TRANSLATOR_ADMIN
+		WHERE ID = #{id}
+	</select>
+
+	<select id="getPermissionsById" resultMap="permissionMap">
+		SELECT PROJECT_ID,
+			   OWNER,
+			   p.*,
+			   (SELECT COUNT(tpv.ID) FROM TRANSLATOR_PROJECT_VALUE_DETAILS tpv WHERE tpv.PROJECT_ID=p.ID ) AS TOTAL_TERMS,
+			   (SELECT COUNT(tpv.ID) FROM TRANSLATOR_PROJECT_VALUE_DETAILS tpv WHERE tpv.PROJECT_ID=p.ID AND VALUE IS NOT NULL
+			   ) AS TOTAL_TRANSLATED,
+			   (SELECT COUNT(tpv.ID) FROM TRANSLATOR_PROJECT_VALUE_DETAILS tpv WHERE tpv.PROJECT_ID=p.ID AND VALUE IS NOT NULL
+																				 AND tpv.RAW_TRANSLATE=1 ) AS TOTAL_RAW_TRANSLATED,
+			   (SELECT SUM(LENGTH(RTRIM(LTRIM(REPLACE(VALUE,' ', ' ')))) - LENGTH(REPLACE(RTRIM(LTRIM(REPLACE(VALUE, ' ', ' '))), ' ', '')) + 1)
+				FROM TRANSLATOR_PROJECT_VALUE_DETAILS tpv WHERE tpv.PROJECT_ID=p.ID AND VALUE IS NOT NULL) AS TOTAL_STRINGS
+		FROM TRANSLATOR_PERMISSIONS
+				 LEFT OUTER JOIN TRANSLATOR_PROJECT p ON p.ID = PROJECT_ID
+		WHERE ADMIN_ID = #{adminId}
+	</select>
+
+	<select id="getLanguages" resultMap="languageMap">
+		SELECT *
+		FROM TRANSLATOR_LANGUAGE l
+		WHERE l.ID IN
+			  (SELECT tpv.LANGUAGE_ID FROM TRANSLATOR_PROJECT_VALUE_DETAILS tpv WHERE tpv.PROJECT_ID = #{projectId})
+	</select>
+	<delete id="removeExpiredSessions">
+		DELETE
+		FROM TRANSLATOR_ADMIN_SESSION
+		WHERE EXPIRY &lt; CURRENT_TIMESTAMP
+	</delete>
+	<delete id="deleteAdminSession">
+		DELETE
+		FROM TRANSLATOR_ADMIN_SESSION
+		WHERE ADMIN_ID = ${adminId}
+	</delete>
+	<resultMap id="adminSessionMap" type="com.arenim.project.translator.domain.adminsession.AdminSessionDO">
+		<id property="id" column="ID"/>
+		<result property="adminId" column="ADMIN_ID"/>
+		<result property="sessionId" column="SESSION_ID"/>
+		<result property="otpKey" column="OTP_KEY"/>
+		<result property="otpCounter" column="OTP_COUNTER"/>
+		<result property="expiry" column="EXPIRY"/>
+		<association property="admin" resultMap="administratorMap"/>
+	</resultMap>
+	<resultMap id="administratorMap" type="com.arenim.project.translator.domain.admin.AdminDO">
+		<id property="id" column="ADMIN_ID"/>
+		<result property="username" column="USERNAME"/>
+		<result property="firstName" column="FIRSTNAME"/>
+		<result property="lastName" column="LASTNAME"/>
+		<result property="email" column="EMAIL"/>
+		<result property="created" column="CREATED"/>
+		<result property="passwordExpiry" column="PASSWORD_EXPIRED_UNTIL"/>
+		<result property="created" column="CREATED"/>
+		<result property="role" column="ROLE"/>
+		<result property="password" column="PASSWORD"/>
+		<result property="language" column="LANGUAGE"/>
+		<result property="theme" column="THEME"/>
+		<collection property="ownedPermissions" select="getPermissionsById" column="ADMIN_ID"/>
+	</resultMap>
+
+	<resultMap id="permissionMap" type="com.arenim.project.translator.domain.admin.OwnedPermissionDO">
+		<id property="projectId" column="PROJECT_ID"/>
+		<result property="owner" column="OWNER"/>
+		<association property="project" resultMap="projectMap"/>
+	</resultMap>
+
+	<resultMap id="projectMap" type="com.arenim.project.translator.domain.project.ProjectDO">
+		<id property="id" column="ID"/>
+		<result property="name" column="NAME"/>
+		<result property="created" column="CREATED"/>
+		<result property="createdBy" column="CREATED_BY"/>
+		<result property="modified" column="MODIFIED"/>
+		<result property="modifiedBy" column="MODIFIED_BY"/>
+		<result property="totalTerms" column="TOTAL_TERMS"/>
+		<result property="totalTranslated" column="TOTAL_TRANSLATED"/>
+		<result property="totalRawTranslated" column="TOTAL_RAW_TRANSLATED"/>
+		<result property="totalStrings" column="TOTAL_STRINGS"/>
+		<collection property="languages" select="getLanguages" column="ID"/>
+	</resultMap>
+
+	<resultMap id="languageMap" type="com.arenim.project.translator.domain.language.LanguageDO">
+		<id property="id" column="ID"/>
+		<result property="name" column="NAME"/>
+		<result property="alpha2" column="ALPHA2"/>
+		<result property="comment" column="COMMENT"/>
+	</resultMap>
+</mapper>

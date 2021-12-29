@@ -1,0 +1,30 @@
+openapi: 3.0.0
+info:
+  description: Api Documentation
+  title: Api Documentation
+  version: '1.0'
+
+paths:
+  /activecheck/isalive:
+    get:
+      description: 'Return with status code number.'
+      tags:
+        - active-check-controller
+      operationId: activeCheck
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ActiveCheckResponse'
+
+components:
+  schemas:
+    ActiveCheckResponse:
+      allOf:
+        - $ref: '../common/common.yaml#/components/schemas/ResponseBase'
+        - type: object
+          properties:
+            statusCode:
+              $ref: '../common/common.yaml#/components/schemas/statusCode'

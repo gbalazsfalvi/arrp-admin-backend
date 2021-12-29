@@ -1,0 +1,40 @@
+openapi: 3.0.0
+info:
+  description: Api Documentation
+  title: Api Documentation
+  version: "1.0"
+
+paths:
+  /client-api/get-file-translate:
+    get:
+      description: "Return with project details JSON"
+      tags:
+        - client-api-controller
+      operationId: exportProjectDetails
+      parameters:
+        - in: query
+          name: projectId
+          required: true
+          schema:
+            type: integer
+            format: int64
+        - in: query
+          name: fileType
+          required: true
+          schema:
+            type: string
+        - in: query
+          name: language
+          required: true
+          schema:
+            type: string
+
+      responses:
+        default:
+          description: OK
+          content:
+            application/octet-stream:
+              schema:
+                type: string
+                format: binary
+components:

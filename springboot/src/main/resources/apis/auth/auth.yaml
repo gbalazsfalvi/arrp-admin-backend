@@ -1,0 +1,101 @@
+openapi: 3.0.0
+info:
+  description: Api Documentation
+  title: Api Documentation
+  version: "1.0"
+
+paths:
+  /auth/login:
+    post:
+      description: 'Administrator login authentication.'
+      tags:
+        - auth-admin-controller
+      operationId: login
+      security:
+        - basicAuth: []
+      responses:
+        "200":
+          description: OK
+        "401":
+          description: Unauthorized
+  /auth/verify:
+    post:
+      description: "Verify administrator's login authentication."
+      tags:
+        - auth-admin-controller
+      operationId: verify
+      security:
+        - cookieAuth: []
+        - authenticationToken: []
+      responses:
+        "200":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/VerifyResponse"
+          description: OK
+        "401":
+          description: Unauthorized
+
+components:
+  schemas:
+    VerifyResponse:
+      allOf:
+        - $ref: "../common/common.yaml#/components/schemas/ResponseBase"
+        - type: object
+          properties:
+            adminProfile:
+              $ref: "#/components/schemas/AdminProfile"
+    AdminProfile:
+      type: object
+      properties:
+        id:
+          $ref: "../common/common.yaml#/components/schemas/id"
+        username:
+          $ref: "../common/common.yaml#/components/schemas/adminId"
+        firstName:
+          $ref: "../common/common.yaml#/components/schemas/name"
+        lastName:
+          $ref: "../common/common.yaml#/components/schemas/name"
+        email:
+          $ref: "../common/common.yaml#/components/schemas/email"
+        role:
+          $ref: "../common/common.yaml#/components/schemas/role"
+        ownedPermissions:
+          type: array
+          items:
+            $ref: "#/components/schemas/OwnedPermission"
+        passwordExpired:
+          description: 'Password expired boolean value.'
+          type: boolean
+        language:
+          $ref: '../common/common.yaml#/components/schemas/uiLanguage'
+        theme:
+          $ref: '../common/common.yaml#/components/schemas/description'
+    OwnedPermission:
+      type: object
+      properties:
+        projectId:
+          $ref: "../common/common.yaml#/components/schemas/id"
+        owner:
+          type: boolean
+        project:
+          $ref: "../project/project.yaml#/components/schemas/ProjectDTO"
+  securitySchemes:
+    basicAuth:
+      description: 'Basic authority http type.'
+      type: http
+      scheme: basic
+    cookieAuth:
+      description: 'Authorization with cookie.'
+      type: apiKey
+      in: cookie
+      name: CAI-ADMIN-SESSION-ID
+    authenticationToken:
+      description: 'Token for authentication.'
+      name: X-Authentication-Token
+      type: apiKey
+      in: header
+
+tags:
+  - name: auth-admin-controller

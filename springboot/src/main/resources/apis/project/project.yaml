@@ -1,0 +1,236 @@
+openapi: 3.0.0
+info:
+  description: Api Documentation
+  title: Api Documentation
+  version: "1.0"
+
+paths:
+  /project/page:
+    post:
+      tags:
+        - project-controller
+      operationId: pageProjects
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/PageProjectsRequest'
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/PageProjectsResponse'
+  /project/create:
+    post:
+      tags:
+        - project-controller
+      operationId: createProject
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/CreateProjectRequest'
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/CreateProjectResponse'
+  /project/modify:
+    post:
+      tags:
+        - project-controller
+      operationId: modifyProject
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/ModifyProjectRequest'
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema:
+                $ref: '../common/common.yaml#/components/schemas/ResponseBase'
+  /project/add-language:
+    post:
+      tags:
+        - project-controller
+      operationId: addLanguageToProject
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/AddLanguageToProjectRequest'
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema:
+                $ref: '../common/common.yaml#/components/schemas/ResponseBase'
+  /project/delete:
+    post:
+      tags:
+        - project-controller
+      operationId: deleteProjects
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/DeleteProjectsRequest'
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema:
+                $ref: '../common/common.yaml#/components/schemas/ResponseBase'
+  /project/delete-language:
+    post:
+      tags:
+        - project-controller
+      operationId: deleteLanguage
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/DeleteLanguageRequest'
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema:
+                $ref: '../common/common.yaml#/components/schemas/ResponseBase'
+components:
+  schemas:
+    CreateProjectResponse:
+      allOf:
+        - $ref: '../common/common.yaml#/components/schemas/ResponseBase'
+        - type: object
+          properties:
+            projectId:
+              $ref: '../common/common.yaml#/components/schemas/id'
+    PageProjectsRequest:
+      type: object
+      required:
+        - page
+        - search
+      properties:
+        page:
+          $ref: '../common/common.yaml#/components/schemas/PageData'
+        search:
+          $ref: '#/components/schemas/PageProjectSearch'
+    PageProjectSearch:
+      type: object
+      properties:
+        ids:
+          type: array
+          items:
+            $ref: '../common/common.yaml#/components/schemas/id'
+        name:
+          type: string
+    PageProjectsResponse:
+      allOf:
+        - $ref: '../common/common.yaml#/components/schemas/ResponseBase'
+        - type: object
+          required:
+            - data
+            - totalCount
+          properties:
+            data:
+              type: array
+              items:
+                $ref: '#/components/schemas/ProjectDTO'
+            totalCount:
+              type: integer
+              format: int64
+    CreateProjectRequest:
+      type: object
+      required:
+        - name
+      properties:
+        name:
+          $ref: '../common/common.yaml#/components/schemas/name'
+        comment:
+          $ref: '../common/common.yaml#/components/schemas/comment'
+    AddLanguageToProjectRequest:
+      type: object
+      required:
+        - projectId
+        - language
+      properties:
+        projectId:
+          $ref: '../common/common.yaml#/components/schemas/id'
+        language:
+          $ref: '../language/language.yaml#/components/schemas/LanguageDTO'
+
+    ModifyProjectRequest:
+      type: object
+      required:
+        - id
+        - name
+      properties:
+        id:
+          $ref: '../common/common.yaml#/components/schemas/id'
+        name:
+          $ref: '../common/common.yaml#/components/schemas/name'
+        comment:
+          $ref: '../common/common.yaml#/components/schemas/comment'
+
+    DeleteProjectsRequest:
+      type: object
+      required:
+        - ids
+      properties:
+        ids:
+          type: array
+          minItems: 1
+          items:
+            $ref: '../common/common.yaml#/components/schemas/id'
+    DeleteLanguageRequest:
+      type: object
+      required:
+        - projectId
+        - languageId
+      properties:
+        projectId:
+          $ref: '../common/common.yaml#/components/schemas/id'
+        languageId:
+          $ref: '../common/common.yaml#/components/schemas/id'
+
+    ProjectDTO:
+      type: object
+      properties:
+        id:
+          $ref: '../common/common.yaml#/components/schemas/id'
+        name:
+          $ref: '../common/common.yaml#/components/schemas/name'
+        comment:
+          $ref: '../common/common.yaml#/components/schemas/comment'
+        languages:
+          type: array
+          items:
+            $ref: '../language/language.yaml#/components/schemas/LanguageDTO'
+        totalTerms:
+          $ref: '../common/common.yaml#/components/schemas/id'
+        totalTranslated:
+          $ref: '../common/common.yaml#/components/schemas/id'
+        totalRawTranslated:
+          $ref: '../common/common.yaml#/components/schemas/id'
+        totalStrings:
+          $ref: '../common/common.yaml#/components/schemas/id'
+        created:
+          $ref: '../common/common.yaml#/components/schemas/dateTime'
+        createdBy:
+          $ref: '../common/common.yaml#/components/schemas/name'
+        modified:
+          $ref: '../common/common.yaml#/components/schemas/dateTime'
+        modifiedBy:
+          $ref: '../common/common.yaml#/components/schemas/name'
+

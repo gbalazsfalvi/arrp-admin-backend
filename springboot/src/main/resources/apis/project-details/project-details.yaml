@@ -1,0 +1,286 @@
+openapi: 3.0.0
+info:
+  description: Api Documentation
+  title: Api Documentation
+  version: "1.0"
+
+paths:
+  /project-details/page:
+    post:
+      tags:
+        - project-details-controller
+      operationId: pageProjectDetails
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/PageProjectDetailsRequest'
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/PageProjectDetailsResponse'
+  /project-details/create:
+    post:
+      tags:
+        - project-details-controller
+      operationId: createProjectDetails
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/CreateProjectDetailsRequest'
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema:
+                $ref: '../common/common.yaml#/components/schemas/ResponseBase'
+  /project-details/modify:
+    post:
+      tags:
+        - project-details-controller
+      operationId: modifyProjectDetails
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/ModifyProjectDetailsRequest'
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema:
+                $ref: '../common/common.yaml#/components/schemas/ResponseBase'
+  /project-details/delete:
+    post:
+      tags:
+        - project-details-controller
+      operationId: deleteProjectDetails
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/DeleteProjectDetailsRequest'
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema:
+                $ref: '../common/common.yaml#/components/schemas/ResponseBase'
+  /project-details/export:
+    post:
+      description: "Return with project details JSON"
+      tags:
+        - project-details-controller
+      operationId: exportProjectDetails
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/ProjectVersionExportRequest'
+      responses:
+        default:
+          description: OK
+          content:
+            application/octet-stream:
+              schema:
+                type: string
+                format: binary
+  /project-details/importfile:
+    post:
+      description: "Import license file."
+      tags:
+        - project-details-controller
+      operationId: importFile
+      requestBody:
+        content:
+          multipart/form-data:
+            schema:
+              type: object
+              required:
+                - projectId
+                - langId
+                - fileType
+                - file
+              properties:
+                projectId:
+                  $ref: '../common/common.yaml#/components/schemas/id'
+                langId:
+                  $ref: '../common/common.yaml#/components/schemas/id'
+                fileType:
+                  type: string
+                file:
+                  type: string
+                  format: binary
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema:
+                $ref: '../common/common.yaml#/components/schemas/ResponseBase'
+components:
+  schemas:
+    PageProjectDetailsRequest:
+      type: object
+      required:
+        - page
+        - search
+      properties:
+        page:
+          $ref: '../common/common.yaml#/components/schemas/PageData'
+        search:
+          $ref: '#/components/schemas/PageProjectDetailsSearch'
+    PageProjectDetailsSearch:
+      type: object
+      properties:
+        projectId:
+          $ref: '../common/common.yaml#/components/schemas/id'
+        quickSearch:
+          type: string
+        key:
+          type: string
+        value:
+          type: string
+        comment:
+          type: string
+        rawTranslate:
+          type: boolean
+        langId:
+          $ref: '../common/common.yaml#/components/schemas/id'
+    PageProjectDetailsResponse:
+      allOf:
+        - $ref: '../common/common.yaml#/components/schemas/ResponseBase'
+        - type: object
+          required:
+            - data
+            - totalCount
+          properties:
+            data:
+              type: array
+              items:
+                $ref: '#/components/schemas/ProjectDetailsKeyDTO'
+            totalCount:
+              type: integer
+              format: int64
+    ProjectVersionExportRequest:
+      type: object
+      required:
+        - langId
+        - projectId
+        - fileType
+      properties:
+        langId:
+          $ref: '../common/common.yaml#/components/schemas/id'
+        projectId:
+          $ref: '../common/common.yaml#/components/schemas/id'
+        fileType:
+          $ref: '../common/common.yaml#/components/schemas/fileType'
+    CreateProjectDetailsRequest:
+      type: object
+      required:
+        - projectId
+        - key
+      properties:
+        projectId:
+          $ref: '../common/common.yaml#/components/schemas/id'
+        key:
+          type: string
+        comment:
+          $ref: '../common/common.yaml#/components/schemas/comment'
+        values:
+          type: array
+          items:
+            $ref: '#/components/schemas/ProjectDetailsValueDTO'
+
+    ModifyProjectDetailsRequest:
+      type: object
+      required:
+        - id
+        - projectId
+        - key
+      properties:
+        id:
+          $ref: '../common/common.yaml#/components/schemas/id'
+        projectId:
+          $ref: '../common/common.yaml#/components/schemas/id'
+        key:
+          type: string
+        comment:
+          $ref: '../common/common.yaml#/components/schemas/comment'
+        values:
+          type: array
+          items:
+            $ref: '#/components/schemas/ProjectDetailsValueDTO'
+
+    DeleteProjectDetailsRequest:
+      type: object
+      required:
+        - id
+      properties:
+        id:
+          $ref: '../common/common.yaml#/components/schemas/id'
+
+    ProjectDetailsKeyDTO:
+      type: object
+      required:
+        - projectId
+        - key
+      properties:
+        id:
+          $ref: '../common/common.yaml#/components/schemas/id'
+        projectId:
+          $ref: '../common/common.yaml#/components/schemas/id'
+        key:
+          type: string
+        comment:
+          $ref: '../common/common.yaml#/components/schemas/comment'
+        totalTranslated:
+          $ref: '../common/common.yaml#/components/schemas/id'
+        values:
+          type: array
+          items:
+            $ref: '#/components/schemas/ProjectDetailsValueDTO'
+        created:
+          $ref: '../common/common.yaml#/components/schemas/dateTime'
+        createdBy:
+          $ref: '../common/common.yaml#/components/schemas/name'
+        modified:
+          $ref: '../common/common.yaml#/components/schemas/dateTime'
+        modifiedBy:
+          $ref: '../common/common.yaml#/components/schemas/name'
+
+    ProjectDetailsValueDTO:
+      type: object
+      required:
+        - language
+      properties:
+        id:
+          $ref: '../common/common.yaml#/components/schemas/id'
+        keyId:
+          $ref: '../common/common.yaml#/components/schemas/id'
+        projectId:
+          $ref: '../common/common.yaml#/components/schemas/id'
+        language:
+          $ref: '../language/language.yaml#/components/schemas/LanguageDTO'
+        value:
+          type: string
+        rawTranslate:
+          type: boolean
+        comment:
+          $ref: '../common/common.yaml#/components/schemas/comment'
+        created:
+          $ref: '../common/common.yaml#/components/schemas/dateTime'
+        createdBy:
+          $ref: '../common/common.yaml#/components/schemas/name'
+        modified:
+          $ref: '../common/common.yaml#/components/schemas/dateTime'
+        modifiedBy:
+          $ref: '../common/common.yaml#/components/schemas/name'
+

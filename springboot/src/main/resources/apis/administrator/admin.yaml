@@ -1,0 +1,396 @@
+openapi: 3.0.0
+info:
+  description: Api Documentation
+  title: Api Documentation
+  version: "1.0"
+
+paths:
+  /admin/page:
+    post:
+      description: 'Return list of administrators, paging by search and sort rules'
+      tags:
+        - admin-controller
+      operationId: pageAdmins
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/PageAdminsRequest'
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/PageAdminsResponse'
+  /admin/create:
+    post:
+      description: 'Creates, and return with the created administrator.'
+      tags:
+        - admin-controller
+      operationId: createAdmin
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/CreateAdminRequest'
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/CreateAdminResponse'
+  /admin/modify:
+    post:
+      description: 'Modify an administrator, and return with a base response code.'
+      tags:
+        - admin-controller
+      operationId: modifyAdmin
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/ModifyAdminRequest'
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ModifyAdminResponse'
+  /admin/change-password:
+    post:
+      description: "Change administrator's password, and return with a base response code."
+      tags:
+        - admin-controller
+      operationId: changeAdminPassword
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/ChangeAdminPasswordRequest'
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema:
+                $ref: '../common/common.yaml#/components/schemas/ResponseBase'
+  /admin/reset-password:
+    post:
+      description: "Reset administrator's password, and returns with a base response code."
+      tags:
+        - admin-controller
+      operationId: resetAdminValidity
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/ResetAdminPasswordRequest'
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema:
+                $ref: '../common/common.yaml#/components/schemas/ResponseBase'
+  /admin/changeexpiredPassword:
+    post:
+      tags:
+        - admin-controller
+      operationId: changeExpiredPassword
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/ChangeExpiredPasswordRequest"
+      responses:
+        default:
+          description: OK
+          content:
+            application/json:
+              schema:
+                $ref: '../common/common.yaml#/components/schemas/ResponseBase'
+
+  /admin/updatelanguage:
+    post:
+      tags:
+        - admin-controller
+      operationId: updateLanguage
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/UpdateAdminLanguageRequest"
+      responses:
+        default:
+          description: OK
+          content:
+            application/json:
+              schema:
+                $ref: '../common/common.yaml#/components/schemas/ResponseBase'
+
+  /admin/updatetheme:
+    post:
+      tags:
+        - admin-controller
+      operationId: updateTheme
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/UpdateAdminThemeRequest"
+      responses:
+        default:
+          description: OK
+          content:
+            application/json:
+              schema:
+                $ref: '../common/common.yaml#/components/schemas/ResponseBase'
+  /admin/delete:
+    post:
+      description: "Delete the selected administrators with ids, and returns with the response of deletion."
+      tags:
+        - admin-controller
+      operationId: deleteAdmins
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/DeleteAdminsRequest'
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/DeleteAdminsResponse'
+components:
+  schemas:
+    PageAdminsRequest:
+      type: object
+      required:
+        - page
+        - search
+      properties:
+        page:
+          $ref: '../common/common.yaml#/components/schemas/PageData'
+        search:
+          $ref: '#/components/schemas/PageAdminSearch'
+    PageAdminSearch:
+      allOf:
+        - $ref: '../common/common.yaml#/components/schemas/PageValueSearch'
+        - type: object
+          properties:
+            ids:
+              type: array
+              minItems: 1
+              items:
+                $ref: '../common/common.yaml#/components/schemas/id'
+            firstName:
+              $ref: '../common/common.yaml#/components/schemas/name'
+            lastName:
+              $ref: '../common/common.yaml#/components/schemas/name'
+            fullName:
+              $ref: '../common/common.yaml#/components/schemas/displayName'
+            email:
+              $ref: '../common/common.yaml#/components/schemas/emailLike'
+            usernames:
+              type: array
+              minItems: 1
+              items:
+                $ref: '../common/common.yaml#/components/schemas/adminId'
+            role:
+              $ref: '../common/common.yaml#/components/schemas/role'
+    ChangeExpiredPasswordRequest:
+      type: object
+      properties:
+        newPassword:
+          type: string
+    PageAdminsResponse:
+      allOf:
+        - $ref: '../common/common.yaml#/components/schemas/ResponseBase'
+        - type: object
+          required:
+            - data
+            - totalCount
+          properties:
+            data:
+              type: array
+              items:
+                $ref: '#/components/schemas/AdminDTO'
+            totalCount:
+              description: Return total records by search rules
+              type: integer
+              format: int64
+    CreateAdminRequest:
+      type: object
+      required:
+        - admin
+      properties:
+        admin:
+          $ref: '#/components/schemas/CreateAdminDTO'
+    CreateAdminResponse:
+      allOf:
+        - $ref: '../common/common.yaml#/components/schemas/ResponseBase'
+        - type: object
+          required:
+            - createdAdmin
+          properties:
+            createdAdmin:
+              $ref: '#/components/schemas/AdminDTO'
+    ModifyAdminRequest:
+      type: object
+      required:
+        - admin
+      properties:
+        admin:
+          $ref: '#/components/schemas/ModifyAdminDTO'
+    ModifyAdminResponse:
+      oneOf:
+        - $ref: '../common/common.yaml#/components/schemas/ResponseBase'
+    ChangeAdminPasswordRequest:
+      type: object
+      required:
+        - id
+        - oldPassword
+        - newPassword
+      properties:
+        id:
+          $ref: '../common/common.yaml#/components/schemas/id'
+        oldPassword:
+          $ref: '../common/common.yaml#/components/schemas/password'
+        newPassword:
+          $ref: '../common/common.yaml#/components/schemas/password'
+    ResetAdminPasswordRequest:
+      type: object
+      required:
+        - usernames
+      properties:
+        id:
+          $ref: '../common/common.yaml#/components/schemas/id'
+    DeleteAdminsRequest:
+      type: object
+      required:
+        - ids
+      properties:
+        ids:
+          type: array
+          minItems: 1
+          items:
+            $ref: '../common/common.yaml#/components/schemas/id'
+    DeleteAdminsResponse:
+      allOf:
+        - $ref: '../common/common.yaml#/components/schemas/ResponseBase'
+        - type: object
+          properties:
+            statuses:
+              type: array
+              items:
+                $ref: '#/components/schemas/DeletionStatusDTO'
+    AdminDTO:
+      type: object
+      properties:
+        id:
+          $ref: '../common/common.yaml#/components/schemas/id'
+        username:
+          $ref: '../common/common.yaml#/components/schemas/adminId'
+        firstName:
+          $ref: '../common/common.yaml#/components/schemas/name'
+        lastName:
+          $ref: '../common/common.yaml#/components/schemas/name'
+        fullName:
+          $ref: '../common/common.yaml#/components/schemas/displayName'
+        role:
+          $ref: '../common/common.yaml#/components/schemas/role'
+        email:
+          $ref: '../common/common.yaml#/components/schemas/email'
+        created:
+          $ref: '../common/common.yaml#/components/schemas/dateTime'
+        passwordExpiry:
+          $ref: '../common/common.yaml#/components/schemas/dateTime'
+        language:
+          $ref: '../common/common.yaml#/components/schemas/uiLanguage'
+        theme:
+          $ref: '../common/common.yaml#/components/schemas/description'
+        ownedPermissions:
+          type: array
+          items:
+            $ref: "../auth/auth.yaml#/components/schemas/OwnedPermission"
+    CreateAdminDTO:
+      type: object
+      required:
+        - username
+        - firstName
+        - lastName
+        - role
+        - email
+        - password
+      properties:
+        username:
+          $ref: '../common/common.yaml#/components/schemas/adminId'
+        firstName:
+          $ref: '../common/common.yaml#/components/schemas/name'
+        lastName:
+          $ref: '../common/common.yaml#/components/schemas/name'
+        role:
+          $ref: '../common/common.yaml#/components/schemas/role'
+        email:
+          $ref: '../common/common.yaml#/components/schemas/email'
+        password:
+          $ref: '../common/common.yaml#/components/schemas/password'
+    ModifyAdminDTO:
+      type: object
+      required:
+        - id
+      properties:
+        id:
+          $ref: '../common/common.yaml#/components/schemas/id'
+        username:
+          $ref: '../common/common.yaml#/components/schemas/adminId'
+        oldPassword:
+          $ref: '../common/common.yaml#/components/schemas/password'
+        newPassword:
+          $ref: '../common/common.yaml#/components/schemas/password'
+        firstName:
+          $ref: '../common/common.yaml#/components/schemas/name'
+        lastName:
+          $ref: '../common/common.yaml#/components/schemas/name'
+        role:
+          $ref: '../common/common.yaml#/components/schemas/role'
+        email:
+          $ref: '../common/common.yaml#/components/schemas/email'
+        permissionIds:
+          type: array
+          items:
+            $ref: '../common/common.yaml#/components/schemas/id'
+    DeletionStatusDTO:
+      type: object
+      properties:
+        username:
+          $ref: '../common/common.yaml#/components/schemas/adminId'
+        rc:
+          $ref: '../common/common.yaml#/components/schemas/rc'
+    UpdateAdminLanguageRequest:
+      type: object
+      required:
+        - adminId
+        - language
+      properties:
+        id:
+          $ref: '../common/common.yaml#/components/schemas/id'
+        language:
+          $ref: '../common/common.yaml#/components/schemas/uiLanguage'
+    UpdateAdminThemeRequest:
+      type: object
+      required:
+        - adminId
+        - language
+      properties:
+        id:
+          $ref: '../common/common.yaml#/components/schemas/id'
+        theme:
+          $ref: '../common/common.yaml#/components/schemas/description'
+
+

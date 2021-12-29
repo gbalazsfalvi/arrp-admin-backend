@@ -1,0 +1,60 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd" >
+<mapper namespace="com.arenim.project.translator.repository.project.ProjectDetailsValueDaoMapper">
+
+	<insert id="insertOrUpdate">
+		INSERT INTO TRANSLATOR_PROJECT_VALUE_DETAILS (`ID`,
+													  `PROJECT_ID`,
+													  `KEY_ID`,
+													  `LANGUAGE_ID`,
+													  `VALUE`,
+													  `RAW_TRANSLATE`,
+													  `CREATED`,
+													  `CREATED_BY`,
+													  `MODIFIED`,
+													  `MODIFIED_BY`)
+		VALUES (#{id},
+				#{projectId},
+				#{keyId},
+				#{language.id},
+				#{value},
+				#{rawTranslate},
+				NOW(),
+				#{createdBy},
+				NOW(),
+				#{modifiedBy})
+		ON DUPLICATE KEY UPDATE `VALUE`         = #{value},
+								`RAW_TRANSLATE` = #{rawTranslate},
+								`MODIFIED`      = NOW(),
+								`MODIFIED_BY`   = #{modifiedBy}
+	</insert>
+	<delete id="deleteByProjectId">
+		DELETE
+		FROM TRANSLATOR_PROJECT_VALUE_DETAILS
+		WHERE PROJECT_ID = #{projectId}
+	</delete>
+	<delete id="deleteByKeyId">
+		DELETE
+		FROM TRANSLATOR_PROJECT_VALUE_DETAILS
+		WHERE KEY_ID = #{keyId}
+	</delete>
+
+	<delete id="deleteLanguage">
+		DELETE
+		FROM TRANSLATOR_PROJECT_VALUE_DETAILS
+		WHERE PROJECT_ID = #{projectId}
+		  AND LANGUAGE_ID = #{languageId}
+	</delete>
+
+	<select id="existById" resultType="java.lang.Boolean">
+		SELECT COUNT(*) > 0
+		FROM TRANSLATOR_PROJECT_VALUE_DETAILS
+		WHERE ID = #{id}
+	</select>
+	<select id="alreadyExistLanguage" resultType="java.lang.Boolean">
+		SELECT COUNT(*) > 0
+		FROM TRANSLATOR_PROJECT_VALUE_DETAILS
+		WHERE PROJECT_ID = #{projectId}
+		  AND LANGUAGE_ID = #{languageId}
+	</select>
+</mapper>

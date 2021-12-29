@@ -1,0 +1,97 @@
+openapi: 3.0.1
+info:
+  description: Api Documentation
+  version: "1.0"
+  title: Api Documentation
+  termsOfService: "urn:tos"
+  contact: {}
+  license:
+    name: Apache 2.0
+    url: "http://www.apache.org/licenses/LICENSE-2.0"
+servers:
+  - url: "{protocol}://{environment}:{port}/{base-path}"
+    variables:
+      protocol:
+        enum:
+          - http
+          - https
+        default: http
+      environment:
+        default: localhost
+        enum:
+          - localhost
+      port:
+        enum:
+          - "80"
+          - "8080"
+          - "8180"
+          - "8280"
+        default: "8080"
+      base-path:
+        default: translator/service
+paths:
+
+  #Authentication
+  /auth/login:
+    $ref: './auth/auth.yaml#/paths/~1auth~1login'
+  /auth/verify:
+    $ref: './auth/auth.yaml#/paths/~1auth~1verify'
+
+  # Active check
+  /activecheck/isalive:
+    $ref: './active-check/active-check.yaml#/paths/~1activecheck~1isalive'
+
+  #Administrator
+  /admin/page:
+    $ref: './administrator/admin.yaml#/paths/~1admin~1page'
+  /admin/create:
+    $ref: './administrator/admin.yaml#/paths/~1admin~1create'
+  /admin/modify:
+    $ref: './administrator/admin.yaml#/paths/~1admin~1modify'
+  /admin/change-password:
+    $ref: './administrator/admin.yaml#/paths/~1admin~1change-password'
+  /admin/reset-password:
+    $ref: './administrator/admin.yaml#/paths/~1admin~1reset-password'
+  /admin/delete:
+    $ref: './administrator/admin.yaml#/paths/~1admin~1delete'
+  /admin/changeexpiredPassword:
+    $ref: './administrator/admin.yaml#/paths/~1admin~1changeexpiredPassword'
+  /admin/updatelanguage:
+    $ref: './administrator/admin.yaml#/paths/~1admin~1updatelanguage'
+  /admin/updatetheme:
+    $ref: './administrator/admin.yaml#/paths/~1admin~1updatetheme'
+
+
+  #Language
+  /language/getall:
+    $ref: './language/language.yaml#/paths/~1language~1getall'
+  #Project
+  /project/page:
+    $ref: './project/project.yaml#/paths/~1project~1page'
+  /project/create:
+    $ref: './project/project.yaml#/paths/~1project~1create'
+  /project/modify:
+    $ref: './project/project.yaml#/paths/~1project~1modify'
+  /project/delete:
+    $ref: './project/project.yaml#/paths/~1project~1delete'
+  /project/add-language:
+    $ref: './project/project.yaml#/paths/~1project~1add-language'
+  /project/delete-language:
+    $ref: './project/project.yaml#/paths/~1project~1delete-language'
+  #Project-details
+  /project-details/page:
+    $ref: './project-details/project-details.yaml#/paths/~1project-details~1page'
+  /project-details/create:
+    $ref: './project-details/project-details.yaml#/paths/~1project-details~1create'
+  /project-details/modify:
+    $ref: './project-details/project-details.yaml#/paths/~1project-details~1modify'
+  /project-details/delete:
+    $ref: './project-details/project-details.yaml#/paths/~1project-details~1delete'
+  /project-details/export:
+    $ref: './project-details/project-details.yaml#/paths/~1project-details~1export'
+  /project-details/importfile:
+    $ref: './project-details/project-details.yaml#/paths/~1project-details~1importfile'
+
+  #Client-api
+  /client-api/get-file-transalte:
+    $ref: './client-api/client-api.yaml#/paths/~1client-api~1get-file-translate'
