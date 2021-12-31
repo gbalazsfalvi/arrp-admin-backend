@@ -3,7 +3,7 @@
 <mapper namespace="com.arenim.project.translator.repository.admin.AdminDaoMapper">
 
 	<insert id="create">
-		INSERT INTO TRANSLATOR_ADMIN (USERNAME,
+		INSERT INTO AR_ADMIN (USERNAME,
 									  FIRSTNAME,
 									  LASTNAME,
 									  EMAIL,
@@ -27,73 +27,47 @@
 
 	<select id="page" resultMap="administratorMap">
 		SELECT *
-		FROM TRANSLATOR_ADMIN a
+		FROM AR_ADMIN a
 		WHERE
 		<include refid="SEARCH_PARAMS"/>
 		<include refid="SORT"/>
 		LIMIT ${page.pageNumber * page.pageSize},#{page.pageSize}
 	</select>
 	<update id="updatePassword">
-		UPDATE TRANSLATOR_ADMIN
+		UPDATE AR_ADMIN
 		SET PASSWORD=#{password},
 			PASSWORD_EXPIRED_UNTIL = null
 		WHERE ID = #{id}
 	</update>
 	<update id="resetPassword">
-		UPDATE TRANSLATOR_ADMIN
+		UPDATE AR_ADMIN
 		SET PASSWORD=#{password},
 			PASSWORD_EXPIRED_UNTIL = NOW()
 		WHERE ID = #{id}
 	</update>
 	<select id="getById" resultMap="administratorMap">
 		SELECT *
-		FROM TRANSLATOR_ADMIN a
+		FROM AR_ADMIN a
 		WHERE a.ID = #{id}
 	</select>
 	<select id="getByUsername" resultMap="administratorMap">
 		SELECT *
-		FROM TRANSLATOR_ADMIN a
+		FROM AR_ADMIN a
 		WHERE a.USERNAME = #{username}
 	</select>
 	<select id="checkPassword" resultType="java.lang.String">
 		SELECT `PASSWORD`
-		FROM TRANSLATOR_ADMIN a
+		FROM AR_ADMIN a
 		WHERE a.ID = #{id}
 	</select>
 
 	<select id="count" resultType="java.lang.Long">
 		SELECT COUNT(*)
-		FROM TRANSLATOR_ADMIN a
+		FROM AR_ADMIN a
 		WHERE
 		<include refid="SEARCH_PARAMS"/>
 	</select>
 
-	<select id="getPermissionsById" resultMap="permissionMap">
-		SELECT PROJECT_ID,
-			   OWNER,
-			   p.*,
-			   (SELECT COUNT(tpv.ID)
-				FROM TRANSLATOR_PROJECT_VALUE_DETAILS tpv
-				WHERE tpv.PROJECT_ID = p.ID) AS TOTAL_TERMS,
-			   (SELECT COUNT(tpv.ID)
-				FROM TRANSLATOR_PROJECT_VALUE_DETAILS tpv
-				WHERE tpv.PROJECT_ID = p.ID
-				  AND VALUE IS NOT NULL
-			   )                             AS TOTAL_TRANSLATED,
-			   (SELECT COUNT(tpv.ID)
-				FROM TRANSLATOR_PROJECT_VALUE_DETAILS tpv
-				WHERE tpv.PROJECT_ID = p.ID
-				  AND VALUE IS NOT NULL
-				  AND tpv.RAW_TRANSLATE = 1) AS TOTAL_RAW_TRANSLATED,
-			   (SELECT SUM(LENGTH(RTRIM(LTRIM(REPLACE(VALUE, ' ', ' ')))) -
-						   LENGTH(REPLACE(RTRIM(LTRIM(REPLACE(VALUE, ' ', ' '))), ' ', '')) + 1)
-				FROM TRANSLATOR_PROJECT_VALUE_DETAILS tpv
-				WHERE tpv.PROJECT_ID = p.ID
-				  AND VALUE IS NOT NULL)     AS TOTAL_STRINGS
-		FROM TRANSLATOR_PERMISSIONS
-				 LEFT OUTER JOIN TRANSLATOR_PROJECT p ON p.ID = PROJECT_ID
-		WHERE ADMIN_ID = #{adminId}
-	</select>
 
 	<select id="getLanguages" resultMap="languageMap">
 		SELECT *
@@ -103,13 +77,13 @@
 	</select>
 	<delete id="delete">
 		DELETE
-		FROM TRANSLATOR_ADMIN
+		FROM AR_ADMIN
 		WHERE `ID` IN
 		<include refid="DELETE_IDS"/>
 	</delete>
 
 	<update id="modify">
-		UPDATE TRANSLATOR_ADMIN
+		UPDATE AR_ADMIN
 		SET USERNAME  = #{admin.username, jdbcType=VARCHAR},
 			FIRSTNAME = #{admin.firstName, jdbcType=VARCHAR},
 			LASTNAME  = #{admin.lastName, jdbcType=VARCHAR},
@@ -117,12 +91,12 @@
 		WHERE ID = #{admin.id}
 	</update>
 	<update id="updateLanguage">
-		UPDATE TRANSLATOR_ADMIN
+		UPDATE AR_ADMIN
 		SET LANGUAGE = #{language}
 		WHERE ID = #{adminId}
 	</update>
 	<update id="updateTheme">
-		UPDATE TRANSLATOR_ADMIN
+		UPDATE AR_ADMIN
 		SET THEME = #{theme}
 		WHERE ID = #{adminId}
 	</update>
@@ -195,7 +169,6 @@
 		<result property="password" column="PASSWORD"/>
 		<result property="language" column="LANGUAGE"/>
 		<result property="theme" column="THEME"/>
-		<collection property="ownedPermissions" select="getPermissionsById" column="ID"/>
 	</resultMap>
 
 	<resultMap id="permissionMap" type="com.arenim.project.translator.domain.admin.OwnedPermissionDO">

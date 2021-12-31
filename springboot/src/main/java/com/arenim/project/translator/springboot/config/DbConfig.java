@@ -2,6 +2,7 @@ package com.arenim.project.translator.springboot.config;
 
 import com.arenim.project.translator.repository.admin.AdminDaoMapper;
 import com.arenim.project.translator.repository.auth.AdminSessionDaoMapper;
+import com.arenim.project.translator.repository.user.UserDaoMapper;
 import org.apache.ibatis.session.SqlSessionFactory;
 import org.mybatis.spring.SqlSessionFactoryBean;
 import org.mybatis.spring.SqlSessionTemplate;
@@ -56,5 +57,10 @@ public class DbConfig {
 	@Bean
 	public AdminSessionDaoMapper adminSessionDaoMapper(@Qualifier("translatorSqlSessionTemplate") SqlSessionTemplate sqlSessionTemplate) {
 		return sqlSessionTemplate.getMapper(AdminSessionDaoMapper.class);
+	}
+
+	@Bean
+	public UserDaoMapper userDaoMapper(@Qualifier("translatorSqlSessionTemplate") SqlSessionTemplate sqlSessionTemplate) {
+		return sqlSessionTemplate.getMapper(UserDaoMapper.class);
 	}
 }

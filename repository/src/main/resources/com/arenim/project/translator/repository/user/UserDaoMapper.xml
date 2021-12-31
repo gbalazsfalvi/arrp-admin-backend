@@ -1,0 +1,107 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd" >
+<mapper namespace="com.arenim.project.translator.repository.user.UserDaoMapper">
+	<update id="modify">
+		UPDATE users
+		SET firstname  = #{user.firstName},
+			lastname = #{user.lastName},
+			permission_level  = #{user.permissionLevel},
+			job     = #{user.job},
+		    job_grade = #{user.jobGrade},
+			dateofbirth = #{user.dateOfBirth},
+			sex = #{user.sex},
+			warning = #{user.warning}
+		WHERE identifier = #{user.id}
+	</update>
+	<delete id="delete">
+		DELETE
+		FROM users
+		WHERE `IDENTIFIER` = #{id}
+	</delete>
+	<select id="page" resultMap="userMap">
+		SELECT *, CAST(JSON_EXTRACT(accounts, "$.bank") AS int) AS bank, CAST(JSON_EXTRACT(accounts, "$.money") AS int) AS money
+		FROM users a
+		WHERE
+		<include refid="SEARCH_PARAMS"/>
+		<include refid="SORT"/>
+		LIMIT ${page.pageNumber * page.pageSize},#{page.pageSize}
+	</select>
+	<select id="count" resultType="java.lang.Long">
+		SELECT COUNT(*)
+		FROM users a
+		WHERE
+		<include refid="SEARCH_PARAMS"/>
+	</select>
+	<sql id="SEARCH_PARAMS">
+		1=1
+		<if test="param != null and param.ids != null and param.ids.size > 0">
+			AND a.IDENTIFIER IN
+			<foreach collection="param.ids" item="id" open="(" separator="," close=")">#{id}</foreach>
+		</if>
+		<if test="param != null and param.firstName != null">
+			AND a.FIRSTNAME LIKE CONCAT('%',#{param.firstName},'%')
+		</if>
+		<if test="param != null and param.lastName != null">
+			AND a.LASTNAME LIKE CONCAT('%',#{param.lastName},'%')
+		</if>
+		<if test="param != null and param.admin == true">
+			AND a.PERMISSION_LEVEL > 0
+		</if>
+
+
+	</sql>
+
+	<sql id="SORT">
+		<if test="page != null and page.sortOrder != null and page.sortOrder.orderBy != null">
+			<choose>
+				<when test="page.sortOrder.orderBy == 'identifier'">
+					ORDER BY a.IDENTIFIER
+				</when>
+				<when test="page.sortOrder.orderBy == 'firstName'">
+					ORDER BY a.FIRSTNAME
+				</when>
+				<when test="page.sortOrder.orderBy == 'lastName'">
+					ORDER BY a.LASTNAME
+				</when>
+				<when test="page.sortOrder.orderBy == 'sex'">
+					ORDER BY a.sex
+				</when>
+				<when test="page.sortOrder.orderBy == 'job'">
+					ORDER BY a.job
+				</when>
+				<when test="page.sortOrder.orderBy == 'permissionLevel'">
+					ORDER BY a.permission_level
+				</when>
+				<when test="page.sortOrder.orderBy == 'money'">
+					ORDER BY money
+				</when>
+				<when test="page.sortOrder.orderBy == 'bank'">
+					ORDER BY bank
+				</when>
+			</choose>
+		</if>
+		<if test="page.sortOrder.orderBy == 'identifier' or page.sortOrder.orderBy == 'firstName' or page.sortOrder.orderBy == 'sex'
+					or page.sortOrder.orderBy == 'lastName' or page.sortOrder.orderBy == 'job' or page.sortOrder.orderBy == 'money' or page.sortOrder.orderBy == 'bank'">
+			<choose>
+				<when test="page.sortOrder.direction == 'asc' or page.sortOrder.direction == 'ASC'">ASC</when>
+				<when test="page.sortOrder.direction == 'desc' or page.sortOrder.direction == 'DESC'">DESC</when>
+			</choose>
+		</if>
+	</sql>
+
+	<resultMap id="userMap" type="com.arenim.project.translator.domain.user.UserDO">
+		<id property="identifier" column="identifier"/>
+		<result property="firstName" column="firstname"/>
+		<result property="lastName" column="lastname"/>
+		<result property="group" column="group"/>
+		<result property="permissionLevel" column="permission_level"/>
+		<result property="job" column="job"/>
+		<result property="jobGrade" column="job_grade"/>
+		<result property="dateOfBirth" column="dateofbirth"/>
+		<result property="sex" column="sex"/>
+		<result property="warning" column="warning"/>
+		<result property="bank" column="bank"/>
+		<result property="money" column="money"/>
+	</resultMap>
+
+</mapper>

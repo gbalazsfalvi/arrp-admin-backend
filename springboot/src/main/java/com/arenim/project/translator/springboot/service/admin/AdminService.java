@@ -1,8 +1,10 @@
 package com.arenim.project.translator.springboot.service.admin;
 
-import com.arenim.project.translator.domain.admin.*;
+import com.arenim.project.translator.domain.admin.AdminDO;
+import com.arenim.project.translator.domain.admin.AdminDao;
+import com.arenim.project.translator.domain.admin.AdminSecurityManager;
+import com.arenim.project.translator.domain.admin.GeneratedAdminPasswordDO;
 import com.arenim.project.translator.domain.adminsession.AdminSessionDO;
-import com.arenim.project.translator.domain.email.MailLanguage;
 import com.arenim.project.translator.domain.email.adminpassword.SendAdminPassword;
 import com.arenim.project.translator.springboot.api.AdminApiDelegate;
 import com.arenim.project.translator.springboot.model.*;
@@ -15,7 +17,6 @@ import org.springframework.security.core.context.SecurityContextHolder;
 
 import java.time.LocalDateTime;
 import java.util.Base64;
-import java.util.List;
 import java.util.stream.Collectors;
 
 public class AdminService implements AdminApiDelegate {
@@ -38,15 +39,18 @@ public class AdminService implements AdminApiDelegate {
 
 		var request = AdminMapper.INSTANCE.map(createAdminRequest.getAdmin());
 		var generatedPw = adminDao.createAdmin(request, generatedPassword);
-		sendAdminPassword.sendAdminPassword(SendAdminPassword.Credentials.getInstance(
-			request.getEmail(),
-			request.getUsername(),
-			generatedPw,
-			MailLanguage.fromValue("HU"),
-			"purple")
-
-		);
-		return ResponseEntity.ok(SuccessReponse.newSuccessResponse(CreateAdminResponse.class));
+//		sendAdminPassword.sendAdminPassword(SendAdminPassword.Credentials.getInstance(
+//			request.getEmail(),
+//			request.getUsername(),
+//			generatedPw,
+//			MailLanguage.fromValue("HU"),
+//			"purple")
+//
+//		);
+		var response = new CreateAdminResponse();
+		response.setRc(0);
+		response.setGeneratedPassword(generatedPw);
+		return ResponseEntity.ok(response);
 	}
 
 	@Override

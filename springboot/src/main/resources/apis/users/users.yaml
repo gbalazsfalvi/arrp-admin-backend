@@ -1,0 +1,177 @@
+openapi: 3.0.0
+info:
+  description: Api Documentation
+  title: Api Documentation
+  version: "1.0"
+
+paths:
+  /user/page:
+    post:
+      description: 'User list'
+      tags:
+        - user-controller
+      operationId: pageUsers
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/PageUsersRequest'
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/PageUsersResponse'
+  /user/modify:
+    post:
+      description: 'User modify'
+      tags:
+        - user-controller
+      operationId: modifyUser
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/ModifyUserRequest'
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ModifyUserResponse'
+  /user/delete:
+    post:
+      description: 'User delete'
+      tags:
+        - user-controller
+      operationId: deleteUser
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/DeleteUserRequest'
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/DeleteUserResponse'
+
+components:
+  schemas:
+    ModifyUserRequest:
+      type: object
+      required:
+        - user
+      properties:
+        user:
+          $ref: '#/components/schemas/ModifyUserDTO'
+    ModifyUserResponse:
+      oneOf:
+        - $ref: '../common/common.yaml#/components/schemas/ResponseBase'
+    DeleteUserRequest:
+      type: object
+      properties:
+        id:
+          type: string
+    DeleteUserResponse:
+        oneOf:
+          - $ref: '../common/common.yaml#/components/schemas/ResponseBase'
+    PageUsersRequest:
+      type: object
+      required:
+        - page
+        - search
+      properties:
+        page:
+          $ref: '../common/common.yaml#/components/schemas/PageData'
+        search:
+          $ref: '#/components/schemas/PageUserSearch'
+    PageUserSearch:
+      allOf:
+        - $ref: '../common/common.yaml#/components/schemas/PageValueSearch'
+        - type: object
+          properties:
+            ids:
+              type: array
+              minItems: 1
+              items:
+                type: string
+            firstName:
+              $ref: '../common/common.yaml#/components/schemas/name'
+            lastName:
+              $ref: '../common/common.yaml#/components/schemas/name'
+            admin:
+              type: boolean
+
+    PageUsersResponse:
+      allOf:
+        - $ref: '../common/common.yaml#/components/schemas/ResponseBase'
+        - type: object
+          required:
+            - data
+            - totalCount
+          properties:
+            data:
+              type: array
+              items:
+                $ref: '#/components/schemas/UserDTO'
+            totalCount:
+              description: Return total records by search rules
+              type: integer
+              format: int64
+    ModifyUserDTO:
+      type: object
+      required:
+        - id
+      properties:
+        id:
+          type: string
+        firstName:
+          $ref: '../common/common.yaml#/components/schemas/name'
+        lastName:
+          $ref: '../common/common.yaml#/components/schemas/name'
+        permissionLevel:
+          $ref: '../common/common.yaml#/components/schemas/groupId'
+        job:
+          $ref: '../common/common.yaml#/components/schemas/name'
+        jobGrade:
+          $ref: '../common/common.yaml#/components/schemas/count'
+        dateOfBirth:
+          type: string
+        sex:
+          type: string
+        warning:
+          $ref: '../common/common.yaml#/components/schemas/count'
+    UserDTO:
+      type: object
+      properties:
+        identifier:
+          type: string
+        firstName:
+          $ref: '../common/common.yaml#/components/schemas/name'
+        lastName:
+          $ref: '../common/common.yaml#/components/schemas/name'
+        money:
+          $ref: '../common/common.yaml#/components/schemas/count'
+        bank:
+          $ref: '../common/common.yaml#/components/schemas/count'
+        group:
+          $ref: '../common/common.yaml#/components/schemas/name'
+        permissionLevel:
+          $ref: '../common/common.yaml#/components/schemas/groupId'
+        job:
+          $ref: '../common/common.yaml#/components/schemas/name'
+        jobGrade:
+          $ref: '../common/common.yaml#/components/schemas/count'
+        dateOfBirth:
+          type: string
+        sex:
+          type: string
+        warning:
+          $ref: '../common/common.yaml#/components/schemas/count'
+
+

@@ -4,6 +4,7 @@ import com.arenim.project.translator.domain.admin.AdminDO;
 import com.arenim.project.translator.domain.admin.CreateAdminDO;
 import com.arenim.project.translator.domain.admin.ModifyAdminDO;
 import com.arenim.project.translator.domain.admin.PageAdminSearchDO;
+import com.arenim.project.translator.domain.user.UserDO;
 import com.arenim.project.translator.springboot.model.*;
 import com.arenim.project.translator.springboot.service.infra.CreateDevOpsAdminRequest;
 import org.mapstruct.Mapper;
@@ -29,4 +30,5 @@ public interface AdminMapper {
 	ModifyAdminDO mapToModifyDO(AdminDO adminDo);
 
 	AdminDTO map(AdminDO projectDO);
+
 }

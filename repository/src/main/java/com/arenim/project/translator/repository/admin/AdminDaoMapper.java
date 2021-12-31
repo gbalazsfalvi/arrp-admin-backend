@@ -33,7 +33,6 @@ public interface AdminDaoMapper {
 
 	void updateTheme(@Param("adminId") Long adminId, @Param("theme") String theme);
 
-	List<OwnedPermissionDO> getPermissionsById(@Param("adminId") Long id);
 
 	List<LanguageDO> getLanguages(@Param("projectId") Long projectId);
 

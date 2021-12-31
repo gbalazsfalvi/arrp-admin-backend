@@ -5,8 +5,8 @@
 		SELECT
 		s.*,
 		admin.*
-		FROM TRANSLATOR_ADMIN_SESSION s
-		LEFT OUTER JOIN TRANSLATOR_ADMIN admin ON admin.ID = s.ADMIN_ID
+		FROM AR_ADMIN_SESSION s
+		LEFT OUTER JOIN AR_ADMIN admin ON admin.ID = s.ADMIN_ID
 		WHERE
 		1=1
 		<if test="sessionId != null">
@@ -19,7 +19,7 @@
 
 
 	<insert id="insert">
-		INSERT INTO TRANSLATOR_ADMIN_SESSION (ID,
+		INSERT INTO AR_ADMIN_SESSION (ID,
 								   SESSION_ID,
 								   ADMIN_ID,
 								   EXPIRY,
@@ -33,7 +33,7 @@
 				#{session.otpCounter})
 	</insert>
 	<update id="update">
-		UPDATE TRANSLATOR_ADMIN_SESSION
+		UPDATE AR_ADMIN_SESSION
 		SET OTP_COUNTER=#{session.otpCounter},
 			EXPIRY=#{session.expiry}
 		WHERE SESSION_ID like #{session.sessionId}
@@ -41,25 +41,10 @@
 	</update>
 	<select id="existById" resultType="java.lang.Boolean">
 		SELECT COUNT(*) > 0
-		FROM TRANSLATOR_ADMIN
+		FROM AR_ADMIN
 		WHERE ID = #{id}
 	</select>
 
-	<select id="getPermissionsById" resultMap="permissionMap">
-		SELECT PROJECT_ID,
-			   OWNER,
-			   p.*,
-			   (SELECT COUNT(tpv.ID) FROM TRANSLATOR_PROJECT_VALUE_DETAILS tpv WHERE tpv.PROJECT_ID=p.ID ) AS TOTAL_TERMS,
-			   (SELECT COUNT(tpv.ID) FROM TRANSLATOR_PROJECT_VALUE_DETAILS tpv WHERE tpv.PROJECT_ID=p.ID AND VALUE IS NOT NULL
-			   ) AS TOTAL_TRANSLATED,
-			   (SELECT COUNT(tpv.ID) FROM TRANSLATOR_PROJECT_VALUE_DETAILS tpv WHERE tpv.PROJECT_ID=p.ID AND VALUE IS NOT NULL
-																				 AND tpv.RAW_TRANSLATE=1 ) AS TOTAL_RAW_TRANSLATED,
-			   (SELECT SUM(LENGTH(RTRIM(LTRIM(REPLACE(VALUE,' ', ' ')))) - LENGTH(REPLACE(RTRIM(LTRIM(REPLACE(VALUE, ' ', ' '))), ' ', '')) + 1)
-				FROM TRANSLATOR_PROJECT_VALUE_DETAILS tpv WHERE tpv.PROJECT_ID=p.ID AND VALUE IS NOT NULL) AS TOTAL_STRINGS
-		FROM TRANSLATOR_PERMISSIONS
-				 LEFT OUTER JOIN TRANSLATOR_PROJECT p ON p.ID = PROJECT_ID
-		WHERE ADMIN_ID = #{adminId}
-	</select>
 
 	<select id="getLanguages" resultMap="languageMap">
 		SELECT *
@@ -69,12 +54,12 @@
 	</select>
 	<delete id="removeExpiredSessions">
 		DELETE
-		FROM TRANSLATOR_ADMIN_SESSION
+		FROM AR_ADMIN_SESSION
 		WHERE EXPIRY &lt; CURRENT_TIMESTAMP
 	</delete>
 	<delete id="deleteAdminSession">
 		DELETE
-		FROM TRANSLATOR_ADMIN_SESSION
+		FROM AR_ADMIN_SESSION
 		WHERE ADMIN_ID = ${adminId}
 	</delete>
 	<resultMap id="adminSessionMap" type="com.arenim.project.translator.domain.adminsession.AdminSessionDO">
@@ -99,7 +84,6 @@
 		<result property="password" column="PASSWORD"/>
 		<result property="language" column="LANGUAGE"/>
 		<result property="theme" column="THEME"/>
-		<collection property="ownedPermissions" select="getPermissionsById" column="ADMIN_ID"/>
 	</resultMap>
 
 	<resultMap id="permissionMap" type="com.arenim.project.translator.domain.admin.OwnedPermissionDO">

@@ -95,3 +95,11 @@ paths:
   #Client-api
   /client-api/get-file-transalte:
     $ref: './client-api/client-api.yaml#/paths/~1client-api~1get-file-translate'
+
+  # users
+  /user/page:
+    $ref: './users/users.yaml#/paths/~1user~1page'
+  /user/modify:
+    $ref: './users/users.yaml#/paths/~1user~1modify'
+  /user/delete:
+    $ref: './users/users.yaml#/paths/~1user~1delete'

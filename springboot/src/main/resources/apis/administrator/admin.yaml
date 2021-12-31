@@ -238,8 +238,8 @@ components:
           required:
             - createdAdmin
           properties:
-            createdAdmin:
-              $ref: '#/components/schemas/AdminDTO'
+            generatedPassword:
+              $ref: '../common/common.yaml#/components/schemas/password'
     ModifyAdminRequest:
       type: object
       required:

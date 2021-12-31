@@ -20,7 +20,6 @@ public interface AdminSessionDaoMapper extends UniqueIdExist {
 
 	void update(@Param("session") AdminSessionDO session);
 
-	List<OwnedPermissionDO> getPermissionsById(@Param("adminId") Long id);
 
 	List<LanguageDO> getLanguages(@Param("projectId") Long projectId);
 }

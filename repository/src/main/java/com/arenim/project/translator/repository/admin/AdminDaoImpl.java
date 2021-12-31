@@ -3,10 +3,8 @@ package com.arenim.project.translator.repository.admin;
 import com.arenim.project.translator.domain.admin.*;
 import com.arenim.project.translator.domain.common.PagedData;
 import com.arenim.project.translator.domain.common.PagedRequest;
-import com.arenim.project.translator.repository.generator.UniqueidGenerator;
 
 import java.util.List;
-import java.util.stream.Collectors;
 
 public class AdminDaoImpl implements AdminDao {
 
