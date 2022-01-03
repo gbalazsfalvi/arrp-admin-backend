@@ -35,7 +35,7 @@ public class SessionCookie {
 
     public void setCookie(HttpServletResponse response, HttpServletRequest request) {
         String domainName = getOrigin(request);
-        boolean localhost = "localhost".equals(domainName);
+        boolean localhost = "203.0.113.10".equals(domainName);
         String value = NAME + "=" + sessionId;
         String domain = "Domain=" + domainName;//FROM config
         String path = "Path=/service";
