@@ -1,0 +1,86 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd" >
+<mapper namespace="com.arenim.project.translator.repository.banlist.BanListDaoMapper">
+	<insert id="create">
+		INSERT INTO banlist (license,
+							 identifier,
+							 liveid,
+							 xblid,
+							 discord,
+							 playerip,
+							 sourceidentifier,
+							 reason,
+							 timeat,
+							 expiration,
+							 permanent)
+		VALUES (#{id},
+				0,
+				0,
+				0,
+				0,
+				0,
+				0,
+				#{reason},
+				0,
+				0,
+				1)
+	</insert>
+	<delete id="delete">
+		DELETE
+		FROM banlist
+		WHERE `license` = #{id}
+	</delete>
+
+	<select id="page" resultMap="banListMap">
+		SELECT *, Round((expiration - timeat) / 60000,0) as minute
+		FROM banlist a
+		WHERE
+		<include refid="SEARCH_PARAMS"/>
+		<include refid="SORT"/>
+		LIMIT ${page.pageNumber * page.pageSize},#{page.pageSize}
+	</select>
+	<select id="count" resultType="java.lang.Long">
+		SELECT COUNT(*)
+		FROM banlist a
+		WHERE
+		<include refid="SEARCH_PARAMS"/>
+	</select>
+
+	<sql id="SEARCH_PARAMS">
+		1=1
+		<if test="param != null and param.value != null">
+			AND a.license LIKE CONCAT('%',#{param.value},'%')
+		</if>
+		<if test="param != null and param.reason != null">
+			AND a.reason LIKE CONCAT('%',#{param.reason},'%')
+		</if>
+
+	</sql>
+
+	<sql id="SORT">
+		<if test="page != null and page.sortOrder != null and page.sortOrder.orderBy != null">
+			<choose>
+				<when test="page.sortOrder.orderBy == 'license'">
+					ORDER BY a.license
+				</when>
+				<when test="page.sortOrder.orderBy == 'permanent'">
+					ORDER BY a.permanent
+				</when>
+			</choose>
+		</if>
+		<if test="page.sortOrder.orderBy == 'license' or page.sortOrder.orderBy == 'permanent'">
+			<choose>
+				<when test="page.sortOrder.direction == 'asc' or page.sortOrder.direction == 'ASC'">ASC</when>
+				<when test="page.sortOrder.direction == 'desc' or page.sortOrder.direction == 'DESC'">DESC</when>
+			</choose>
+		</if>
+	</sql>
+	<resultMap id="banListMap" type="com.arenim.project.translator.domain.banlist.BanListDO">
+		<id property="license" column="license"/>
+		<result property="minute" column="minute"/>
+		<result property="reason" column="reason"/>
+		<result property="permanent" column="permanent"/>
+		<result property="playerIp" column="playerip"/>
+	</resultMap>
+
+</mapper>

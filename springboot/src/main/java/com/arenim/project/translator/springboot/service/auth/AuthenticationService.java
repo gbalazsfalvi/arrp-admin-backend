@@ -61,7 +61,7 @@ public class AuthenticationService implements AuthApiDelegate {
 			.email(admin.getEmail())
 			.firstName(admin.getFirstName())
 			.lastName(admin.getLastName())
-			.role(1L)
+			.role(admin.getRole())
 			//.ownedPermissions(ownedPermissions)
 			.language(UiLanguage.fromValue(admin.getLanguage()))
 			.theme(admin.getTheme());

@@ -1,0 +1,81 @@
+openapi: 3.0.0
+info:
+  description: Api Documentation
+  title: Api Documentation
+  version: "1.0"
+
+paths:
+  /inventory/page:
+    post:
+      description: 'Car list'
+      tags:
+        - inventory-controller
+      operationId: pageInventory
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/PageInventoryRequest'
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/PageInventoryResponse'
+
+components:
+  schemas:
+
+    PageInventoryRequest:
+      type: object
+      required:
+        - page
+        - search
+      properties:
+        page:
+          $ref: '../common/common.yaml#/components/schemas/PageData'
+        search:
+          $ref: '#/components/schemas/PageInventorySearch'
+    PageInventorySearch:
+      allOf:
+        - $ref: '../common/common.yaml#/components/schemas/PageValueSearch'
+        - type: object
+          properties:
+            owner:
+              $ref: '../common/common.yaml#/components/schemas/description'
+            motel:
+              type: boolean
+            trunk:
+              type: boolean
+            plate:
+              $ref: '../common/common.yaml#/components/schemas/description'
+            other:
+              type: boolean
+    PageInventoryResponse:
+      allOf:
+        - $ref: '../common/common.yaml#/components/schemas/ResponseBase'
+        - type: object
+          required:
+            - data
+            - totalCount
+          properties:
+            data:
+              type: array
+              items:
+                $ref: '#/components/schemas/InventoryDTO'
+            totalCount:
+              description: Return total records by search rules
+              type: integer
+              format: int64
+    InventoryDTO:
+      type: object
+      properties:
+        owner:
+          $ref: '../common/common.yaml#/components/schemas/description'
+        name:
+          $ref: '../common/common.yaml#/components/schemas/description'
+        data:
+          type: string
+        lastUpdated:
+          $ref: '../common/common.yaml#/components/schemas/dateTime'

@@ -1,0 +1,108 @@
+openapi: 3.0.0
+info:
+  description: Api Documentation
+  title: Api Documentation
+  version: "1.0"
+
+paths:
+  /jobgrades/page:
+    post:
+      description: 'Job Grades list'
+      tags:
+        - jobgrades-controller
+      operationId: pageJobGrades
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/PageJobGradesRequest'
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/PageJobGradesResponse'
+  /jobgrades/edit:
+    post:
+      description: 'Edit JobGrades'
+      tags:
+        - jobgrades-controller
+      operationId: editJobGrades
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/EditJobGradesRequest'
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/EditJobGradesResponse'
+
+components:
+  schemas:
+    EditJobGradesRequest:
+      type: object
+      properties:
+        jobName:
+          $ref: '../common/common.yaml#/components/schemas/name'
+        salary:
+          $ref: '../common/common.yaml#/components/schemas/count'
+        grade:
+          $ref: '../common/common.yaml#/components/schemas/count'
+    EditJobGradesResponse:
+      oneOf:
+        - $ref: '../common/common.yaml#/components/schemas/ResponseBase'
+    PageJobGradesRequest:
+      type: object
+      required:
+        - page
+        - search
+      properties:
+        page:
+          $ref: '../common/common.yaml#/components/schemas/PageData'
+        search:
+          $ref: '#/components/schemas/PageJobGradesSearch'
+    PageJobGradesSearch:
+      allOf:
+        - $ref: '../common/common.yaml#/components/schemas/PageValueSearch'
+        - type: object
+          properties:
+            jobName:
+              $ref: '../common/common.yaml#/components/schemas/name'
+            label:
+              $ref: '../common/common.yaml#/components/schemas/description'
+    PageJobGradesResponse:
+      allOf:
+        - $ref: '../common/common.yaml#/components/schemas/ResponseBase'
+        - type: object
+          required:
+            - data
+            - totalCount
+          properties:
+            data:
+              type: array
+              items:
+                $ref: '#/components/schemas/JobGradesDTO'
+            totalCount:
+              description: Return total records by search rules
+              type: integer
+              format: int64
+    JobGradesDTO:
+      type: object
+      properties:
+        jobName:
+          $ref: '../common/common.yaml#/components/schemas/name'
+        grade:
+          $ref: '../common/common.yaml#/components/schemas/count'
+        name:
+          $ref: '../common/common.yaml#/components/schemas/name'
+        label:
+          $ref: '../common/common.yaml#/components/schemas/description'
+        salary:
+          $ref: '../common/common.yaml#/components/schemas/count'
+
+

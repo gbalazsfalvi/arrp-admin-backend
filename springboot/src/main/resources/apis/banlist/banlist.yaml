@@ -1,0 +1,146 @@
+openapi: 3.0.0
+info:
+  description: Api Documentation
+  title: Api Documentation
+  version: "1.0"
+
+paths:
+  /banlist/page:
+    post:
+      description: 'Ban list'
+      tags:
+        - banlist-controller
+      operationId: pageBanlist
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/PageBanListRequest'
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/PageBanListResponse'
+  /banlist/create:
+    post:
+      description: 'Create Ban list'
+      tags:
+        - banlist-controller
+      operationId: createBanlist
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/CreateBanListRequest'
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/CreateBanListResponse'
+  /banlist/delete:
+    post:
+      description: 'Delete Ban list'
+      tags:
+        - banlist-controller
+      operationId: deleteBanlist
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/DeleteBanListRequest'
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/DeleteBanListResponse'
+
+
+components:
+  schemas:
+    CreateBanListRequest:
+      type: object
+      properties:
+        ban:
+          $ref: '#/components/schemas/CreateBanDTO'
+    CreateBanListResponse:
+      oneOf:
+        - $ref: '../common/common.yaml#/components/schemas/ResponseBase'
+    DeleteBanListRequest:
+      type: object
+      properties:
+        id:
+          type: string
+    DeleteBanListResponse:
+      oneOf:
+        - $ref: '../common/common.yaml#/components/schemas/ResponseBase'
+    PageBanListRequest:
+      type: object
+      required:
+        - page
+        - search
+      properties:
+        page:
+          $ref: '../common/common.yaml#/components/schemas/PageData'
+        search:
+          $ref: '#/components/schemas/PageBanListSearch'
+    PageBanListSearch:
+      allOf:
+        - $ref: '../common/common.yaml#/components/schemas/PageValueSearch'
+        - type: object
+          properties:
+            ids:
+              type: array
+              minItems: 1
+              items:
+                type: string
+            reason:
+              $ref: '../common/common.yaml#/components/schemas/description'
+            playerIp:
+              $ref: '../common/common.yaml#/components/schemas/description'
+    PageBanListResponse:
+      allOf:
+        - $ref: '../common/common.yaml#/components/schemas/ResponseBase'
+        - type: object
+          required:
+            - data
+            - totalCount
+          properties:
+            data:
+              type: array
+              items:
+                $ref: '#/components/schemas/BanListDTO'
+            totalCount:
+              description: Return total records by search rules
+              type: integer
+              format: int64
+    CreateBanDTO:
+      type: object
+      required:
+        - id
+        - reason
+      properties:
+        id:
+          type: string
+        reason:
+          $ref: '../common/common.yaml#/components/schemas/description'
+    BanListDTO:
+      type: object
+      properties:
+        license:
+          $ref: '../common/common.yaml#/components/schemas/description'
+        reason:
+          $ref: '../common/common.yaml#/components/schemas/description'
+        minute:
+          $ref: '../common/common.yaml#/components/schemas/count'
+        permanent:
+          $ref: '../common/common.yaml#/components/schemas/count'
+        playerIp:
+          $ref: '../common/common.yaml#/components/schemas/description'
+
+

@@ -9,4 +9,6 @@ public interface UserDao {
 	void modifyUser(ModifyUserDO mappedRequest);
 
 	void deleteUser(String id);
+
+    Long getUserCount();
 }

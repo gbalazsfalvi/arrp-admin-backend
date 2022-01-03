@@ -6,5 +6,12 @@
 		<mapper class="com.arenim.project.translator.repository.admin.AdminDaoMapper"/>
 		<mapper class="com.arenim.project.translator.repository.auth.AdminSessionDaoMapper"/>
 		<mapper class="com.arenim.project.translator.repository.user.UserDaoMapper"/>
+		<mapper class="com.arenim.project.translator.repository.banlist.BanListDaoMapper"/>
+		<mapper class="com.arenim.project.translator.repository.jobs.JobDaoMapper"/>
+		<mapper class="com.arenim.project.translator.repository.jobgrades.JobGradesDaoMapper"/>
+		<mapper class="com.arenim.project.translator.repository.cars.CarDaoMapper"/>
+		<mapper class="com.arenim.project.translator.repository.bank.BankDaoMapper"/>
+		<mapper class="com.arenim.project.translator.repository.inventory.InventoryDaoMapper"/>
+
 	</mappers>
 </configuration>

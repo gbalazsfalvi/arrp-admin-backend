@@ -32,6 +32,11 @@
 		WHERE
 		<include refid="SEARCH_PARAMS"/>
 	</select>
+	<select id="getCount" resultType="java.lang.Long">
+		SELECT COUNT(*)
+		FROM users a
+		WHERE 1
+	</select>
 	<sql id="SEARCH_PARAMS">
 		1=1
 		<if test="param != null and param.ids != null and param.ids.size > 0">
@@ -43,6 +48,9 @@
 		</if>
 		<if test="param != null and param.lastName != null">
 			AND a.LASTNAME LIKE CONCAT('%',#{param.lastName},'%')
+		</if>
+		<if test="param != null and param.job != null">
+			AND a.JOB = #{param.job}
 		</if>
 		<if test="param != null and param.admin == true">
 			AND a.PERMISSION_LEVEL > 0
@@ -69,6 +77,9 @@
 				<when test="page.sortOrder.orderBy == 'job'">
 					ORDER BY a.job
 				</when>
+				<when test="page.sortOrder.orderBy == 'jobGrade'">
+					ORDER BY a.job_grade
+				</when>
 				<when test="page.sortOrder.orderBy == 'permissionLevel'">
 					ORDER BY a.permission_level
 				</when>
@@ -81,7 +92,7 @@
 			</choose>
 		</if>
 		<if test="page.sortOrder.orderBy == 'identifier' or page.sortOrder.orderBy == 'firstName' or page.sortOrder.orderBy == 'sex'
-					or page.sortOrder.orderBy == 'lastName' or page.sortOrder.orderBy == 'job' or page.sortOrder.orderBy == 'money' or page.sortOrder.orderBy == 'bank'">
+					or page.sortOrder.orderBy == 'lastName' or page.sortOrder.orderBy == 'jobGrade' or page.sortOrder.orderBy == 'job' or page.sortOrder.orderBy == 'money' or page.sortOrder.orderBy == 'bank'">
 			<choose>
 				<when test="page.sortOrder.direction == 'asc' or page.sortOrder.direction == 'ASC'">ASC</when>
 				<when test="page.sortOrder.direction == 'desc' or page.sortOrder.direction == 'DESC'">DESC</when>

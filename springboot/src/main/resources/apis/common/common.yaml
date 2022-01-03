@@ -112,7 +112,7 @@ components:
       description: "Description to any object with pattern, maximum length is 255. "
       type: string
       pattern: "[A-Za-z0-9ÁÉÍÓÖŐÚÜŰáéíóöőúüű\\p{L}.\\+&amp;_'\\-\\(\\),/!%\"? ]+"
-      maxLength: 255
+      maxLength: 400
     domain:
       description: 'Name of a domain.'
       type: string

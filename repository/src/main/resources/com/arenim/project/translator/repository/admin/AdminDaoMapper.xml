@@ -22,7 +22,7 @@
 				#{password},
 				NOW(),
 				'HU',
-				'purple')
+				'deepOcean')
 	</insert>
 
 	<select id="page" resultMap="administratorMap">

@@ -2,6 +2,12 @@ package com.arenim.project.translator.springboot.config;
 
 import com.arenim.project.translator.repository.admin.AdminDaoMapper;
 import com.arenim.project.translator.repository.auth.AdminSessionDaoMapper;
+import com.arenim.project.translator.repository.bank.BankDaoMapper;
+import com.arenim.project.translator.repository.banlist.BanListDaoMapper;
+import com.arenim.project.translator.repository.cars.CarDaoMapper;
+import com.arenim.project.translator.repository.inventory.InventoryDaoMapper;
+import com.arenim.project.translator.repository.jobgrades.JobGradesDaoMapper;
+import com.arenim.project.translator.repository.jobs.JobDaoMapper;
 import com.arenim.project.translator.repository.user.UserDaoMapper;
 import org.apache.ibatis.session.SqlSessionFactory;
 import org.mybatis.spring.SqlSessionFactoryBean;
@@ -62,5 +68,35 @@ public class DbConfig {
 	@Bean
 	public UserDaoMapper userDaoMapper(@Qualifier("translatorSqlSessionTemplate") SqlSessionTemplate sqlSessionTemplate) {
 		return sqlSessionTemplate.getMapper(UserDaoMapper.class);
+	}
+
+	@Bean
+	public BanListDaoMapper banListDaoMapper(@Qualifier("translatorSqlSessionTemplate") SqlSessionTemplate sqlSessionTemplate) {
+		return sqlSessionTemplate.getMapper(BanListDaoMapper.class);
+	}
+
+	@Bean
+	public JobDaoMapper jobDaoMapper(@Qualifier("translatorSqlSessionTemplate") SqlSessionTemplate sqlSessionTemplate) {
+		return sqlSessionTemplate.getMapper(JobDaoMapper.class);
+	}
+
+	@Bean
+	public JobGradesDaoMapper jobGradesDaoMapper(@Qualifier("translatorSqlSessionTemplate") SqlSessionTemplate sqlSessionTemplate) {
+		return sqlSessionTemplate.getMapper(JobGradesDaoMapper.class);
+	}
+
+	@Bean
+	public CarDaoMapper carDaoMapper(@Qualifier("translatorSqlSessionTemplate") SqlSessionTemplate sqlSessionTemplate) {
+		return sqlSessionTemplate.getMapper(CarDaoMapper.class);
+	}
+
+	@Bean
+	public BankDaoMapper bankDaoMapper(@Qualifier("translatorSqlSessionTemplate") SqlSessionTemplate sqlSessionTemplate) {
+		return sqlSessionTemplate.getMapper(BankDaoMapper.class);
+	}
+
+	@Bean
+	public InventoryDaoMapper inventoryDaoMapper(@Qualifier("translatorSqlSessionTemplate") SqlSessionTemplate sqlSessionTemplate) {
+		return sqlSessionTemplate.getMapper(InventoryDaoMapper.class);
 	}
 }

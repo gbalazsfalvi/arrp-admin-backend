@@ -1,0 +1,131 @@
+openapi: 3.0.0
+info:
+  description: Api Documentation
+  title: Api Documentation
+  version: "1.0"
+
+paths:
+  /cars/page:
+    post:
+      description: 'Car list'
+      tags:
+        - cars-controller
+      operationId: pageCars
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/PageCarsRequest'
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/PageCarsResponse'
+  /cars/delete:
+    post:
+      description: 'Edit JobGrades'
+      tags:
+        - cars-controller
+      operationId: deleteCars
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/DeleteCarsRequest'
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/DeleteCarsResponse'
+  /cars/change-plate:
+    post:
+      description: 'Change plate'
+      tags:
+        - cars-controller
+      operationId: changePlate
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/ChangePlateRequest'
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ChangePlateResponse'
+
+components:
+  schemas:
+    DeleteCarsRequest:
+      type: object
+      properties:
+        ids:
+          type: array
+          minItems: 1
+          items:
+            $ref: '../common/common.yaml#/components/schemas/description'
+    DeleteCarsResponse:
+      oneOf:
+        - $ref: '../common/common.yaml#/components/schemas/ResponseBase'
+    ChangePlateRequest:
+      type: object
+      properties:
+        plate:
+          $ref: '../common/common.yaml#/components/schemas/description'
+        newPlate:
+          $ref: '../common/common.yaml#/components/schemas/description'
+    ChangePlateResponse:
+        oneOf:
+          - $ref: '../common/common.yaml#/components/schemas/ResponseBase'
+    PageCarsRequest:
+      type: object
+      required:
+        - page
+        - search
+      properties:
+        page:
+          $ref: '../common/common.yaml#/components/schemas/PageData'
+        search:
+          $ref: '#/components/schemas/PageCarsSearch'
+    PageCarsSearch:
+      allOf:
+        - $ref: '../common/common.yaml#/components/schemas/PageValueSearch'
+        - type: object
+          properties:
+            owner:
+              $ref: '../common/common.yaml#/components/schemas/description'
+            plate:
+              $ref: '../common/common.yaml#/components/schemas/description'
+    PageCarsResponse:
+      allOf:
+        - $ref: '../common/common.yaml#/components/schemas/ResponseBase'
+        - type: object
+          required:
+            - data
+            - totalCount
+          properties:
+            data:
+              type: array
+              items:
+                $ref: '#/components/schemas/CarsDTO'
+            totalCount:
+              description: Return total records by search rules
+              type: integer
+              format: int64
+    CarsDTO:
+      type: object
+      properties:
+        owner:
+          $ref: '../common/common.yaml#/components/schemas/description'
+        plate:
+          $ref: '../common/common.yaml#/components/schemas/description'
+        job:
+          $ref: '../common/common.yaml#/components/schemas/name'
+
+

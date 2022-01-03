@@ -4,8 +4,14 @@ import com.arenim.project.translator.domain.admin.AdminDao;
 import com.arenim.project.translator.domain.admin.AdminSecurityManager;
 import com.arenim.project.translator.domain.adminsession.AdminSessionDao;
 import com.arenim.project.translator.domain.adminsession.ValidateOtpToken;
+import com.arenim.project.translator.domain.bank.BankDao;
+import com.arenim.project.translator.domain.banlist.BanListDao;
+import com.arenim.project.translator.domain.cars.CarDao;
 import com.arenim.project.translator.domain.email.adminpassword.SendAdminPassword;
 import com.arenim.project.translator.domain.email.adminverification.SendAdminVerification;
+import com.arenim.project.translator.domain.inventory.InventoryDao;
+import com.arenim.project.translator.domain.jobgrades.JobGradesDao;
+import com.arenim.project.translator.domain.jobs.JobDao;
 import com.arenim.project.translator.domain.otp.DefaultOtpService;
 import com.arenim.project.translator.domain.otp.OtpConfigParameter;
 import com.arenim.project.translator.domain.otp.OtpService;
@@ -15,16 +21,32 @@ import com.arenim.project.translator.repository.admin.AdminDaoImpl;
 import com.arenim.project.translator.repository.admin.AdminDaoMapper;
 import com.arenim.project.translator.repository.auth.AdminSessionDaoImpl;
 import com.arenim.project.translator.repository.auth.AdminSessionDaoMapper;
+import com.arenim.project.translator.repository.bank.BankDaoImpl;
+import com.arenim.project.translator.repository.bank.BankDaoMapper;
+import com.arenim.project.translator.repository.banlist.BanListDaoImpl;
+import com.arenim.project.translator.repository.banlist.BanListDaoMapper;
+import com.arenim.project.translator.repository.cars.CarDaoImpl;
+import com.arenim.project.translator.repository.cars.CarDaoMapper;
+import com.arenim.project.translator.repository.inventory.InventoryDaoImpl;
+import com.arenim.project.translator.repository.inventory.InventoryDaoMapper;
+import com.arenim.project.translator.repository.jobgrades.JobGradesDaoImpl;
+import com.arenim.project.translator.repository.jobgrades.JobGradesDaoMapper;
+import com.arenim.project.translator.repository.jobs.JobDaoImpl;
+import com.arenim.project.translator.repository.jobs.JobDaoMapper;
 import com.arenim.project.translator.repository.user.UserDaoImpl;
 import com.arenim.project.translator.repository.user.UserDaoMapper;
-import com.arenim.project.translator.springboot.api.AdminApiDelegate;
-import com.arenim.project.translator.springboot.api.AuthApiDelegate;
-import com.arenim.project.translator.springboot.api.UserApiDelegate;
+import com.arenim.project.translator.springboot.api.*;
 import com.arenim.project.translator.springboot.security.AdminAuthenticationManager;
 import com.arenim.project.translator.springboot.security.AdminAuthenticationManagerImpl;
 import com.arenim.project.translator.springboot.security.AdminSecurityManagerImpl;
 import com.arenim.project.translator.springboot.service.admin.AdminService;
 import com.arenim.project.translator.springboot.service.auth.AuthenticationService;
+import com.arenim.project.translator.springboot.service.bank.BankService;
+import com.arenim.project.translator.springboot.service.banlist.BanListService;
+import com.arenim.project.translator.springboot.service.cars.CarsService;
+import com.arenim.project.translator.springboot.service.inventory.InventoryService;
+import com.arenim.project.translator.springboot.service.jobgrades.JobGradesService;
+import com.arenim.project.translator.springboot.service.jobs.JobService;
 import com.arenim.project.translator.springboot.service.user.UserService;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
@@ -76,8 +98,38 @@ public class ApplicationConfig {
 	}
 
 	@Bean
+	public BanlistApiDelegate banlistApiDelegate(BanListDao banListDao) {
+		return new BanListService(banListDao);
+	}
+
+	@Bean
+	public JobsApiDelegate jobsApiDelegate(JobDao jobDao) {
+		return new JobService(jobDao);
+	}
+
+	@Bean
 	public AuthApiDelegate authApiDelegate(AdminDao adminDao, SendAdminVerification sendAdminVerification) {
 		return new AuthenticationService(adminDao, sendAdminVerification);
+	}
+
+	@Bean
+	public JobgradesApiDelegate jobgradesApiDelegate(JobGradesDao jobGradesDao) {
+		return new JobGradesService(jobGradesDao);
+	}
+
+	@Bean
+	public CarsApiDelegate carsApiDelegate(CarDao carDao) {
+		return new CarsService(carDao);
+	}
+
+	@Bean
+	public BankApiDelegate bankApiDelegate(BankDao bankDao) {
+		return new BankService(bankDao);
+	}
+
+	@Bean
+	public InventoryApiDelegate inventoryApiDelegate(InventoryDao inventoryDao) {
+		return new InventoryService(inventoryDao);
 	}
 
 	@Bean
@@ -97,6 +149,35 @@ public class ApplicationConfig {
 	@Bean
 	public UserDao userDao(UserDaoMapper userDaoMapper) {
 		return new UserDaoImpl(userDaoMapper);
+	}
+
+	@Bean
+	public JobDao jobDao(JobDaoMapper jobDaoMapper) {
+		return new JobDaoImpl(jobDaoMapper);
+	}
+
+	@Bean
+	public BanListDao banListDao(BanListDaoMapper banListDaoMapper) {
+		return new BanListDaoImpl(banListDaoMapper);
+	}
+
+	@Bean
+	public JobGradesDao jobGradesDao(JobGradesDaoMapper jobGradesDaoMapper) {
+		return new JobGradesDaoImpl(jobGradesDaoMapper);
+	}
+
+	@Bean
+	public BankDao bankDao(BankDaoMapper bankDaoMapper) {
+		return new BankDaoImpl(bankDaoMapper);
+	}
+	@Bean
+	public CarDao carDao(CarDaoMapper carDaoMapper) {
+		return new CarDaoImpl(carDaoMapper);
+	}
+
+	@Bean
+	public InventoryDao inventoryDao(InventoryDaoMapper inventoryDaoMapper) {
+		return new InventoryDaoImpl(inventoryDaoMapper);
 	}
 
 	// Security

@@ -12,6 +12,14 @@
     <artifactId>translator-springboot</artifactId>
 
     <dependencies>
+		<!-- https://mvnrepository.com/artifact/org.json/json -->
+		<dependency>
+			<groupId>org.json</groupId>
+			<artifactId>json</artifactId>
+			<version>20211205</version>
+		</dependency>
+
+
 		<dependency>
 			<groupId>com.arenim.project.translator</groupId>
 			<artifactId>translator-repository</artifactId>

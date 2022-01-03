@@ -35,4 +35,9 @@ public class UserDaoImpl implements UserDao {
 		userDaoMapper.delete(id);
 
 	}
+
+	@Override
+	public Long getUserCount() {
+		return userDaoMapper.getCount();
+	}
 }

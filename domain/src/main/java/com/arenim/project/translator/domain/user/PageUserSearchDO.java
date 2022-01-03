@@ -9,6 +9,7 @@ public class PageUserSearchDO {
 	private String firstName;
 	private String lastName;
 	private Boolean admin;
+	private String job;
 
 	public String getValue() {
 		return value;
@@ -48,5 +49,13 @@ public class PageUserSearchDO {
 
 	public void setAdmin(Boolean admin) {
 		this.admin = admin;
+	}
+
+	public String getJob() {
+		return job;
+	}
+
+	public void setJob(String job) {
+		this.job = job;
 	}
 }

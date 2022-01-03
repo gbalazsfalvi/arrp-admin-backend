@@ -1,0 +1,95 @@
+openapi: 3.0.0
+info:
+  description: Api Documentation
+  title: Api Documentation
+  version: "1.0"
+
+paths:
+  /bank/page:
+    post:
+      description: 'Car list'
+      tags:
+        - bank-controller
+      operationId: pageBank
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/PageBankRequest'
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/PageBankResponse'
+components:
+  schemas:
+    PageBankRequest:
+      type: object
+      required:
+        - page
+        - search
+      properties:
+        page:
+          $ref: '../common/common.yaml#/components/schemas/PageData'
+        search:
+          $ref: '#/components/schemas/PageBankSearch'
+    PageBankSearch:
+      allOf:
+        - $ref: '../common/common.yaml#/components/schemas/PageValueSearch'
+        - type: object
+          properties:
+            receiverId:
+              $ref: '../common/common.yaml#/components/schemas/description'
+            receiverName:
+              $ref: '../common/common.yaml#/components/schemas/description'
+            senderId:
+              $ref: '../common/common.yaml#/components/schemas/description'
+            senderName:
+              $ref: '../common/common.yaml#/components/schemas/description'
+            dateFrom:
+              $ref: '../common/common.yaml#/components/schemas/dateTime'
+            dateTo:
+              $ref: '../common/common.yaml#/components/schemas/dateTime'
+            type:
+              $ref: '../common/common.yaml#/components/schemas/name'
+            minValue:
+              $ref: '../common/common.yaml#/components/schemas/count'
+    PageBankResponse:
+      allOf:
+        - $ref: '../common/common.yaml#/components/schemas/ResponseBase'
+        - type: object
+          required:
+            - data
+            - totalCount
+          properties:
+            data:
+              type: array
+              items:
+                $ref: '#/components/schemas/BankDTO'
+            totalCount:
+              description: Return total records by search rules
+              type: integer
+              format: int64
+    BankDTO:
+      type: object
+      properties:
+        id:
+          $ref: '../common/common.yaml#/components/schemas/id'
+        receiverId:
+          $ref: '../common/common.yaml#/components/schemas/description'
+        receiverName:
+          $ref: '../common/common.yaml#/components/schemas/description'
+        senderId:
+          $ref: '../common/common.yaml#/components/schemas/description'
+        senderName:
+          $ref: '../common/common.yaml#/components/schemas/description'
+        date:
+          $ref: '../common/common.yaml#/components/schemas/dateTime'
+        value:
+          $ref: '../common/common.yaml#/components/schemas/count'
+        type:
+          $ref: '../common/common.yaml#/components/schemas/name'
+
+

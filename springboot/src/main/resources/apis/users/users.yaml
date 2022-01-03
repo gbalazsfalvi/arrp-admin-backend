@@ -59,9 +59,43 @@ paths:
             application/json:
               schema:
                 $ref: '#/components/schemas/DeleteUserResponse'
+  /user/statistics:
+    post:
+      description: 'User statistics'
+      tags:
+        - user-controller
+      operationId: getStatistics
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/StatisticsRequest'
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/StatisticsResponse'
 
 components:
   schemas:
+    StatisticsRequest:
+      type: object
+      properties:
+        count:
+          $ref: '../common/common.yaml#/components/schemas/count'
+    StatisticsResponse:
+      allOf:
+        - $ref: '../common/common.yaml#/components/schemas/ResponseBase'
+        - type: object
+          properties:
+            currentNumber:
+              $ref: '../common/common.yaml#/components/schemas/count'
+            allNumber:
+              $ref: '../common/common.yaml#/components/schemas/count'
+            userList:
+              type: string
     ModifyUserRequest:
       type: object
       required:
@@ -78,8 +112,8 @@ components:
         id:
           type: string
     DeleteUserResponse:
-        oneOf:
-          - $ref: '../common/common.yaml#/components/schemas/ResponseBase'
+      oneOf:
+        - $ref: '../common/common.yaml#/components/schemas/ResponseBase'
     PageUsersRequest:
       type: object
       required:
@@ -103,6 +137,8 @@ components:
             firstName:
               $ref: '../common/common.yaml#/components/schemas/name'
             lastName:
+              $ref: '../common/common.yaml#/components/schemas/name'
+            job:
               $ref: '../common/common.yaml#/components/schemas/name'
             admin:
               type: boolean

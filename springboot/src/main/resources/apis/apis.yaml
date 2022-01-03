@@ -4,7 +4,7 @@ info:
   version: "1.0"
   title: Api Documentation
   termsOfService: "urn:tos"
-  contact: {}
+  contact: { }
   license:
     name: Apache 2.0
     url: "http://www.apache.org/licenses/LICENSE-2.0"
@@ -103,3 +103,41 @@ paths:
     $ref: './users/users.yaml#/paths/~1user~1modify'
   /user/delete:
     $ref: './users/users.yaml#/paths/~1user~1delete'
+  /user/statistics:
+    $ref: './users/users.yaml#/paths/~1user~1statistics'
+  # banlist
+  /banlist/page:
+    $ref: './banlist/banlist.yaml#/paths/~1banlist~1page'
+  /banlist/create:
+    $ref: './banlist/banlist.yaml#/paths/~1banlist~1create'
+  /banlist/delete:
+    $ref: './banlist/banlist.yaml#/paths/~1banlist~1delete'
+
+  #Jobs
+
+  /jobs/page:
+    $ref: './jobs/jobs.yaml#/paths/~1jobs~1page'
+  /jobs/edit:
+    $ref: './jobs/jobs.yaml#/paths/~1jobs~1edit'
+  #Job grades
+
+  /jobgrades/page:
+    $ref: './jobgrades/jobgrades.yaml#/paths/~1jobgrades~1page'
+  /jobgrades/edit:
+    $ref: './jobgrades/jobgrades.yaml#/paths/~1jobgrades~1edit'
+
+  #Cars
+  /cars/page:
+    $ref: './cars/cars.yaml#/paths/~1cars~1page'
+  /cars/delete:
+    $ref: './cars/cars.yaml#/paths/~1cars~1delete'
+  /cars/change-plate:
+    $ref: './cars/cars.yaml#/paths/~1cars~1change-plate'
+
+  #Bank
+  /bank/page:
+    $ref: './bank/bank.yaml#/paths/~1bank~1page'
+
+  #inventory
+  /inventory/page:
+    $ref: './inventory/inventory.yaml#/paths/~1inventory~1page'

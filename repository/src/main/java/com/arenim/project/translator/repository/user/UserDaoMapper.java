@@ -16,4 +16,6 @@ public interface UserDaoMapper {
 	void modify(@Param("user") ModifyUserDO mappedRequest);
 
 	void delete(String id);
+
+	Long getCount();
 }

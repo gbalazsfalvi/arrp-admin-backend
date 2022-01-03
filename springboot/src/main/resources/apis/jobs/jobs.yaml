@@ -1,0 +1,100 @@
+openapi: 3.0.0
+info:
+  description: Api Documentation
+  title: Api Documentation
+  version: "1.0"
+
+paths:
+  /jobs/page:
+    post:
+      description: 'Job list'
+      tags:
+        - jobs-controller
+      operationId: pageJobs
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/PageJobsRequest'
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/PageJobsResponse'
+  /jobs/edit:
+    post:
+      description: 'Edit Job'
+      tags:
+        - jobs-controller
+      operationId: editJobs
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/EditJobsRequest'
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/EditJobsResponse'
+
+components:
+  schemas:
+    EditJobsRequest:
+      type: object
+      properties:
+        name:
+          $ref: '../common/common.yaml#/components/schemas/name'
+        label:
+          $ref: '../common/common.yaml#/components/schemas/description'
+    EditJobsResponse:
+      oneOf:
+        - $ref: '../common/common.yaml#/components/schemas/ResponseBase'
+    PageJobsRequest:
+      type: object
+      required:
+        - page
+        - search
+      properties:
+        page:
+          $ref: '../common/common.yaml#/components/schemas/PageData'
+        search:
+          $ref: '#/components/schemas/PageJobsSearch'
+    PageJobsSearch:
+      allOf:
+        - $ref: '../common/common.yaml#/components/schemas/PageValueSearch'
+        - type: object
+          properties:
+            name:
+              $ref: '../common/common.yaml#/components/schemas/name'
+            label:
+              $ref: '../common/common.yaml#/components/schemas/description'
+    PageJobsResponse:
+      allOf:
+        - $ref: '../common/common.yaml#/components/schemas/ResponseBase'
+        - type: object
+          required:
+            - data
+            - totalCount
+          properties:
+            data:
+              type: array
+              items:
+                $ref: '#/components/schemas/JobsDTO'
+            totalCount:
+              description: Return total records by search rules
+              type: integer
+              format: int64
+    JobsDTO:
+      type: object
+      properties:
+        name:
+          $ref: '../common/common.yaml#/components/schemas/name'
+        label:
+          $ref: '../common/common.yaml#/components/schemas/description'
+
+
