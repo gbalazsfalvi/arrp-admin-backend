@@ -12,7 +12,7 @@
 	</select>
 	<select id="count" resultType="java.lang.Long">
 		SELECT COUNT(*)
-		FROM owned_vehicles a
+		FROM linden_inventory a
 		WHERE
 		<include refid="SEARCH_PARAMS"/>
 	</select>
@@ -32,7 +32,7 @@
 			AND a.name LIKE CONCAT('%',#{param.plate},'%')
 		</if>
 		<if test="param != null and param.other != null and param.other == true">
-			AND a.name LIKE '% %' AND a.name NOT LIKE '%trunk%' AND a.name NOT LIKE '%motel%'
+			AND (a.name LIKE '% %' OR a.name LIKE '%-%') AND NOT CHAR_LENGTH(`name`) = 57 AND a.name NOT LIKE '%trunk%' AND a.name NOT LIKE '%motel%'
 		</if>
 
 	</sql>
