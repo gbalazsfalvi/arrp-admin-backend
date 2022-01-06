@@ -86,7 +86,7 @@ public class PasswordAuthenticationProvider implements AuthenticationProvider {
 	}
 
 	private LocalDateTime expiry() {
-		long EXPIRY_SECONDS = 1200L;
+		long EXPIRY_SECONDS = 1800L;
 		return LocalDateTime.now().plus(EXPIRY_SECONDS, ChronoUnit.SECONDS);
 	}
 }

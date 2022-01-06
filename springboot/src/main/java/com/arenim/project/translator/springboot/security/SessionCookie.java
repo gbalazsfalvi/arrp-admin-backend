@@ -42,7 +42,7 @@ public class SessionCookie {
         String secure = localhost ? null : "Secure";
         String httpOnly = "HttpOnly";
         String sameSite = "SameSite=Strict";
-        String cookieExpires = "Max-Age=" + 1200;
+        String cookieExpires = "Max-Age=" + 1800;
         String cookieValue = Arrays.stream(new String[]{
                 value,
                 domain,
