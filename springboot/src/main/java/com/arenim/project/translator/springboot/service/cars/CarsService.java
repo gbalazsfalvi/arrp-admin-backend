@@ -3,11 +3,14 @@ package com.arenim.project.translator.springboot.service.cars;
 import com.arenim.project.translator.domain.cars.CarDao;
 import com.arenim.project.translator.springboot.api.CarsApiDelegate;
 import com.arenim.project.translator.springboot.model.*;
-import com.arenim.project.translator.springboot.service.jobs.JobMapper;
 import com.arenim.project.translator.springboot.service.paging.PaginationCriteria;
 import com.arenim.project.translator.springboot.service.rc.SuccessReponse;
 import org.springframework.http.ResponseEntity;
 
+import java.io.FileNotFoundException;
+import java.io.FileReader;
+import java.util.HashMap;
+import java.util.Scanner;
 import java.util.stream.Collectors;
 
 public class CarsService implements CarsApiDelegate {
@@ -23,6 +26,10 @@ public class CarsService implements CarsApiDelegate {
 		var searchCriteria = CarMapper.INSTANCE.map(request.getSearch());
 		var pageCriteria = PaginationCriteria.getPaginationCriteria(request.getPage());
 		var pageData = carDao.pageCars(pageCriteria, searchCriteria);
+		var fileNames = GetCarNamesFromFile();
+		pageData.getData().forEach((a)->{
+			a.setCarname(fileNames.get(a.getCarhash()));
+		});
 		var data = pageData.getData().stream().map(CarMapper.INSTANCE::map).collect(Collectors.toList());
 		var response = SuccessReponse.newSuccessResponse(PageCarsResponse.class)
 			.data(data)
@@ -38,7 +45,22 @@ public class CarsService implements CarsApiDelegate {
 
 	@Override
 	public ResponseEntity<ChangePlateResponse> changePlate(ChangePlateRequest request) throws Exception {
-		carDao.changePlate(request.getPlate(),request.getNewPlate());
+		carDao.changePlate(request.getPlate(), request.getNewPlate());
 		return ResponseEntity.ok(SuccessReponse.newSuccessResponse(ChangePlateResponse.class));
+	}
+
+	private HashMap<String, String> GetCarNamesFromFile() throws FileNotFoundException {
+		Scanner scanner = new Scanner(new FileReader("springboot/src/main/java/com/arenim/project/translator/springboot/carnames.csv"));
+
+		HashMap<String, String> map = new HashMap<String, String>();
+
+		while (scanner.hasNextLine()) {
+			String[] columns = scanner.nextLine().split(";");
+
+			map.put(columns[0], columns[1]);
+		}
+
+//		System.out.println(map.get("689090322"));
+		return map;
 	}
 }

@@ -5,6 +5,8 @@ public class CarsDO {
 	private String owner;
 	private String plate;
 	private String job;
+	private String carhash;
+	private String carname;
 
 	public String getOwner() {
 		return owner;
@@ -28,5 +30,21 @@ public class CarsDO {
 
 	public void setJob(String job) {
 		this.job = job;
+	}
+
+	public String getCarname() {
+		return carname;
+	}
+
+	public void setCarname(String carname) {
+		this.carname = carname;
+	}
+
+	public String getCarhash() {
+		return carhash;
+	}
+
+	public void setCarhash(String carhash) {
+		this.carhash = carhash;
 	}
 }

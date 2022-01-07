@@ -16,8 +16,7 @@
 		<foreach collection="ids" item="id" open="(" separator="," close=")">#{id}</foreach>
 	</sql>
 	<select id="page" resultMap="carMap">
-		SELECT *
-		FROM owned_vehicles a
+		SELECT *,JSON_EXTRACT(vehicle,'$.model') as carhash FROM  owned_vehicles a
 		WHERE
 		<include refid="SEARCH_PARAMS"/>
 		<include refid="SORT"/>
@@ -66,6 +65,7 @@
 		<id property="plate" column="plate"/>
 		<result property="owner" column="owner"/>
 		<result property="job" column="job"/>
+		<result property="carhash" column="carhash"/>
 	</resultMap>
 
 </mapper>

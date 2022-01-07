@@ -5,6 +5,7 @@ public class PageCarsSearchDO {
 	private String value;
 	private String owner;
 	private String plate;
+	private String carname;
 
 	public String getValue() {
 		return value;
@@ -28,5 +29,13 @@ public class PageCarsSearchDO {
 
 	public void setPlate(String plate) {
 		this.plate = plate;
+	}
+
+	public String getCarname() {
+		return carname;
+	}
+
+	public void setCarname(String carname) {
+		this.carname = carname;
 	}
 }

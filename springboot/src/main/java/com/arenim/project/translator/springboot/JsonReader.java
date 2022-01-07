@@ -1,12 +1,10 @@
 package com.arenim.project.translator.springboot;
 
-import java.io.BufferedReader;
-import java.io.IOException;
-import java.io.InputStream;
-import java.io.InputStreamReader;
-import java.io.Reader;
+import java.io.*;
 import java.net.URL;
 import java.nio.charset.Charset;
+import java.util.HashMap;
+import java.util.Scanner;
 
 import org.json.JSONException;
 import org.json.JSONObject;
@@ -35,8 +33,18 @@ public class JsonReader {
 	}
 
 	public static void main(String[] args) throws IOException, JSONException {
-		JSONObject json = readJsonFromUrl("http://203.0.113.10:30120/dynamic.json");
-		System.out.println(json.toString());
-		System.out.println(json.get("clients"));
+
+		Scanner scanner = new Scanner(new FileReader("springboot/src/main/java/com/arenim/project/translator/springboot/carnames.csv"));
+
+		HashMap<String,String> map = new HashMap<String,String>();
+
+		while (scanner.hasNextLine()) {
+			String[] columns = scanner.nextLine().split(";");
+
+			map.put(columns[0],columns[1]);
+		}
+
+		System.out.println(map.get("689090322"));
 	}
+
 }

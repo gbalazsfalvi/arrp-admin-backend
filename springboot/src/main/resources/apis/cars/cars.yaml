@@ -102,6 +102,8 @@ components:
               $ref: '../common/common.yaml#/components/schemas/description'
             plate:
               $ref: '../common/common.yaml#/components/schemas/description'
+            carname:
+              $ref: '../common/common.yaml#/components/schemas/description'
     PageCarsResponse:
       allOf:
         - $ref: '../common/common.yaml#/components/schemas/ResponseBase'
@@ -127,5 +129,7 @@ components:
           $ref: '../common/common.yaml#/components/schemas/description'
         job:
           $ref: '../common/common.yaml#/components/schemas/name'
+        carname:
+          $ref: '../common/common.yaml#/components/schemas/description'
 
 
