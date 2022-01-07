@@ -26,18 +26,15 @@ public class CarsService implements CarsApiDelegate {
 		var searchCriteria = CarMapper.INSTANCE.map(request.getSearch());
 		var pageCriteria = PaginationCriteria.getPaginationCriteria(request.getPage());
 		var pageData = carDao.pageCars(pageCriteria, searchCriteria);
-		System.out.println(pageData.toString());
 		var fileNames = GetCarNamesFromFile();
-		System.out.println(fileNames);
 		pageData.getData().forEach((a)->{
 			a.setCarname(fileNames.get(a.getCarhash()));
 		});
-		System.out.println("asd");
 		var data = pageData.getData().stream().map(CarMapper.INSTANCE::map).collect(Collectors.toList());
 		var response = SuccessReponse.newSuccessResponse(PageCarsResponse.class)
 			.data(data)
 			.totalCount(pageData.getTotalCount());
-		return ResponseEntity.ok(new PageCarsResponse().rc(0));
+		return ResponseEntity.ok(response);
 	}
 
 	@Override
