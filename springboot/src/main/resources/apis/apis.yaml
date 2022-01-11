@@ -141,3 +141,7 @@ paths:
   #inventory
   /inventory/page:
     $ref: './inventory/inventory.yaml#/paths/~1inventory~1page'
+
+  #Duty
+  /duty/page:
+    $ref: './duty/duty.yaml#/paths/~1duty~1page'

@@ -7,6 +7,7 @@ import com.arenim.project.translator.domain.adminsession.ValidateOtpToken;
 import com.arenim.project.translator.domain.bank.BankDao;
 import com.arenim.project.translator.domain.banlist.BanListDao;
 import com.arenim.project.translator.domain.cars.CarDao;
+import com.arenim.project.translator.domain.duty.DutyDao;
 import com.arenim.project.translator.domain.email.adminpassword.SendAdminPassword;
 import com.arenim.project.translator.domain.email.adminverification.SendAdminVerification;
 import com.arenim.project.translator.domain.inventory.InventoryDao;
@@ -27,6 +28,8 @@ import com.arenim.project.translator.repository.banlist.BanListDaoImpl;
 import com.arenim.project.translator.repository.banlist.BanListDaoMapper;
 import com.arenim.project.translator.repository.cars.CarDaoImpl;
 import com.arenim.project.translator.repository.cars.CarDaoMapper;
+import com.arenim.project.translator.repository.duty.DutyDaoImpl;
+import com.arenim.project.translator.repository.duty.DutyDaoMapper;
 import com.arenim.project.translator.repository.inventory.InventoryDaoImpl;
 import com.arenim.project.translator.repository.inventory.InventoryDaoMapper;
 import com.arenim.project.translator.repository.jobgrades.JobGradesDaoImpl;
@@ -44,6 +47,7 @@ import com.arenim.project.translator.springboot.service.auth.AuthenticationServi
 import com.arenim.project.translator.springboot.service.bank.BankService;
 import com.arenim.project.translator.springboot.service.banlist.BanListService;
 import com.arenim.project.translator.springboot.service.cars.CarsService;
+import com.arenim.project.translator.springboot.service.duty.DutyService;
 import com.arenim.project.translator.springboot.service.inventory.InventoryService;
 import com.arenim.project.translator.springboot.service.jobgrades.JobGradesService;
 import com.arenim.project.translator.springboot.service.jobs.JobService;
@@ -131,7 +135,10 @@ public class ApplicationConfig {
 	public InventoryApiDelegate inventoryApiDelegate(InventoryDao inventoryDao) {
 		return new InventoryService(inventoryDao);
 	}
-
+	@Bean
+	public DutyApiDelegate dutyApiDelegate(DutyDao dutyDao) {
+		return new DutyService(dutyDao);
+	}
 	@Bean
 	AdminAuthenticationManager adminAuthenticationManager() {
 		return new AdminAuthenticationManagerImpl();
@@ -178,6 +185,11 @@ public class ApplicationConfig {
 	@Bean
 	public InventoryDao inventoryDao(InventoryDaoMapper inventoryDaoMapper) {
 		return new InventoryDaoImpl(inventoryDaoMapper);
+	}
+
+	@Bean
+	public DutyDao dutyDao(DutyDaoMapper dutyDaoMapper) {
+		return new DutyDaoImpl(dutyDaoMapper);
 	}
 
 	// Security

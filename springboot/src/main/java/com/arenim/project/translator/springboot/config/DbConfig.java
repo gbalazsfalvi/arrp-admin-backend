@@ -5,6 +5,7 @@ import com.arenim.project.translator.repository.auth.AdminSessionDaoMapper;
 import com.arenim.project.translator.repository.bank.BankDaoMapper;
 import com.arenim.project.translator.repository.banlist.BanListDaoMapper;
 import com.arenim.project.translator.repository.cars.CarDaoMapper;
+import com.arenim.project.translator.repository.duty.DutyDaoMapper;
 import com.arenim.project.translator.repository.inventory.InventoryDaoMapper;
 import com.arenim.project.translator.repository.jobgrades.JobGradesDaoMapper;
 import com.arenim.project.translator.repository.jobs.JobDaoMapper;
@@ -98,5 +99,10 @@ public class DbConfig {
 	@Bean
 	public InventoryDaoMapper inventoryDaoMapper(@Qualifier("translatorSqlSessionTemplate") SqlSessionTemplate sqlSessionTemplate) {
 		return sqlSessionTemplate.getMapper(InventoryDaoMapper.class);
+	}
+
+	@Bean
+	public DutyDaoMapper dutyDaoMapper(@Qualifier("translatorSqlSessionTemplate") SqlSessionTemplate sqlSessionTemplate) {
+		return sqlSessionTemplate.getMapper(DutyDaoMapper.class);
 	}
 }

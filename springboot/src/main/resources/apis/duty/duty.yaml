@@ -1,0 +1,83 @@
+openapi: 3.0.0
+info:
+  description: Api Documentation
+  title: Api Documentation
+  version: "1.0"
+
+paths:
+  /duty/page:
+    post:
+      description: 'Duty list'
+      tags:
+        - duty-controller
+      operationId: pageDuty
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/PageDutyRequest'
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/PageDutyResponse'
+
+components:
+  schemas:
+
+    PageDutyRequest:
+      type: object
+      required:
+        - page
+        - search
+      properties:
+        page:
+          $ref: '../common/common.yaml#/components/schemas/PageData'
+        search:
+          $ref: '#/components/schemas/PageDutySearch'
+    PageDutySearch:
+      allOf:
+        - $ref: '../common/common.yaml#/components/schemas/PageValueSearch'
+        - type: object
+          properties:
+            identifier:
+              $ref: '../common/common.yaml#/components/schemas/description'
+            name:
+                $ref: '../common/common.yaml#/components/schemas/description'
+            fromDate:
+                $ref: '../common/common.yaml#/components/schemas/dateTime'
+            toDate:
+              $ref: '../common/common.yaml#/components/schemas/dateTime'
+            minutes:
+                $ref: '../common/common.yaml#/components/schemas/count'
+    PageDutyResponse:
+      allOf:
+        - $ref: '../common/common.yaml#/components/schemas/ResponseBase'
+        - type: object
+          required:
+            - data
+            - totalCount
+          properties:
+            data:
+              type: array
+              items:
+                $ref: '#/components/schemas/DutyDTO'
+            totalCount:
+              description: Return total records by search rules
+              type: integer
+              format: int64
+    DutyDTO:
+      type: object
+      properties:
+        identifier:
+          $ref: '../common/common.yaml#/components/schemas/description'
+        name:
+          $ref: '../common/common.yaml#/components/schemas/description'
+        savedate:
+          $ref: '../common/common.yaml#/components/schemas/dateTime'
+        minutes:
+          $ref: '../common/common.yaml#/components/schemas/count'
+
+
