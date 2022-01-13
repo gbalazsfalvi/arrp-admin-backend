@@ -145,3 +145,7 @@ paths:
   #Duty
   /duty/page:
     $ref: './duty/duty.yaml#/paths/~1duty~1page'
+  /duty/getall:
+    $ref: './duty/duty.yaml#/paths/~1duty~1getall'
+  /duty/create:
+    $ref: './duty/duty.yaml#/paths/~1duty~1create'

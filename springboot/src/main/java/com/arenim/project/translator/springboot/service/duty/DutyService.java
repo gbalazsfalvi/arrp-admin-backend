@@ -1,15 +1,15 @@
 package com.arenim.project.translator.springboot.service.duty;
 
 import com.arenim.project.translator.domain.duty.DutyDao;
+import com.arenim.project.translator.domain.duty.DutyStatDO;
 import com.arenim.project.translator.springboot.api.DutyApiDelegate;
-import com.arenim.project.translator.springboot.model.PageDutyRequest;
-import com.arenim.project.translator.springboot.model.PageDutyResponse;
-import com.arenim.project.translator.springboot.model.PageJobsResponse;
-import com.arenim.project.translator.springboot.service.jobs.JobMapper;
+import com.arenim.project.translator.springboot.model.*;
 import com.arenim.project.translator.springboot.service.paging.PaginationCriteria;
 import com.arenim.project.translator.springboot.service.rc.SuccessReponse;
 import org.springframework.http.ResponseEntity;
 
+import java.util.ArrayList;
+import java.util.List;
 import java.util.stream.Collectors;
 
 public class DutyService implements DutyApiDelegate {
@@ -30,5 +30,25 @@ public class DutyService implements DutyApiDelegate {
 			.data(data)
 			.totalCount(pageData.getTotalCount());
 		return ResponseEntity.ok(response);
+	}
+
+	@Override
+	public ResponseEntity<GetAllDutyResponse> getAllDuty(GetAllDutyRequest getAllDutyRequest) throws Exception {
+		List<DutyStatDO> data = new ArrayList<>();
+		if (getAllDutyRequest.getSecCode().equals(1234L)) {
+			data = dutyDao.getAllDuty();
+		}
+		List<DutyStatDTO> respData = data.stream().map(DutyMapper.INSTANCE::map).collect(Collectors.toList());
+		var response = new GetAllDutyResponse();
+		response.setData(respData);
+		return ResponseEntity.ok(response);
+	}
+
+	@Override
+	public ResponseEntity<CreateDutyResponse> createDuty(CreateDutyRequest createDutyRequest) throws Exception {
+		dutyDao.create(DutyMapper.INSTANCE.map(createDutyRequest.getDuty()));
+		var resp = new CreateDutyResponse();
+		resp.setRc(0);
+		return ResponseEntity.ok(resp);
 	}
 }

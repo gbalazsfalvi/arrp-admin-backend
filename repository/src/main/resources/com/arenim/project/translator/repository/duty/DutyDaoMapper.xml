@@ -1,6 +1,16 @@
 <?xml version="1.0" encoding="UTF-8" ?>
 <!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd" >
 <mapper namespace="com.arenim.project.translator.repository.duty.DutyDaoMapper">
+	<insert id="create">
+		INSERT INTO admin_duty (identifier,
+		                        minutes,
+		                        savedate,
+		                        name)
+		VALUES (#{dutyDO.identifier},
+				#{dutyDO.minutes},
+				UNIX_TIMESTAMP(#{dutyDO.savedate}),
+				#{dutyDO.name})
+	</insert>
 
 	<select id="page" resultMap="dutyMap">
 		SELECT *,FROM_UNIXTIME(savedate) as converteddate FROM  admin_duty a
@@ -14,6 +24,11 @@
 		FROM admin_duty a
 		WHERE
 		<include refid="SEARCH_PARAMS"/>
+	</select>
+	<select id="getAll" resultMap="dutyStatMap">
+		SELECT identifier,name,SUM(minutes) as minutes,CAST(FROM_UNIXTIME(savedate) as date ) as date
+		FROM `admin_duty` WHERE 1 GROUP BY identifier, date
+		ORDER BY `date` ASC
 	</select>
 
 	<sql id="SEARCH_PARAMS">
@@ -61,5 +76,11 @@
 		<result property="name" column="name"/>
 		<result property="minutes" column="minutes"/>
 		<result property="savedate" column="converteddate"/>
+	</resultMap>
+	<resultMap id="dutyStatMap" type="com.arenim.project.translator.domain.duty.DutyStatDO">
+		<id property="identifier" column="identifier"/>
+		<result property="name" column="name"/>
+		<result property="minutes" column="minutes"/>
+		<result property="date" column="date"/>
 	</resultMap>
 </mapper>

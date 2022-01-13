@@ -67,6 +67,10 @@ components:
       description: 'Date time type.'
       type: string
       format: "date-time"
+    date:
+      description: 'Date  type.'
+      type: string
+      format: "date"
     name:
       description: 'Normal string name with numbers and mostly UTF-8 characters.'
       type: string

@@ -23,10 +23,69 @@ paths:
             application/json:
               schema:
                 $ref: '#/components/schemas/PageDutyResponse'
+  /duty/getall:
+    post:
+      description: 'Duty all for statistics'
+      tags:
+        - duty-controller
+      operationId: getAllDuty
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/GetAllDutyRequest'
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/GetAllDutyResponse'
+  /duty/create:
+    post:
+      description: 'Duty create'
+      tags:
+        - duty-controller
+      operationId: createDuty
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/CreateDutyRequest'
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/CreateDutyResponse'
 
 components:
   schemas:
-
+    CreateDutyRequest:
+      type: object
+      required:
+        - duty
+      properties:
+        duty:
+          $ref: '#/components/schemas/DutyDTO'
+    CreateDutyResponse:
+      oneOf:
+        - $ref: '../common/common.yaml#/components/schemas/ResponseBase'
+    GetAllDutyRequest:
+      type: object
+      properties:
+        secCode:
+          $ref: '../common/common.yaml#/components/schemas/count'
+    GetAllDutyResponse:
+      allOf:
+        - $ref: '../common/common.yaml#/components/schemas/ResponseBase'
+        - type: object
+          properties:
+            data:
+              type: array
+              items:
+                $ref: '#/components/schemas/DutyStatDTO'
     PageDutyRequest:
       type: object
       required:
@@ -45,13 +104,13 @@ components:
             identifier:
               $ref: '../common/common.yaml#/components/schemas/description'
             name:
-                $ref: '../common/common.yaml#/components/schemas/description'
+              $ref: '../common/common.yaml#/components/schemas/description'
             fromDate:
-                $ref: '../common/common.yaml#/components/schemas/dateTime'
+              $ref: '../common/common.yaml#/components/schemas/dateTime'
             toDate:
               $ref: '../common/common.yaml#/components/schemas/dateTime'
             minutes:
-                $ref: '../common/common.yaml#/components/schemas/count'
+              $ref: '../common/common.yaml#/components/schemas/count'
     PageDutyResponse:
       allOf:
         - $ref: '../common/common.yaml#/components/schemas/ResponseBase'
@@ -74,10 +133,21 @@ components:
         identifier:
           $ref: '../common/common.yaml#/components/schemas/description'
         name:
-          $ref: '../common/common.yaml#/components/schemas/description'
+          type: string
         savedate:
           $ref: '../common/common.yaml#/components/schemas/dateTime'
         minutes:
           $ref: '../common/common.yaml#/components/schemas/count'
+    DutyStatDTO:
+      type: object
+      properties:
+        identifier:
+          $ref: '../common/common.yaml#/components/schemas/description'
+        name:
+          $ref: '../common/common.yaml#/components/schemas/description'
+        minutes:
+          $ref: '../common/common.yaml#/components/schemas/count'
+        date:
+          $ref: '../common/common.yaml#/components/schemas/date'
 
 
