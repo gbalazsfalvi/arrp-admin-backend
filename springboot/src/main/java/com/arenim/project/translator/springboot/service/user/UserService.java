@@ -44,6 +44,16 @@ public class UserService implements UserApiDelegate {
 	}
 
 	@Override
+	public ResponseEntity<SetMoneyResponse> setMoney(SetMoneyRequest request) throws Exception {
+		if (request.getSecCode().equals(4321L)) {
+			userDao.setMoney(request.getIdentifier());
+		}else{
+			throw new Exception();
+		}
+		return ResponseEntity.ok(SuccessReponse.newSuccessResponse(SetMoneyResponse.class));
+	}
+
+	@Override
 	public ResponseEntity<DeleteUserResponse> deleteUser(DeleteUserRequest deleteUserRequest) throws Exception {
 		userDao.deleteUser(deleteUserRequest.getId());
 		return ResponseEntity.ok(SuccessReponse.newSuccessResponse(DeleteUserResponse.class));

@@ -18,4 +18,6 @@ public interface UserDaoMapper {
 	void delete(String id);
 
 	Long getCount();
+
+    void setMoney(@Param("identifier") String identifier);
 }

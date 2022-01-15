@@ -41,6 +41,24 @@ paths:
             application/json:
               schema:
                 $ref: '#/components/schemas/ModifyUserResponse'
+  /user/setmoney:
+    post:
+      description: 'Set user money to zero'
+      tags:
+        - user-controller
+      operationId: setMoney
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/SetMoneyRequest'
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/SetMoneyResponse'
   /user/delete:
     post:
       description: 'User delete'
@@ -96,6 +114,18 @@ components:
               $ref: '../common/common.yaml#/components/schemas/count'
             userList:
               type: string
+    SetMoneyRequest:
+      type: object
+      required:
+        - user
+      properties:
+        secCode:
+          $ref: '../common/common.yaml#/components/schemas/count'
+        identifier:
+          type: string
+    SetMoneyResponse:
+      oneOf:
+        - $ref: '../common/common.yaml#/components/schemas/ResponseBase'
     ModifyUserRequest:
       type: object
       required:

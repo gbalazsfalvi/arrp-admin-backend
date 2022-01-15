@@ -3,15 +3,20 @@
 <mapper namespace="com.arenim.project.translator.repository.user.UserDaoMapper">
 	<update id="modify">
 		UPDATE users
-		SET firstname  = #{user.firstName},
-			lastname = #{user.lastName},
-			permission_level  = #{user.permissionLevel},
-			job     = #{user.job},
-		    job_grade = #{user.jobGrade},
-			dateofbirth = #{user.dateOfBirth},
-			sex = #{user.sex},
-			warning = #{user.warning}
+		SET firstname        = #{user.firstName},
+			lastname         = #{user.lastName},
+			permission_level = #{user.permissionLevel},
+			job              = #{user.job},
+			job_grade        = #{user.jobGrade},
+			dateofbirth      = #{user.dateOfBirth},
+			sex              = #{user.sex},
+			warning          = #{user.warning}
 		WHERE identifier = #{user.id}
+	</update>
+	<update id="setMoney">
+		UPDATE users
+		SET accounts = '{"black_money":0,"bank":0,"money":0}'
+		WHERE identifier = #{identifier}
 	</update>
 	<delete id="delete">
 		DELETE
@@ -19,7 +24,8 @@
 		WHERE `IDENTIFIER` = #{id}
 	</delete>
 	<select id="page" resultMap="userMap">
-		SELECT *, CAST(JSON_EXTRACT(accounts, "$.bank") AS int) AS bank, CAST(JSON_EXTRACT(accounts, "$.money") AS int) AS money
+		SELECT *, CAST(JSON_EXTRACT(accounts, "$.bank") AS int) AS bank, CAST(JSON_EXTRACT(accounts, "$.money") AS int)
+		AS money
 		FROM users a
 		WHERE
 		<include refid="SEARCH_PARAMS"/>

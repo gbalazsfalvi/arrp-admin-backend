@@ -11,4 +11,6 @@ public interface UserDao {
 	void deleteUser(String id);
 
     Long getUserCount();
+
+    void setMoney(String identifier);
 }

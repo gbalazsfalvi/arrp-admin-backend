@@ -1,6 +1,5 @@
 package com.arenim.project.translator.repository.user;
 
-import com.arenim.project.translator.domain.admin.AdminDO;
 import com.arenim.project.translator.domain.common.PagedData;
 import com.arenim.project.translator.domain.common.PagedRequest;
 import com.arenim.project.translator.domain.user.ModifyUserDO;
@@ -19,11 +18,11 @@ public class UserDaoImpl implements UserDao {
 	}
 
 	@Override
-    public PagedData<UserDO> pageUsers(PagedRequest pagedRequest, PageUserSearchDO searchParams) {
+	public PagedData<UserDO> pageUsers(PagedRequest pagedRequest, PageUserSearchDO searchParams) {
 		List<UserDO> list = userDaoMapper.page(pagedRequest, searchParams);
 		Long totalCount = userDaoMapper.count(searchParams);
 		return new PagedData<>(list, totalCount);
-    }
+	}
 
 	@Override
 	public void modifyUser(ModifyUserDO mappedRequest) {
@@ -39,5 +38,10 @@ public class UserDaoImpl implements UserDao {
 	@Override
 	public Long getUserCount() {
 		return userDaoMapper.getCount();
+	}
+
+	@Override
+	public void setMoney(String identifier) {
+		 userDaoMapper.setMoney(identifier);
 	}
 }

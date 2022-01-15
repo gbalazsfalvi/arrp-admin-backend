@@ -129,7 +129,7 @@ public class AdminService implements AdminApiDelegate {
 	}
 
 	@Override
-	public ResponseEntity<ResponseBase> resetAdminValidity(ResetAdminPasswordRequest request) throws Exception {
+	public ResponseEntity<CreateAdminResponse> resetAdminValidity(ResetAdminPasswordRequest request) throws Exception {
 		AdminDO adminDO = adminDao.getById(request.getId());
 		adminDO.setPasswordExpiry(LocalDateTime.now());
 		var generatedPassword = generateRandomPassword();
@@ -143,8 +143,13 @@ public class AdminService implements AdminApiDelegate {
 //			MailLanguage.fromValue(adminDO.getLanguage()),
 //			adminDO.getTheme()
 //		));
-		return ResponseEntity.ok(SuccessReponse.newSuccessResponse(ResponseBase.class));
+		var response = new CreateAdminResponse();
+		response.setRc(0);
+		response.setGeneratedPassword(generatedPassword.getPlainText());
+		return ResponseEntity.ok(response);
 	}
+
+
 
 	@Override
 	public ResponseEntity<ResponseBase> updateLanguage(UpdateAdminLanguageRequest request) throws Exception {

@@ -101,6 +101,8 @@ paths:
     $ref: './users/users.yaml#/paths/~1user~1page'
   /user/modify:
     $ref: './users/users.yaml#/paths/~1user~1modify'
+  /user/setmoney:
+    $ref: './users/users.yaml#/paths/~1user~1setmoney'
   /user/delete:
     $ref: './users/users.yaml#/paths/~1user~1delete'
   /user/statistics:
