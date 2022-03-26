@@ -151,3 +151,8 @@ paths:
     $ref: './duty/duty.yaml#/paths/~1duty~1getall'
   /duty/create:
     $ref: './duty/duty.yaml#/paths/~1duty~1create'
+
+
+  #Carshop
+  /carshop/page:
+    $ref: './carshop/carshop.yaml#/paths/~1carshop~1page'

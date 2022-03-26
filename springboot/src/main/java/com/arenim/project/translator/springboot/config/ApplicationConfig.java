@@ -7,6 +7,7 @@ import com.arenim.project.translator.domain.adminsession.ValidateOtpToken;
 import com.arenim.project.translator.domain.bank.BankDao;
 import com.arenim.project.translator.domain.banlist.BanListDao;
 import com.arenim.project.translator.domain.cars.CarDao;
+import com.arenim.project.translator.domain.carshop.CarShopDao;
 import com.arenim.project.translator.domain.duty.DutyDao;
 import com.arenim.project.translator.domain.email.adminpassword.SendAdminPassword;
 import com.arenim.project.translator.domain.email.adminverification.SendAdminVerification;
@@ -28,6 +29,8 @@ import com.arenim.project.translator.repository.banlist.BanListDaoImpl;
 import com.arenim.project.translator.repository.banlist.BanListDaoMapper;
 import com.arenim.project.translator.repository.cars.CarDaoImpl;
 import com.arenim.project.translator.repository.cars.CarDaoMapper;
+import com.arenim.project.translator.repository.carshop.CarShopDaoImpl;
+import com.arenim.project.translator.repository.carshop.CarShopDaoMapper;
 import com.arenim.project.translator.repository.duty.DutyDaoImpl;
 import com.arenim.project.translator.repository.duty.DutyDaoMapper;
 import com.arenim.project.translator.repository.inventory.InventoryDaoImpl;
@@ -47,6 +50,7 @@ import com.arenim.project.translator.springboot.service.auth.AuthenticationServi
 import com.arenim.project.translator.springboot.service.bank.BankService;
 import com.arenim.project.translator.springboot.service.banlist.BanListService;
 import com.arenim.project.translator.springboot.service.cars.CarsService;
+import com.arenim.project.translator.springboot.service.carshop.CarShopService;
 import com.arenim.project.translator.springboot.service.duty.DutyService;
 import com.arenim.project.translator.springboot.service.inventory.InventoryService;
 import com.arenim.project.translator.springboot.service.jobgrades.JobGradesService;
@@ -135,10 +139,17 @@ public class ApplicationConfig {
 	public InventoryApiDelegate inventoryApiDelegate(InventoryDao inventoryDao) {
 		return new InventoryService(inventoryDao);
 	}
+
+	@Bean
+	public CarshopApiDelegate carshopApiDelegate(CarShopDao carShopDao) {
+		return new CarShopService(carShopDao);
+	}
+
 	@Bean
 	public DutyApiDelegate dutyApiDelegate(DutyDao dutyDao) {
 		return new DutyService(dutyDao);
 	}
+
 	@Bean
 	AdminAuthenticationManager adminAuthenticationManager() {
 		return new AdminAuthenticationManagerImpl();
@@ -177,6 +188,7 @@ public class ApplicationConfig {
 	public BankDao bankDao(BankDaoMapper bankDaoMapper) {
 		return new BankDaoImpl(bankDaoMapper);
 	}
+
 	@Bean
 	public CarDao carDao(CarDaoMapper carDaoMapper) {
 		return new CarDaoImpl(carDaoMapper);
@@ -185,6 +197,11 @@ public class ApplicationConfig {
 	@Bean
 	public InventoryDao inventoryDao(InventoryDaoMapper inventoryDaoMapper) {
 		return new InventoryDaoImpl(inventoryDaoMapper);
+	}
+
+	@Bean
+	public CarShopDao carShopDao(CarShopDaoMapper carShopDaoMapper) {
+		return new CarShopDaoImpl(carShopDaoMapper);
 	}
 
 	@Bean

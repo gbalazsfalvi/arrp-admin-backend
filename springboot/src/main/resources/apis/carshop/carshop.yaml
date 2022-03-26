@@ -1,0 +1,85 @@
+openapi: 3.0.0
+info:
+  description: Api Documentation
+  title: Api Documentation
+  version: "1.0"
+
+paths:
+  /carshop/page:
+    post:
+      description: 'Car list'
+      tags:
+        - carshop-controller
+      operationId: pageCarshop
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/PageCarShopRequest'
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/PageCarShopResponse'
+
+
+components:
+  schemas:
+    PageCarShopRequest:
+      type: object
+      required:
+        - page
+        - search
+      properties:
+        page:
+          $ref: '../common/common.yaml#/components/schemas/PageData'
+        search:
+          $ref: '#/components/schemas/PageCarShopSearch'
+    PageCarShopSearch:
+      allOf:
+        - $ref: '../common/common.yaml#/components/schemas/PageValueSearch'
+        - type: object
+          properties:
+            identifier:
+              $ref: '../common/common.yaml#/components/schemas/description'
+            moneyType:
+              $ref: '../common/common.yaml#/components/schemas/description'
+            model:
+              $ref: '../common/common.yaml#/components/schemas/description'
+    PageCarShopResponse:
+      allOf:
+        - $ref: '../common/common.yaml#/components/schemas/ResponseBase'
+        - type: object
+          required:
+            - data
+            - totalCount
+          properties:
+            data:
+              type: array
+              items:
+                $ref: '#/components/schemas/CarShopDTO'
+            totalCount:
+              description: Return total records by search rules
+              type: integer
+              format: int64
+    CarShopDTO:
+      type: object
+      properties:
+        id:
+          $ref: '../common/common.yaml#/components/schemas/id'
+        identifier:
+          $ref: '../common/common.yaml#/components/schemas/description'
+        price:
+          $ref: '../common/common.yaml#/components/schemas/count'
+        moneyType:
+          $ref: '../common/common.yaml#/components/schemas/description'
+        plate:
+          $ref: '../common/common.yaml#/components/schemas/description'
+        carName:
+          $ref: '../common/common.yaml#/components/schemas/description'
+        model:
+          $ref: '../common/common.yaml#/components/schemas/description'
+
+
