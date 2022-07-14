@@ -13,6 +13,7 @@ import org.springframework.security.core.AuthenticationException;
 import org.springframework.security.core.authority.SimpleGrantedAuthority;
 import org.springframework.security.web.authentication.preauth.PreAuthenticatedAuthenticationToken;
 
+import java.io.IOException;
 import java.util.Collections;
 
 
@@ -34,9 +35,15 @@ public class HotpAuthenticationProvider implements AuthenticationProvider {
 
         OtpToken from = OtpToken.from(otpToken);
         AdminHotpAuthorizationToken adminHotpAuthorizationToken = AdminHotpAuthorizationToken.getInstance(sessionId, otpToken);
-        var adminSession = validateOtpToken.validateOtp(adminHotpAuthorizationToken);
-        adminSessionDao.update(adminSession);
-        return getToken(adminSession);
+		AdminSessionDO adminSession = null;
+		try {
+			adminSession = validateOtpToken.validateOtp(adminHotpAuthorizationToken);
+		} catch (IOException e) {
+			e.printStackTrace();
+		}
+		adminSessionDao.update(adminSession);
+		assert adminSession != null;
+		return getToken(adminSession);
     }
 
     @Override
