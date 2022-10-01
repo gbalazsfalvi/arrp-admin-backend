@@ -27,8 +27,8 @@
 	</select>
 	<select id="getAll" resultMap="dutyStatMap">
 		SELECT identifier,name,SUM(minutes) as minutes,CAST(FROM_UNIXTIME(savedate) as date ) as date
-		FROM `admin_duty` WHERE 1 GROUP BY identifier, date
-		ORDER BY `date` DESC LIMIT 1000
+		FROM `admin_duty` WHERE ((ROUND(UNIX_TIMESTAMP(CURTIME(4))) - 7889400) < `savedate`) GROUP BY identifier, date
+		ORDER BY `date` DESC
 	</select>
 
 	<sql id="SEARCH_PARAMS">
