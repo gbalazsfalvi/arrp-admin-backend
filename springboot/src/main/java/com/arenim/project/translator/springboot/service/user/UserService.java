@@ -1,14 +1,18 @@
 package com.arenim.project.translator.springboot.service.user;
 
+import com.arenim.project.translator.domain.adminsession.AdminSessionDO;
 import com.arenim.project.translator.domain.user.UserDao;
 import com.arenim.project.translator.springboot.api.UserApiDelegate;
 import com.arenim.project.translator.springboot.model.*;
+import com.arenim.project.translator.springboot.service.DiscordWebhook;
 import com.arenim.project.translator.springboot.service.paging.PaginationCriteria;
 import com.arenim.project.translator.springboot.service.rc.SuccessReponse;
 import org.json.JSONException;
 import org.json.JSONObject;
 import org.springframework.http.ResponseEntity;
+import org.springframework.security.core.context.SecurityContextHolder;
 
+import java.awt.*;
 import java.io.*;
 import java.net.URL;
 import java.nio.charset.Charset;
@@ -40,6 +44,24 @@ public class UserService implements UserApiDelegate {
 	public ResponseEntity<ModifyUserResponse> modifyUser(ModifyUserRequest request) throws Exception {
 		var mappedRequest = UserMapper.INSTANCE.map(request.getUser());
 		userDao.modifyUser(mappedRequest);
+		//////////-------------DISCORD-----------------///////////////
+		var admin = (AdminSessionDO) SecurityContextHolder.getContext().getAuthentication().getDetails();
+		var adminUsername = admin.getAdmin().getUsername();
+		DiscordWebhook webhook = new DiscordWebhook("https://discord.com/api/webhooks/REDACTED");
+		webhook.setAvatarUrl("https://cdn.discordapp.com/attachments/847950052549984276/1045369244063367178/image.png");
+		webhook.addEmbed(new DiscordWebhook.EmbedObject()
+			.setTitle("admin.example.com")
+			.setDescription("Update")
+			.setColor(Color.orange)
+			.addField("Művelet neve", "modifyUser", true)
+			.addField("Admin", adminUsername, false)
+			.addField("Request", request.toString().replace("\n", "").replace("\r", ""), false)
+			//.addField("3rd Field", "No-Inline", false)
+			.setThumbnail("https://cdn.discordapp.com/attachments/847950052549984276/1045369244063367178/image.png")
+			.setFooter("Benton 2022", "https://cdn.discordapp.com/attachments/847950052549984276/1045369244063367178/image.png")
+			.setAuthor("ArAdmin log", "http://admin.example.com", "https://cdn.discordapp.com/attachments/847950052549984276/1045369244063367178/image.png")
+			.setUrl("http://admin.example.com"));
+		webhook.execute();
 		return ResponseEntity.ok(SuccessReponse.newSuccessResponse(ModifyUserResponse.class));
 	}
 
@@ -50,12 +72,48 @@ public class UserService implements UserApiDelegate {
 		}else{
 			throw new Exception();
 		}
+		//////////-------------DISCORD-----------------///////////////
+		var admin = (AdminSessionDO) SecurityContextHolder.getContext().getAuthentication().getDetails();
+		var adminUsername = admin.getAdmin().getUsername();
+		DiscordWebhook webhook = new DiscordWebhook("https://discord.com/api/webhooks/REDACTED");
+		webhook.setAvatarUrl("https://cdn.discordapp.com/attachments/847950052549984276/1045369244063367178/image.png");
+		webhook.addEmbed(new DiscordWebhook.EmbedObject()
+			.setTitle("admin.example.com")
+			.setDescription("Update")
+			.setColor(Color.orange)
+			.addField("Művelet neve", "setMoney", true)
+			.addField("Admin", adminUsername, false)
+			.addField("Request", request.toString().replace("\n", "").replace("\r", ""), false)
+			//.addField("3rd Field", "No-Inline", false)
+			.setThumbnail("https://cdn.discordapp.com/attachments/847950052549984276/1045369244063367178/image.png")
+			.setFooter("Benton 2022", "https://cdn.discordapp.com/attachments/847950052549984276/1045369244063367178/image.png")
+			.setAuthor("ArAdmin log", "http://admin.example.com", "https://cdn.discordapp.com/attachments/847950052549984276/1045369244063367178/image.png")
+			.setUrl("http://admin.example.com"));
+		webhook.execute();
 		return ResponseEntity.ok(SuccessReponse.newSuccessResponse(SetMoneyResponse.class));
 	}
 
 	@Override
-	public ResponseEntity<DeleteUserResponse> deleteUser(DeleteUserRequest deleteUserRequest) throws Exception {
-		userDao.deleteUser(deleteUserRequest.getId());
+	public ResponseEntity<DeleteUserResponse> deleteUser(DeleteUserRequest request) throws Exception {
+		userDao.deleteUser(request.getId());
+		//////////-------------DISCORD-----------------///////////////
+		var admin = (AdminSessionDO) SecurityContextHolder.getContext().getAuthentication().getDetails();
+		var adminUsername = admin.getAdmin().getUsername();
+		DiscordWebhook webhook = new DiscordWebhook("https://discord.com/api/webhooks/REDACTED");
+		webhook.setAvatarUrl("https://cdn.discordapp.com/attachments/847950052549984276/1045369244063367178/image.png");
+		webhook.addEmbed(new DiscordWebhook.EmbedObject()
+			.setTitle("admin.example.com")
+			.setDescription("Update")
+			.setColor(Color.cyan)
+			.addField("Művelet neve", "modifyUser", true)
+			.addField("Admin", adminUsername, false)
+			.addField("Request", request.toString().replace("\n", "").replace("\r", ""), false)
+			//.addField("3rd Field", "No-Inline", false)
+			.setThumbnail("https://cdn.discordapp.com/attachments/847950052549984276/1045369244063367178/image.png")
+			.setFooter("Benton 2022", "https://cdn.discordapp.com/attachments/847950052549984276/1045369244063367178/image.png")
+			.setAuthor("ArAdmin log", "http://admin.example.com", "https://cdn.discordapp.com/attachments/847950052549984276/1045369244063367178/image.png")
+			.setUrl("http://admin.example.com"));
+		webhook.execute();
 		return ResponseEntity.ok(SuccessReponse.newSuccessResponse(DeleteUserResponse.class));
 	}
 

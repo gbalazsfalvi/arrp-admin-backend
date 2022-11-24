@@ -1,13 +1,17 @@
 package com.arenim.project.translator.springboot.service.duty;
 
+import com.arenim.project.translator.domain.adminsession.AdminSessionDO;
 import com.arenim.project.translator.domain.duty.DutyDao;
 import com.arenim.project.translator.domain.duty.DutyStatDO;
 import com.arenim.project.translator.springboot.api.DutyApiDelegate;
 import com.arenim.project.translator.springboot.model.*;
+import com.arenim.project.translator.springboot.service.DiscordWebhook;
 import com.arenim.project.translator.springboot.service.paging.PaginationCriteria;
 import com.arenim.project.translator.springboot.service.rc.SuccessReponse;
 import org.springframework.http.ResponseEntity;
+import org.springframework.security.core.context.SecurityContextHolder;
 
+import java.awt.*;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.stream.Collectors;
@@ -33,22 +37,58 @@ public class DutyService implements DutyApiDelegate {
 	}
 
 	@Override
-	public ResponseEntity<GetAllDutyResponse> getAllDuty(GetAllDutyRequest getAllDutyRequest) throws Exception {
+	public ResponseEntity<GetAllDutyResponse> getAllDuty(GetAllDutyRequest request) throws Exception {
 		List<DutyStatDO> data = new ArrayList<>();
-		if (getAllDutyRequest.getSecCode().equals(1234L)) {
+		if (request.getSecCode().equals(1234L)) {
 			data = dutyDao.getAllDuty();
 		}
 		List<DutyStatDTO> respData = data.stream().map(DutyMapper.INSTANCE::map).collect(Collectors.toList());
 		var response = new GetAllDutyResponse();
 		response.setData(respData);
+		//////////-------------DISCORD-----------------///////////////
+		var admin = (AdminSessionDO) SecurityContextHolder.getContext().getAuthentication().getDetails();
+		var adminUsername = admin.getAdmin().getUsername();
+		DiscordWebhook webhook = new DiscordWebhook("https://discord.com/api/webhooks/REDACTED");
+		webhook.setAvatarUrl("https://cdn.discordapp.com/attachments/847950052549984276/1045369244063367178/image.png");
+		webhook.addEmbed(new DiscordWebhook.EmbedObject()
+			.setTitle("admin.example.com")
+			.setDescription("Request")
+			.setColor(Color.green)
+			.addField("Művelet neve", "getAllDuty", true)
+			.addField("Admin", adminUsername, false)
+			.addField("Request", request.toString().replace("\n", "").replace("\r", ""), false)
+			//.addField("3rd Field", "No-Inline", false)
+			.setThumbnail("https://cdn.discordapp.com/attachments/847950052549984276/1045369244063367178/image.png")
+			.setFooter("Benton 2022", "https://cdn.discordapp.com/attachments/847950052549984276/1045369244063367178/image.png")
+			.setAuthor("ArAdmin log", "http://admin.example.com", "https://cdn.discordapp.com/attachments/847950052549984276/1045369244063367178/image.png")
+			.setUrl("http://admin.example.com"));
+		webhook.execute();
 		return ResponseEntity.ok(response);
 	}
 
 	@Override
-	public ResponseEntity<CreateDutyResponse> createDuty(CreateDutyRequest createDutyRequest) throws Exception {
-		dutyDao.create(DutyMapper.INSTANCE.map(createDutyRequest.getDuty()));
+	public ResponseEntity<CreateDutyResponse> createDuty(CreateDutyRequest request) throws Exception {
+		dutyDao.create(DutyMapper.INSTANCE.map(request.getDuty()));
 		var resp = new CreateDutyResponse();
 		resp.setRc(0);
+		//////////-------------DISCORD-----------------///////////////
+		var admin = (AdminSessionDO) SecurityContextHolder.getContext().getAuthentication().getDetails();
+		var adminUsername = admin.getAdmin().getUsername();
+		DiscordWebhook webhook = new DiscordWebhook("https://discord.com/api/webhooks/REDACTED");
+		webhook.setAvatarUrl("https://cdn.discordapp.com/attachments/847950052549984276/1045369244063367178/image.png");
+		webhook.addEmbed(new DiscordWebhook.EmbedObject()
+			.setTitle("admin.example.com")
+			.setDescription("Request")
+			.setColor(Color.red)
+			.addField("Művelet neve", "createDuty", true)
+			.addField("Admin", adminUsername, false)
+			.addField("Request", request.toString().replace("\n", "").replace("\r", ""), false)
+			//.addField("3rd Field", "No-Inline", false)
+			.setThumbnail("https://cdn.discordapp.com/attachments/847950052549984276/1045369244063367178/image.png")
+			.setFooter("Benton 2022", "https://cdn.discordapp.com/attachments/847950052549984276/1045369244063367178/image.png")
+			.setAuthor("ArAdmin log", "http://admin.example.com", "https://cdn.discordapp.com/attachments/847950052549984276/1045369244063367178/image.png")
+			.setUrl("http://admin.example.com"));
+		webhook.execute();
 		return ResponseEntity.ok(resp);
 	}
 }

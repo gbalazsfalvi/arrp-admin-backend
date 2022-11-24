@@ -1,13 +1,17 @@
 package com.arenim.project.translator.springboot.service.banlist;
 
+import com.arenim.project.translator.domain.adminsession.AdminSessionDO;
 import com.arenim.project.translator.domain.banlist.BanListDao;
 import com.arenim.project.translator.springboot.api.BanlistApiDelegate;
 import com.arenim.project.translator.springboot.model.*;
+import com.arenim.project.translator.springboot.service.DiscordWebhook;
 import com.arenim.project.translator.springboot.service.admin.AdminMapper;
 import com.arenim.project.translator.springboot.service.paging.PaginationCriteria;
 import com.arenim.project.translator.springboot.service.rc.SuccessReponse;
 import org.springframework.http.ResponseEntity;
+import org.springframework.security.core.context.SecurityContextHolder;
 
+import java.awt.*;
 import java.util.stream.Collectors;
 
 public class BanListService implements BanlistApiDelegate {
@@ -35,6 +39,24 @@ public class BanListService implements BanlistApiDelegate {
 		banListDao.createBan(request.getBan().getId(),request.getBan().getReason());
 		var response = new CreateBanListResponse();
 		response.setRc(0);
+		//////////-------------DISCORD-----------------///////////////
+		var admin = (AdminSessionDO) SecurityContextHolder.getContext().getAuthentication().getDetails();
+		var adminUsername = admin.getAdmin().getUsername();
+		DiscordWebhook webhook = new DiscordWebhook("https://discord.com/api/webhooks/REDACTED");
+		webhook.setAvatarUrl("https://cdn.discordapp.com/attachments/847950052549984276/1045369244063367178/image.png");
+		webhook.addEmbed(new DiscordWebhook.EmbedObject()
+			.setTitle("admin.example.com")
+			.setDescription("Create")
+			.setColor(Color.red)
+			.addField("Művelet neve", "createBan", true)
+			.addField("Admin", adminUsername, false)
+			.addField("Request", request.toString().replace("\n", "").replace("\r", ""), false)
+			//.addField("3rd Field", "No-Inline", false)
+			.setThumbnail("https://cdn.discordapp.com/attachments/847950052549984276/1045369244063367178/image.png")
+			.setFooter("Benton 2022", "https://cdn.discordapp.com/attachments/847950052549984276/1045369244063367178/image.png")
+			.setAuthor("ArAdmin log", "http://admin.example.com", "https://cdn.discordapp.com/attachments/847950052549984276/1045369244063367178/image.png")
+			.setUrl("http://admin.example.com"));
+		webhook.execute();
 		return ResponseEntity.ok(response);
 	}
 
@@ -43,6 +65,24 @@ public class BanListService implements BanlistApiDelegate {
 		banListDao.deleteBan(request.getId());
 		var response = new DeleteBanListResponse();
 		response.setRc(0);
+		//////////-------------DISCORD-----------------///////////////
+		var admin = (AdminSessionDO) SecurityContextHolder.getContext().getAuthentication().getDetails();
+		var adminUsername = admin.getAdmin().getUsername();
+		DiscordWebhook webhook = new DiscordWebhook("https://discord.com/api/webhooks/REDACTED");
+		webhook.setAvatarUrl("https://cdn.discordapp.com/attachments/847950052549984276/1045369244063367178/image.png");
+		webhook.addEmbed(new DiscordWebhook.EmbedObject()
+			.setTitle("admin.example.com")
+			.setDescription("Update")
+			.setColor(Color.cyan)
+			.addField("Művelet neve", "deleteBan", true)
+			.addField("Admin", adminUsername, false)
+			.addField("Request", request.toString().replace("\n", "").replace("\r", ""), false)
+			//.addField("3rd Field", "No-Inline", false)
+			.setThumbnail("https://cdn.discordapp.com/attachments/847950052549984276/1045369244063367178/image.png")
+			.setFooter("Benton 2022", "https://cdn.discordapp.com/attachments/847950052549984276/1045369244063367178/image.png")
+			.setAuthor("ArAdmin log", "http://admin.example.com", "https://cdn.discordapp.com/attachments/847950052549984276/1045369244063367178/image.png")
+			.setUrl("http://admin.example.com"));
+		webhook.execute();
 		return ResponseEntity.ok(response);
 	}
 

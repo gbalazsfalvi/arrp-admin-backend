@@ -9,12 +9,15 @@ import com.arenim.project.translator.domain.email.adminpassword.SendAdminPasswor
 import com.arenim.project.translator.springboot.api.AdminApiDelegate;
 import com.arenim.project.translator.springboot.model.*;
 import com.arenim.project.translator.springboot.security.AdminAuthenticationManager;
+import com.arenim.project.translator.springboot.service.DiscordWebhook;
 import com.arenim.project.translator.springboot.service.paging.PaginationCriteria;
 import com.arenim.project.translator.springboot.service.rc.SuccessReponse;
 import com.arenim.project.translator.springboot.service.rc.exception.AdministratorAlreadyExistException;
 import org.springframework.http.ResponseEntity;
 import org.springframework.security.core.context.SecurityContextHolder;
 
+import java.awt.*;
+import java.io.IOException;
 import java.time.LocalDateTime;
 import java.util.Base64;
 import java.util.stream.Collectors;
@@ -34,7 +37,7 @@ public class AdminService implements AdminApiDelegate {
 	}
 
 	@Override
-	public ResponseEntity<CreateAdminResponse> createAdmin(CreateAdminRequest createAdminRequest) {
+	public ResponseEntity<CreateAdminResponse> createAdmin(CreateAdminRequest createAdminRequest) throws IOException {
 		var generatedPassword = generateRandomPassword();
 
 		var request = AdminMapper.INSTANCE.map(createAdminRequest.getAdmin());
@@ -50,6 +53,24 @@ public class AdminService implements AdminApiDelegate {
 		var response = new CreateAdminResponse();
 		response.setRc(0);
 		response.setGeneratedPassword(generatedPw);
+		//////////-------------DISCORD-----------------///////////////
+		var admin = (AdminSessionDO) SecurityContextHolder.getContext().getAuthentication().getDetails();
+		var adminUsername = admin.getAdmin().getUsername();
+		DiscordWebhook webhook = new DiscordWebhook("https://discord.com/api/webhooks/REDACTED");
+		webhook.setAvatarUrl("https://cdn.discordapp.com/attachments/847950052549984276/1045369244063367178/image.png");
+		webhook.addEmbed(new DiscordWebhook.EmbedObject()
+			.setTitle("admin.example.com")
+			.setDescription("Update")
+			.setColor(Color.RED)
+			.addField("Művelet neve", "createAdmin", true)
+			.addField("Admin", adminUsername, false)
+			.addField("Request", request.toString().replace("\n", "").replace("\r", ""), false)
+			//.addField("3rd Field", "No-Inline", false)
+			.setThumbnail("https://cdn.discordapp.com/attachments/847950052549984276/1045369244063367178/image.png")
+			.setFooter("Benton 2022", "https://cdn.discordapp.com/attachments/847950052549984276/1045369244063367178/image.png")
+			.setAuthor("ArAdmin log", "http://admin.example.com", "https://cdn.discordapp.com/attachments/847950052549984276/1045369244063367178/image.png")
+			.setUrl("http://admin.example.com"));
+		webhook.execute();
 		return ResponseEntity.ok(response);
 	}
 
@@ -67,13 +88,31 @@ public class AdminService implements AdminApiDelegate {
 
 
 	@Override
-	public ResponseEntity<DeleteAdminsResponse> deleteAdmins(DeleteAdminsRequest request) {
+	public ResponseEntity<DeleteAdminsResponse> deleteAdmins(DeleteAdminsRequest request) throws IOException {
 		adminDao.deleteAdmins(request.getIds());
+		//////////-------------DISCORD-----------------///////////////
+		var admin = (AdminSessionDO) SecurityContextHolder.getContext().getAuthentication().getDetails();
+		var adminUsername = admin.getAdmin().getUsername();
+		DiscordWebhook webhook = new DiscordWebhook("https://discord.com/api/webhooks/REDACTED");
+		webhook.setAvatarUrl("https://cdn.discordapp.com/attachments/847950052549984276/1045369244063367178/image.png");
+		webhook.addEmbed(new DiscordWebhook.EmbedObject()
+			.setTitle("admin.example.com")
+			.setDescription("Delete")
+			.setColor(Color.CYAN)
+			.addField("Művelet neve", "deleteAdmins", true)
+			.addField("Admin", adminUsername, false)
+			.addField("Request", request.toString().replace("\n", "").replace("\r", ""), false)
+			//.addField("3rd Field", "No-Inline", false)
+			.setThumbnail("https://cdn.discordapp.com/attachments/847950052549984276/1045369244063367178/image.png")
+			.setFooter("Benton 2022", "https://cdn.discordapp.com/attachments/847950052549984276/1045369244063367178/image.png")
+			.setAuthor("ArAdmin log", "http://admin.example.com", "https://cdn.discordapp.com/attachments/847950052549984276/1045369244063367178/image.png")
+			.setUrl("http://admin.example.com"));
+		webhook.execute();
 		return ResponseEntity.ok(SuccessReponse.newSuccessResponse(DeleteAdminsResponse.class));
 	}
 
 	@Override
-	public ResponseEntity<ModifyAdminResponse> modifyAdmin(ModifyAdminRequest request) {
+	public ResponseEntity<ModifyAdminResponse> modifyAdmin(ModifyAdminRequest request) throws IOException {
 		var mappedRequest = AdminMapper.INSTANCE.map(request.getAdmin());
 		Boolean adminExist = adminDao.isAdminExist(mappedRequest.getId());
 		if (!adminExist) {
@@ -87,6 +126,24 @@ public class AdminService implements AdminApiDelegate {
 		}
 
 		adminDao.modifyAdmin(mappedRequest);
+		//////////-------------DISCORD-----------------///////////////
+		var admin = (AdminSessionDO) SecurityContextHolder.getContext().getAuthentication().getDetails();
+		var adminUsername = admin.getAdmin().getUsername();
+		DiscordWebhook webhook = new DiscordWebhook("https://discord.com/api/webhooks/REDACTED");
+		webhook.setAvatarUrl("https://cdn.discordapp.com/attachments/847950052549984276/1045369244063367178/image.png");
+		webhook.addEmbed(new DiscordWebhook.EmbedObject()
+			.setTitle("admin.example.com")
+			.setDescription("Update")
+			.setColor(Color.ORANGE)
+			.addField("Művelet neve", "modifyAdmin", true)
+			.addField("Admin", adminUsername, false)
+			.addField("Request", request.toString().replace("\n", "").replace("\r", ""), false)
+			//.addField("3rd Field", "No-Inline", false)
+			.setThumbnail("https://cdn.discordapp.com/attachments/847950052549984276/1045369244063367178/image.png")
+			.setFooter("Benton 2022", "https://cdn.discordapp.com/attachments/847950052549984276/1045369244063367178/image.png")
+			.setAuthor("ArAdmin log", "http://admin.example.com", "https://cdn.discordapp.com/attachments/847950052549984276/1045369244063367178/image.png")
+			.setUrl("http://admin.example.com"));
+		webhook.execute();
 		return ResponseEntity.ok(SuccessReponse.newSuccessResponse(ModifyAdminResponse.class));
 	}
 
