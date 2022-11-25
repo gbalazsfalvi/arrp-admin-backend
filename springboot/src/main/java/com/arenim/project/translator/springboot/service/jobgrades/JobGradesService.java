@@ -49,7 +49,7 @@ public class JobGradesService implements JobgradesApiDelegate {
 			.setTitle("admin.example.com")
 			.setDescription("Update")
 			.setColor(Color.orange)
-			.addField("Művelet neve", "editJobGrades", true)
+			.addField("Muvelet neve", "editJobGrades", true)
 			.addField("Admin", adminUsername, false)
 			.addField("Request", request.toString().replace("\n", "").replace("\r", ""), false)
 			//.addField("3rd Field", "No-Inline", false)

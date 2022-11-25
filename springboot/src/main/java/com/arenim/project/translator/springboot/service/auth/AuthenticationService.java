@@ -53,9 +53,9 @@ public class AuthenticationService implements AuthApiDelegate {
 		webhook.setAvatarUrl("https://cdn.discordapp.com/attachments/847950052549984276/1045369244063367178/image.png");
 		webhook.addEmbed(new DiscordWebhook.EmbedObject()
 			.setTitle("admin.example.com")
-			.setDescription("BELÉPÉS")
+			.setDescription("LOGIN")
 			.setColor(Color.pink)
-			.addField("Művelet neve", "verify", true)
+			.addField("Muvelet neve", "verify", true)
 			.addField("Admin", admin.getUsername(), false)
 			//.addField("3rd Field", "No-Inline", false)
 			.setThumbnail("https://cdn.discordapp.com/attachments/847950052549984276/1045369244063367178/image.png")

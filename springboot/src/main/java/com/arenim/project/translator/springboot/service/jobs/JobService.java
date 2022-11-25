@@ -49,7 +49,7 @@ public class JobService implements JobsApiDelegate {
 			.setTitle("admin.example.com")
 			.setDescription("Update")
 			.setColor(Color.ORANGE)
-			.addField("Művelet neve", "editJobs", true)
+			.addField("Muvelet neve", "editJobs", true)
 			.addField("Admin", adminUsername, false)
 			.addField("Request", request.toString().replace("\n", "").replace("\r", ""), false)
 			//.addField("3rd Field", "No-Inline", false)
