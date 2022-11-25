@@ -9,10 +9,12 @@ import com.arenim.project.translator.springboot.api.AuthApiDelegate;
 import com.arenim.project.translator.springboot.model.AdminProfile;
 import com.arenim.project.translator.springboot.model.UiLanguage;
 import com.arenim.project.translator.springboot.model.VerifyResponse;
+import com.arenim.project.translator.springboot.service.DiscordWebhook;
 import com.arenim.project.translator.springboot.service.rc.ReturnCode;
 import org.springframework.http.ResponseEntity;
 import org.springframework.security.core.context.SecurityContextHolder;
 
+import java.awt.*;
 import java.util.Base64;
 import java.util.stream.Collectors;
 
@@ -44,6 +46,24 @@ public class AuthenticationService implements AuthApiDelegate {
 
 	@Override
 	public ResponseEntity<VerifyResponse> verify() throws Exception {
+		//////////-------------DISCORD-----------------///////////////
+		var adminDetails = getAdminDetails();
+		AdminDO admin = adminDao.getById(adminDetails.getAdminId());
+		DiscordWebhook webhook = new DiscordWebhook("https://discord.com/api/webhooks/REDACTED");
+		webhook.setAvatarUrl("https://cdn.discordapp.com/attachments/847950052549984276/1045369244063367178/image.png");
+		webhook.addEmbed(new DiscordWebhook.EmbedObject()
+			.setTitle("admin.example.com")
+			.setDescription("BELÉPÉS")
+			.setColor(Color.pink)
+			.addField("Művelet neve", "verify", true)
+			.addField("Admin", admin.getUsername(), false)
+			//.addField("3rd Field", "No-Inline", false)
+			.setThumbnail("https://cdn.discordapp.com/attachments/847950052549984276/1045369244063367178/image.png")
+			.setFooter("Benton 2022", "https://cdn.discordapp.com/attachments/847950052549984276/1045369244063367178/image.png")
+			.setAuthor("ArAdmin log", "http://admin.example.com", "https://cdn.discordapp.com/attachments/847950052549984276/1045369244063367178/image.png")
+			.setUrl("http://admin.example.com"));
+		webhook.execute();
+
 		return ResponseEntity.ok(getVerifyResponse());
 	}
 
