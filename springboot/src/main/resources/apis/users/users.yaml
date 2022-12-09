@@ -95,9 +95,97 @@ paths:
             application/json:
               schema:
                 $ref: '#/components/schemas/StatisticsResponse'
+  /user/total-stat:
+    post:
+      description: 'Total statistics'
+      tags:
+        - user-controller
+      operationId: getTotalStats
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/TotalStatRequest'
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/TotalStatResponse'
+  /user/money-live-stat:
+    post:
+      description: 'Money live statistics'
+      tags:
+        - user-controller
+      operationId: getMoneyStats
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/GetMoneyStatsRequest'
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/GetMoneyStatsResponse'
 
 components:
   schemas:
+    GetMoneyStatsRequest:
+      type: object
+      properties:
+        count:
+          $ref: '../common/common.yaml#/components/schemas/count'
+    GetMoneyStatsResponse:
+      allOf:
+        - $ref: '../common/common.yaml#/components/schemas/ResponseBase'
+        - type: object
+          properties:
+            moneyList:
+              type: array
+              items:
+                $ref: '#/components/schemas/MoneyCountDTO'
+            bankList:
+              type: array
+              items:
+                $ref: '#/components/schemas/MoneyCountDTO'
+    TotalStatRequest:
+      type: object
+      properties:
+        count:
+          $ref: '../common/common.yaml#/components/schemas/count'
+    TotalStatResponse:
+      allOf:
+        - $ref: '../common/common.yaml#/components/schemas/ResponseBase'
+        - type: object
+          properties:
+            totalUsers:
+              $ref: '../common/common.yaml#/components/schemas/count'
+            totalCars:
+              $ref: '../common/common.yaml#/components/schemas/count'
+            totalMoney:
+              $ref: '../common/common.yaml#/components/schemas/count'
+            totalBank:
+              $ref: '../common/common.yaml#/components/schemas/count'
+            totalMale:
+              $ref: '../common/common.yaml#/components/schemas/count'
+            totalFemale:
+              $ref: '../common/common.yaml#/components/schemas/count'
+            totalUnknown:
+              $ref: '../common/common.yaml#/components/schemas/count'
+            totalHouses:
+              $ref: '../common/common.yaml#/components/schemas/count'
+            totalJobs:
+              $ref: '../common/common.yaml#/components/schemas/count'
+            totalUnemployed:
+              $ref: '../common/common.yaml#/components/schemas/count'
+            totalStored:
+              $ref: '../common/common.yaml#/components/schemas/count'
+            totalUnique:
+              $ref: '../common/common.yaml#/components/schemas/count'
     StatisticsRequest:
       type: object
       properties:
@@ -239,5 +327,12 @@ components:
           type: string
         warning:
           $ref: '../common/common.yaml#/components/schemas/count'
+    MoneyCountDTO:
+      type: object
+      properties:
+        amount:
+          $ref: '../common/common.yaml#/components/schemas/count'
+        dateName:
+          type: string
 
 

@@ -1,6 +1,7 @@
 package com.arenim.project.translator.springboot.service.user;
 
 import com.arenim.project.translator.domain.adminsession.AdminSessionDO;
+import com.arenim.project.translator.domain.user.TotalStatsDO;
 import com.arenim.project.translator.domain.user.UserDao;
 import com.arenim.project.translator.springboot.api.UserApiDelegate;
 import com.arenim.project.translator.springboot.model.*;
@@ -69,7 +70,7 @@ public class UserService implements UserApiDelegate {
 	public ResponseEntity<SetMoneyResponse> setMoney(SetMoneyRequest request) throws Exception {
 		if (request.getSecCode().equals(4321L)) {
 			userDao.setMoney(request.getIdentifier());
-		}else{
+		} else {
 			throw new Exception();
 		}
 		//////////-------------DISCORD-----------------///////////////
@@ -125,13 +126,35 @@ public class UserService implements UserApiDelegate {
 		Integer num = (Integer) json.get("clients");
 		String json2 = readJsonFromUrlString("http://203.0.113.10:30120/players.json");
 		response.setUserList(json2);
-		response.setCurrentNumber( num.longValue() );
+		response.setCurrentNumber(num.longValue());
 		response.setAllNumber(count);
 		response.setRc(0);
 		return ResponseEntity.ok(response);
 	}
 
-	private  String readAll(Reader rd) throws IOException {
+
+	@Override
+	public ResponseEntity<GetMoneyStatsResponse> getMoneyStats(GetMoneyStatsRequest getMoneyStatsRequest) throws Exception {
+		var moneyCountDOList = userDao.getMoneyStats(getMoneyStatsRequest.getCount());
+		var bankDOList = userDao.getBankStats(getMoneyStatsRequest.getCount());
+		GetMoneyStatsResponse response = new GetMoneyStatsResponse();
+		response.setRc(0);
+		var mappedMoney = moneyCountDOList.stream().map(UserMapper.INSTANCE::map).collect(Collectors.toList());
+		var mappedBank = bankDOList.stream().map(UserMapper.INSTANCE::map).collect(Collectors.toList());
+		response.setMoneyList(mappedMoney);
+		response.setBankList(mappedBank);
+		return ResponseEntity.ok(response);
+	}
+
+	@Override
+	public ResponseEntity<TotalStatResponse> getTotalStats(TotalStatRequest totalStatRequest) throws Exception {
+		var totalStats = userDao.getTotalStats();
+		var mappedStats = UserMapper.INSTANCE.map(totalStats);
+		mappedStats.setRc(0);
+		return ResponseEntity.ok(mappedStats);
+	}
+
+	private String readAll(Reader rd) throws IOException {
 		StringBuilder sb = new StringBuilder();
 		int cp;
 		while ((cp = rd.read()) != -1) {
@@ -151,6 +174,7 @@ public class UserService implements UserApiDelegate {
 			is.close();
 		}
 	}
+
 	public String readJsonFromUrlString(String url) throws IOException, JSONException {
 		InputStream is = new URL(url).openStream();
 		try {

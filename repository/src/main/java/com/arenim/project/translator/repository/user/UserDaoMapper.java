@@ -2,6 +2,7 @@ package com.arenim.project.translator.repository.user;
 
 import com.arenim.project.translator.domain.common.PagedRequest;
 import com.arenim.project.translator.domain.user.ModifyUserDO;
+import com.arenim.project.translator.domain.user.MoneyCountDO;
 import com.arenim.project.translator.domain.user.PageUserSearchDO;
 import com.arenim.project.translator.domain.user.UserDO;
 import org.apache.ibatis.annotations.Param;
@@ -20,4 +21,32 @@ public interface UserDaoMapper {
 	Long getCount();
 
     void setMoney(@Param("identifier") String identifier);
+
+    List<MoneyCountDO> getMoneyStats(@Param("count")Long count);
+
+	List<MoneyCountDO> getBankStats(@Param("count") Long count);
+
+	Long getTotalBank();
+
+	Long getTotalMoney();
+
+	Long getTotalCars();
+
+	Long getTotalFemale();
+
+	Long getTotalMale();
+
+	Long getTotalUnknown();
+
+	Long getTotalUsers();
+
+	Long getTotalJobs();
+
+	Long getTotalHouses();
+
+	Long getTotalStored();
+
+	Long getTotalUnique();
+
+	Long getTotalUnemployed();
 }

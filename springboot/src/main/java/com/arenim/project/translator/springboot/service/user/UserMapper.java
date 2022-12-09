@@ -1,11 +1,7 @@
 package com.arenim.project.translator.springboot.service.user;
 
-import com.arenim.project.translator.domain.user.ModifyUserDO;
-import com.arenim.project.translator.domain.user.PageUserSearchDO;
-import com.arenim.project.translator.domain.user.UserDO;
-import com.arenim.project.translator.springboot.model.ModifyUserDTO;
-import com.arenim.project.translator.springboot.model.PageUserSearch;
-import com.arenim.project.translator.springboot.model.UserDTO;
+import com.arenim.project.translator.domain.user.*;
+import com.arenim.project.translator.springboot.model.*;
 import org.mapstruct.Mapper;
 import org.mapstruct.factory.Mappers;
 
@@ -18,4 +14,8 @@ public interface UserMapper {
 	UserDTO map(UserDO userDO);
 
 	ModifyUserDO map(ModifyUserDTO dto);
+
+	MoneyCountDTO map(MoneyCountDO moneyCountDO);
+
+	TotalStatResponse map(TotalStatsDO totalStatsDO);
 }

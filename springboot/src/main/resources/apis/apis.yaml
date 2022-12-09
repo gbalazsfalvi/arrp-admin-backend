@@ -107,6 +107,10 @@ paths:
     $ref: './users/users.yaml#/paths/~1user~1delete'
   /user/statistics:
     $ref: './users/users.yaml#/paths/~1user~1statistics'
+  /user/total-stat:
+    $ref: './users/users.yaml#/paths/~1user~1total-stat'
+  /user/money-live-stat:
+    $ref: './users/users.yaml#/paths/~1user~1money-live-stat'
   # banlist
   /banlist/page:
     $ref: './banlist/banlist.yaml#/paths/~1banlist~1page'
