@@ -147,12 +147,34 @@ public class UserService implements UserApiDelegate {
 	}
 
 	@Override
+	public ResponseEntity<GetOnlineStatsResponse> getOnlineStats(GetOnlineStatsRequest getOnlineStatsRequest) throws Exception {
+		var dataList = userDao.getOnlineStats(getOnlineStatsRequest.getCount());
+		GetOnlineStatsResponse response = new GetOnlineStatsResponse();
+		response.setRc(0);
+		var mappedData = dataList.stream().map(UserMapper.INSTANCE::map).collect(Collectors.toList());
+		response.setData(mappedData);
+		return ResponseEntity.ok(response);
+	}
+
+	@Override
+	public ResponseEntity<GetUserStatsResponse> getUserStats(GetUserStatsRequest getUserStatsRequest) throws Exception {
+		var dataList = userDao.getUserStats(getUserStatsRequest.getCount());
+		GetUserStatsResponse response = new GetUserStatsResponse();
+		response.setRc(0);
+		var mappedData = dataList.stream().map(UserMapper.INSTANCE::map).collect(Collectors.toList());
+		response.setData(mappedData);
+		return ResponseEntity.ok(response);
+	}
+
+	@Override
 	public ResponseEntity<TotalStatResponse> getTotalStats(TotalStatRequest totalStatRequest) throws Exception {
 		var totalStats = userDao.getTotalStats();
 		var mappedStats = UserMapper.INSTANCE.map(totalStats);
 		mappedStats.setRc(0);
 		return ResponseEntity.ok(mappedStats);
 	}
+
+
 
 	private String readAll(Reader rd) throws IOException {
 		StringBuilder sb = new StringBuilder();

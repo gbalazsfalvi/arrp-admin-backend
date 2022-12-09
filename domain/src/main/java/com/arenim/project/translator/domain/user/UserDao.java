@@ -21,4 +21,8 @@ public interface UserDao {
 	List<MoneyCountDO> getBankStats(Long count);
 
 	TotalStatsDO getTotalStats();
+
+	List<MoneyCountDO> getOnlineStats(Long count);
+
+	List<MoneyCountDO> getUserStats(Long count);
 }

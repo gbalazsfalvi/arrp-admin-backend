@@ -49,4 +49,8 @@ public interface UserDaoMapper {
 	Long getTotalUnique();
 
 	Long getTotalUnemployed();
+
+	List<MoneyCountDO> getOnlineStats(@Param("count") Long count);
+
+	List<MoneyCountDO> getUserStats(@Param("count") Long count);
 }

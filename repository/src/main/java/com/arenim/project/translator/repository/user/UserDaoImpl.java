@@ -53,6 +53,16 @@ public class UserDaoImpl implements UserDao {
 	}
 
 	@Override
+	public List<MoneyCountDO> getOnlineStats(Long count) {
+		return userDaoMapper.getOnlineStats(count);
+	}
+
+	@Override
+	public List<MoneyCountDO> getUserStats(Long count) {
+		return userDaoMapper.getUserStats(count);
+	}
+
+	@Override
 	public TotalStatsDO getTotalStats() {
 		var totalStatDO = new TotalStatsDO();
 		totalStatDO.setTotalBank(userDaoMapper.getTotalBank());

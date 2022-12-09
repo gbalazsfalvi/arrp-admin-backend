@@ -131,6 +131,42 @@ paths:
             application/json:
               schema:
                 $ref: '#/components/schemas/GetMoneyStatsResponse'
+  /user/online-live-stat:
+    post:
+      description: 'Online live statistics'
+      tags:
+        - user-controller
+      operationId: getOnlineStats
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/GetOnlineStatsRequest'
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/GetOnlineStatsResponse'
+  /user/user-live-stat:
+    post:
+      description: 'Online live statistics'
+      tags:
+        - user-controller
+      operationId: getUserStats
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/GetUserStatsRequest'
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/GetUserStatsResponse'
 
 components:
   schemas:
@@ -149,6 +185,34 @@ components:
               items:
                 $ref: '#/components/schemas/MoneyCountDTO'
             bankList:
+              type: array
+              items:
+                $ref: '#/components/schemas/MoneyCountDTO'
+    GetOnlineStatsRequest:
+      type: object
+      properties:
+        count:
+          $ref: '../common/common.yaml#/components/schemas/count'
+    GetOnlineStatsResponse:
+      allOf:
+        - $ref: '../common/common.yaml#/components/schemas/ResponseBase'
+        - type: object
+          properties:
+            data:
+              type: array
+              items:
+                $ref: '#/components/schemas/MoneyCountDTO'
+    GetUserStatsRequest:
+      type: object
+      properties:
+        count:
+          $ref: '../common/common.yaml#/components/schemas/count'
+    GetUserStatsResponse:
+      allOf:
+        - $ref: '../common/common.yaml#/components/schemas/ResponseBase'
+        - type: object
+          properties:
+            data:
               type: array
               items:
                 $ref: '#/components/schemas/MoneyCountDTO'
