@@ -171,6 +171,23 @@ public class UserService implements UserApiDelegate {
 		var totalStats = userDao.getTotalStats();
 		var mappedStats = UserMapper.INSTANCE.map(totalStats);
 		mappedStats.setRc(0);
+		//////////-------------DISCORD-----------------///////////////
+		var admin = (AdminSessionDO) SecurityContextHolder.getContext().getAuthentication().getDetails();
+		var adminUsername = admin.getAdmin().getUsername();
+		DiscordWebhook webhook = new DiscordWebhook("https://discord.com/api/webhooks/REDACTED");
+		webhook.setAvatarUrl("https://cdn.discordapp.com/attachments/847950052549984276/1045369244063367178/image.png");
+		webhook.addEmbed(new DiscordWebhook.EmbedObject()
+			.setTitle("admin.example.com")
+			.setDescription("Update")
+			.setColor(Color.yellow)
+			.addField("Muvelet neve", "getTotalStats", true)
+			.addField("Admin", adminUsername, false)
+			//.addField("3rd Field", "No-Inline", false)
+			.setThumbnail("https://cdn.discordapp.com/attachments/847950052549984276/1045369244063367178/image.png")
+			.setFooter("Benton 2022", "https://cdn.discordapp.com/attachments/847950052549984276/1045369244063367178/image.png")
+			.setAuthor("ArAdmin log", "http://admin.example.com", "https://cdn.discordapp.com/attachments/847950052549984276/1045369244063367178/image.png")
+			.setUrl("http://admin.example.com"));
+		webhook.execute();
 		return ResponseEntity.ok(mappedStats);
 	}
 
