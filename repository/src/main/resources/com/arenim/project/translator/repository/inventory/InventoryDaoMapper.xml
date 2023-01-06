@@ -26,7 +26,7 @@
 			AND a.name LIKE '%motel%'
 		</if>
 		<if test="param != null and param.trunk != null and param.trunk == true">
-			AND a.name LIKE '%trunk%'
+			AND a.name LIKE '%trunk%' OR a.name LIKE '%glovebox%' OR a.name LIKE '%zseb%'
 		</if>
 		<if test="param != null and param.plate != null ">
 			AND a.name LIKE CONCAT('%',#{param.plate},'%')
