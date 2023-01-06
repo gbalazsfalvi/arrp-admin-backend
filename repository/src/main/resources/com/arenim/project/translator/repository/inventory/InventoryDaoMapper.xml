@@ -4,7 +4,7 @@
 
 	<select id="page" resultMap="inventoryMap">
 		SELECT *
-		FROM linden_inventory a
+		FROM ox_inventory a
 		WHERE
 		<include refid="SEARCH_PARAMS"/>
 		<include refid="SORT"/>
@@ -12,7 +12,7 @@
 	</select>
 	<select id="count" resultType="java.lang.Long">
 		SELECT COUNT(*)
-		FROM linden_inventory a
+		FROM ox_inventory a
 		WHERE
 		<include refid="SEARCH_PARAMS"/>
 	</select>
