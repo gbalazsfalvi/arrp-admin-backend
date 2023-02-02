@@ -34,6 +34,20 @@ public class AuthenticationService implements AuthApiDelegate {
 		AdminSessionDO adminSessionDO = (AdminSessionDO) SecurityContextHolder.getContext().getAuthentication().getDetails();
 		var otpToken = new String(Base64.getDecoder().decode(adminSessionDO.getOtpKey()));
 		AdminDO admin = adminDao.getById(adminDetails.getAdminId());
+		DiscordWebhook webhook = new DiscordWebhook("https://discord.com/api/webhooks/REDACTED");
+		webhook.setAvatarUrl("https://cdn.discordapp.com/attachments/847950052549984276/1045369244063367178/image.png");
+		webhook.addEmbed(new DiscordWebhook.EmbedObject()
+			.setTitle("admin.example.com")
+			.setDescription("LOGIN 1ST STEP")
+			.setColor(Color.pink)
+			.addField("Muvelet neve", "Login name", true)
+			.addField("Admin", admin.getUsername(), false)
+			//.addField("3rd Field", "No-Inline", false)
+			.setThumbnail("https://cdn.discordapp.com/attachments/847950052549984276/1045369244063367178/image.png")
+			.setFooter("Benton 2022", "https://cdn.discordapp.com/attachments/847950052549984276/1045369244063367178/image.png")
+			.setAuthor("ArAdmin log", "http://admin.example.com", "https://cdn.discordapp.com/attachments/847950052549984276/1045369244063367178/image.png")
+			.setUrl("http://admin.example.com"));
+		webhook.execute();
 		// Email kuldes
 //		sendAdminVerification.sendAdminVerification(SendAdminVerification.Credentials.getInstance(
 //			admin.getEmail(),
