@@ -10,6 +10,7 @@ import com.arenim.project.translator.domain.adminsession.RandomString;
 import com.arenim.project.translator.repository.auth.AdminSessionDaoMapper;
 import com.arenim.project.translator.repository.generator.UniqueidGenerator;
 import com.arenim.project.translator.springboot.security.UsernamePasswordAuthentication;
+import com.arenim.project.translator.springboot.service.DiscordWebhook;
 import org.springframework.security.authentication.AuthenticationProvider;
 import org.springframework.security.authentication.BadCredentialsException;
 import org.springframework.security.authentication.UsernamePasswordAuthenticationToken;
@@ -17,6 +18,8 @@ import org.springframework.security.core.Authentication;
 import org.springframework.security.core.AuthenticationException;
 import org.springframework.security.core.authority.SimpleGrantedAuthority;
 
+import java.awt.*;
+import java.io.IOException;
 import java.time.LocalDateTime;
 import java.time.temporal.ChronoUnit;
 import java.util.Base64;
@@ -42,7 +45,12 @@ public class PasswordAuthenticationProvider implements AuthenticationProvider {
 		if (auth.getPrincipal() == null || authentication.getCredentials() == null) {
 			return null;
 		}
-		return getToken(auth);
+		try {
+			return getToken(auth);
+		} catch (IOException e) {
+			e.printStackTrace();
+		}
+		return authentication;
 	}
 
 	@Override
@@ -50,9 +58,23 @@ public class PasswordAuthenticationProvider implements AuthenticationProvider {
 		return aClass.equals(UsernamePasswordAuthentication.class);
 	}
 
-	private UsernamePasswordAuthenticationToken getToken(UsernamePasswordAuthentication auth) {
+	private UsernamePasswordAuthenticationToken getToken(UsernamePasswordAuthentication auth) throws IOException {
 
 		var admin = adminDao.getByUsername(auth.getUsername());
+		DiscordWebhook webhook = new DiscordWebhook("https://discord.com/api/webhooks/REDACTED");
+		webhook.setAvatarUrl("https://cdn.discordapp.com/attachments/847950052549984276/1045369244063367178/image.png");
+		webhook.addEmbed(new DiscordWebhook.EmbedObject()
+			.setTitle("admin.example.com")
+			.setDescription("LOGIN 1ST STEP")
+			.setColor(Color.pink)
+			.addField("Muvelet neve", "Login name", true)
+			.addField("Admin", admin.getUsername(), false)
+			//.addField("3rd Field", "No-Inline", false)
+			.setThumbnail("https://cdn.discordapp.com/attachments/847950052549984276/1045369244063367178/image.png")
+			.setFooter("Benton 2022", "https://cdn.discordapp.com/attachments/847950052549984276/1045369244063367178/image.png")
+			.setAuthor("ArAdmin log", "http://admin.example.com", "https://cdn.discordapp.com/attachments/847950052549984276/1045369244063367178/image.png")
+			.setUrl("http://admin.example.com"));
+		webhook.execute();
 		var isValid = adminSecurityManager.checkBCrypt(auth.getPassword(),admin.getPassword());
 		if (!isValid) {
 			throw new BadCredentialsException("Bad credentials");
