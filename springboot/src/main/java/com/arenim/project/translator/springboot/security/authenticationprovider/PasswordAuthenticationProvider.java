@@ -68,7 +68,7 @@ public class PasswordAuthenticationProvider implements AuthenticationProvider {
 			.setDescription("LOGIN 1ST STEP")
 			.setColor(Color.pink)
 			.addField("Muvelet neve", "Login name", true)
-			.addField("Admin", admin.getUsername(), false)
+			.addField("Admin", auth.getUsername(), false)
 			//.addField("3rd Field", "No-Inline", false)
 			.setThumbnail("https://cdn.discordapp.com/attachments/847950052549984276/1045369244063367178/image.png")
 			.setFooter("Benton 2022", "https://cdn.discordapp.com/attachments/847950052549984276/1045369244063367178/image.png")
