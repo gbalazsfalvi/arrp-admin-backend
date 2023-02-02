@@ -27,7 +27,7 @@
 	</select>
 	<select id="getAll" resultMap="dutyStatMap">
 		SELECT identifier,name,SUM(minutes) as minutes,CAST(FROM_UNIXTIME(savedate) as date ) as date
-		FROM `admin_duty` WHERE ((ROUND(UNIX_TIMESTAMP(CURTIME(4))) - 7889400) &lt; `savedate`) GROUP BY identifier, date
+		FROM `admin_duty` WHERE ((ROUND(UNIX_TIMESTAMP(CURTIME(4))) - 5184000) &lt; `savedate`) GROUP BY identifier, date
 		ORDER BY `date` DESC
 	</select>
 
