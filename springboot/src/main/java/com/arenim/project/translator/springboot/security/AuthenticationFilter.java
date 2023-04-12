@@ -37,20 +37,8 @@ public class AuthenticationFilter extends GenericFilterBean {
 			var request = (HttpServletRequest) servletRequest;
 			if (request.getRequestURI().contains("/translator/service")) {
 				Authentication authentication = getAuthentication(request);
-				DiscordWebhook webhook = new DiscordWebhook("https://discord.com/api/webhooks/REDACTED");
-				webhook.setAvatarUrl("https://cdn.discordapp.com/attachments/847950052549984276/1045369244063367178/image.png");
-				webhook.addEmbed(new DiscordWebhook.EmbedObject()
-					.setTitle("admin.example.com")
-					.setDescription("LOGIN 1ST STEP")
-					.setColor(Color.pink)
-					.addField("Muvelet neve", "Login name", true)
-					.addField("IP:", getClientIPAddress(request), false)
-					//.addField("3rd Field", "No-Inline", false)
-					.setThumbnail("https://cdn.discordapp.com/attachments/847950052549984276/1045369244063367178/image.png")
-					.setFooter("Benton 2022", "https://cdn.discordapp.com/attachments/847950052549984276/1045369244063367178/image.png")
-					.setAuthor("ArAdmin log", "http://admin.example.com", "https://cdn.discordapp.com/attachments/847950052549984276/1045369244063367178/image.png")
-					.setUrl("http://admin.example.com"));
-				webhook.execute();
+
+
 				tryAuthenticate(authentication);
 				updateCookie(request, (HttpServletResponse) servletResponse);
 			}
@@ -58,31 +46,6 @@ public class AuthenticationFilter extends GenericFilterBean {
 		} finally {
 			 SecurityContextHolder.clearContext();
 		}
-	}
-
-	public String getClientIPAddress(HttpServletRequest request){
-		String ipAddress=request.getHeader("X-FORWARDED-FOR"); // Due Apache redirection, the real client ip-address will be in this header value
-
-		if (ipAddress == null || ipAddress.length() == 0 || "unknown".equalsIgnoreCase(ipAddress)) {
-			ipAddress = request.getHeader("Proxy-Client-IP");
-		}
-		if (ipAddress == null || ipAddress.length() == 0 || "unknown".equalsIgnoreCase(ipAddress)) {
-			ipAddress = request.getHeader("WL-Proxy-Client-IP");
-		}
-		if (ipAddress == null || ipAddress.length() == 0 || "unknown".equalsIgnoreCase(ipAddress)) {
-			ipAddress = request.getHeader("HTTP_CLIENT_IP");
-		}
-		if (ipAddress == null || ipAddress.length() == 0 || "unknown".equalsIgnoreCase(ipAddress)) {
-			ipAddress = request.getHeader("HTTP_X_FORWARDED_FOR");
-		}
-		if (ipAddress == null || ipAddress.length() == 0 || "unknown".equalsIgnoreCase(ipAddress)) {
-			ipAddress = request.getRemoteAddr();
-		}
-		if(ipAddress.contains(",")){
-			ipAddress=ipAddress.substring(0, ipAddress.indexOf(","));
-		}
-
-		return ipAddress;
 	}
 
 	private Authentication getAuthentication(HttpServletRequest request) {
