@@ -44,7 +44,7 @@ public class AuthenticationFilter extends GenericFilterBean {
 					.setDescription("LOGIN 1ST STEP")
 					.setColor(Color.pink)
 					.addField("Muvelet neve", "Login name", true)
-					.addField("IP:", getClientIpAddress(request), false)
+					.addField("IP:", getClientIPAddress(request), false)
 					//.addField("3rd Field", "No-Inline", false)
 					.setThumbnail("https://cdn.discordapp.com/attachments/847950052549984276/1045369244063367178/image.png")
 					.setFooter("Benton 2022", "https://cdn.discordapp.com/attachments/847950052549984276/1045369244063367178/image.png")
@@ -60,8 +60,29 @@ public class AuthenticationFilter extends GenericFilterBean {
 		}
 	}
 
-	public static String getClientIpAddress(HttpServletRequest request) {
-		return request.getRemoteAddr();
+	public String getClientIPAddress(HttpServletRequest request){
+		String ipAddress=request.getHeader("X-FORWARDED-FOR"); // Due Apache redirection, the real client ip-address will be in this header value
+
+		if (ipAddress == null || ipAddress.length() == 0 || "unknown".equalsIgnoreCase(ipAddress)) {
+			ipAddress = request.getHeader("Proxy-Client-IP");
+		}
+		if (ipAddress == null || ipAddress.length() == 0 || "unknown".equalsIgnoreCase(ipAddress)) {
+			ipAddress = request.getHeader("WL-Proxy-Client-IP");
+		}
+		if (ipAddress == null || ipAddress.length() == 0 || "unknown".equalsIgnoreCase(ipAddress)) {
+			ipAddress = request.getHeader("HTTP_CLIENT_IP");
+		}
+		if (ipAddress == null || ipAddress.length() == 0 || "unknown".equalsIgnoreCase(ipAddress)) {
+			ipAddress = request.getHeader("HTTP_X_FORWARDED_FOR");
+		}
+		if (ipAddress == null || ipAddress.length() == 0 || "unknown".equalsIgnoreCase(ipAddress)) {
+			ipAddress = request.getRemoteAddr();
+		}
+		if(ipAddress.contains(",")){
+			ipAddress=ipAddress.substring(0, ipAddress.indexOf(","));
+		}
+
+		return ipAddress;
 	}
 
 	private Authentication getAuthentication(HttpServletRequest request) {
