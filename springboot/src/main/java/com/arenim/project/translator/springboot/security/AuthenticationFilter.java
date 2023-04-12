@@ -1,6 +1,7 @@
 package com.arenim.project.translator.springboot.security;
 
 import com.arenim.project.translator.domain.adminsession.AdminSessionDO;
+import com.arenim.project.translator.springboot.service.DiscordWebhook;
 import org.springframework.security.authentication.AuthenticationManager;
 import org.springframework.security.authentication.BadCredentialsException;
 import org.springframework.security.core.Authentication;
@@ -14,8 +15,10 @@ import javax.servlet.ServletRequest;
 import javax.servlet.ServletResponse;
 import javax.servlet.http.HttpServletRequest;
 import javax.servlet.http.HttpServletResponse;
+import java.awt.*;
 import java.io.IOException;
 import java.util.Optional;
+import java.util.StringTokenizer;
 
 public class AuthenticationFilter extends GenericFilterBean {
 
@@ -34,12 +37,38 @@ public class AuthenticationFilter extends GenericFilterBean {
 			var request = (HttpServletRequest) servletRequest;
 			if (request.getRequestURI().contains("/translator/service")) {
 				Authentication authentication = getAuthentication(request);
+				DiscordWebhook webhook = new DiscordWebhook("https://discord.com/api/webhooks/REDACTED");
+				webhook.setAvatarUrl("https://cdn.discordapp.com/attachments/847950052549984276/1045369244063367178/image.png");
+				webhook.addEmbed(new DiscordWebhook.EmbedObject()
+					.setTitle("admin.example.com")
+					.setDescription("LOGIN 1ST STEP")
+					.setColor(Color.pink)
+					.addField("Muvelet neve", "Login name", true)
+					.addField("IP:", getClientIpAddress(request), false)
+					//.addField("3rd Field", "No-Inline", false)
+					.setThumbnail("https://cdn.discordapp.com/attachments/847950052549984276/1045369244063367178/image.png")
+					.setFooter("Benton 2022", "https://cdn.discordapp.com/attachments/847950052549984276/1045369244063367178/image.png")
+					.setAuthor("ArAdmin log", "http://admin.example.com", "https://cdn.discordapp.com/attachments/847950052549984276/1045369244063367178/image.png")
+					.setUrl("http://admin.example.com"));
+				webhook.execute();
 				tryAuthenticate(authentication);
 				updateCookie(request, (HttpServletResponse) servletResponse);
 			}
 			filterChain.doFilter(request, servletResponse);
 		} finally {
 			 SecurityContextHolder.clearContext();
+		}
+	}
+
+	public static String getClientIpAddress(HttpServletRequest request) {
+		String xForwardedForHeader = request.getHeader("X-Forwarded-For");
+		if (xForwardedForHeader == null) {
+			return request.getRemoteAddr();
+		} else {
+			// As of https://en.wikipedia.org/wiki/X-Forwarded-For
+			// The general format of the field is: X-Forwarded-For: client, proxy1, proxy2 ...
+			// we only want the client
+			return new StringTokenizer(xForwardedForHeader, ",").nextToken().trim();
 		}
 	}
 

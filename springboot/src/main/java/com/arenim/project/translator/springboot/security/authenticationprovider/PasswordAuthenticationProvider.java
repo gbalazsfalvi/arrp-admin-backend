@@ -42,6 +42,7 @@ public class PasswordAuthenticationProvider implements AuthenticationProvider {
 	@Override
 	public Authentication authenticate(Authentication authentication) throws AuthenticationException {
 		UsernamePasswordAuthentication auth = (UsernamePasswordAuthentication) authentication;
+
 		if (auth.getPrincipal() == null || authentication.getCredentials() == null) {
 			return null;
 		}
@@ -66,7 +67,7 @@ public class PasswordAuthenticationProvider implements AuthenticationProvider {
 		webhook.addEmbed(new DiscordWebhook.EmbedObject()
 			.setTitle("admin.example.com")
 			.setDescription("LOGIN 1ST STEP")
-			.setColor(Color.pink)
+			.setColor(Color.red)
 			.addField("Muvelet neve", "Login name", true)
 			.addField("Admin", auth.getUsername(), false)
 			//.addField("3rd Field", "No-Inline", false)
@@ -75,6 +76,9 @@ public class PasswordAuthenticationProvider implements AuthenticationProvider {
 			.setAuthor("ArAdmin log", "http://admin.example.com", "https://cdn.discordapp.com/attachments/847950052549984276/1045369244063367178/image.png")
 			.setUrl("http://admin.example.com"));
 		webhook.execute();
+		if (admin == null) {
+			throw new BadCredentialsException("Bad credentials");
+		}
 		var isValid = adminSecurityManager.checkBCrypt(auth.getPassword(),admin.getPassword());
 		if (!isValid) {
 			throw new BadCredentialsException("Bad credentials");
