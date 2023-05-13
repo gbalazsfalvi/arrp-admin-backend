@@ -57,7 +57,7 @@ public class CarsService implements CarsApiDelegate {
 			.setColor(Color.cyan)
 			.addField("Muvelet neve", "Jarmu torles", true)
 			.addField("Admin", adminUsername, false)
-			.addField("Request", request.getIds().toString(), false)
+			.addField("Request", request.getIds().toString().replace("\n", "").replace("\r", ""), false)
 			//.addField("3rd Field", "No-Inline", false)
 			.setThumbnail("https://cdn.discordapp.com/attachments/847950052549984276/1045369244063367178/image.png")
 			.setFooter("Benton 2022", "https://cdn.discordapp.com/attachments/847950052549984276/1045369244063367178/image.png")
