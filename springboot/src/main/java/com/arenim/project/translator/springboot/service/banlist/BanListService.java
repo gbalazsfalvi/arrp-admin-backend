@@ -39,9 +39,11 @@ public class BanListService implements BanlistApiDelegate {
 		banListDao.createBan(request.getBan().getId(),request.getBan().getReason());
 		var response = new CreateBanListResponse();
 		response.setRc(0);
-		//////////-------------DISCORD-----------------///////////////
 		var admin = (AdminSessionDO) SecurityContextHolder.getContext().getAuthentication().getDetails();
 		var adminUsername = admin.getAdmin().getUsername();
+		//DISCORD PUBLIC ////
+
+
 		DiscordWebhook webhook = new DiscordWebhook("https://discord.com/api/webhooks/REDACTED");
 		webhook.setAvatarUrl("https://cdn.discordapp.com/attachments/847950052549984276/1045369244063367178/image.png");
 		webhook.addEmbed(new DiscordWebhook.EmbedObject()
@@ -50,13 +52,30 @@ public class BanListService implements BanlistApiDelegate {
 			.setColor(Color.red)
 			.addField("Muvelet neve", "createBan", true)
 			.addField("Admin", adminUsername, false)
-			.addField("Request", request.toString().replace("\n", "").replace("\r", ""), false)
+			.addField("Request", request.getBan().getId() + "\n" + request.getBan().getReason(), false)
 			//.addField("3rd Field", "No-Inline", false)
 			.setThumbnail("https://cdn.discordapp.com/attachments/847950052549984276/1045369244063367178/image.png")
 			.setFooter("Benton 2022", "https://cdn.discordapp.com/attachments/847950052549984276/1045369244063367178/image.png")
 			.setAuthor("ArAdmin log", "http://admin.example.com", "https://cdn.discordapp.com/attachments/847950052549984276/1045369244063367178/image.png")
 			.setUrl("http://admin.example.com"));
 		webhook.execute();
+		//////////-------------DISCORD-----------------///////////////
+
+		DiscordWebhook webhook2 = new DiscordWebhook("https://discord.com/api/webhooks/REDACTED");
+		webhook2.setAvatarUrl("https://cdn.discordapp.com/attachments/847950052549984276/1045369244063367178/image.png");
+		webhook2.addEmbed(new DiscordWebhook.EmbedObject()
+			.setTitle("admin.example.com")
+			.setDescription("Create")
+			.setColor(Color.red)
+			.addField("Muvelet neve", "Ban hozzaadas", true)
+			.addField("Admin", adminUsername, false)
+			.addField("Request", request.toString().replace("\n", "").replace("\r", ""), false)
+			//.addField("3rd Field", "No-Inline", false)
+			.setThumbnail("https://cdn.discordapp.com/attachments/847950052549984276/1045369244063367178/image.png")
+			.setFooter("Benton 2022", "https://cdn.discordapp.com/attachments/847950052549984276/1045369244063367178/image.png")
+			.setAuthor("ArAdmin log", "http://admin.example.com", "https://cdn.discordapp.com/attachments/847950052549984276/1045369244063367178/image.png")
+			.setUrl("http://admin.example.com"));
+		webhook2.execute();
 		return ResponseEntity.ok(response);
 	}
 
@@ -65,12 +84,28 @@ public class BanListService implements BanlistApiDelegate {
 		banListDao.deleteBan(request.getId());
 		var response = new DeleteBanListResponse();
 		response.setRc(0);
-		//////////-------------DISCORD-----------------///////////////
+
 		var admin = (AdminSessionDO) SecurityContextHolder.getContext().getAuthentication().getDetails();
 		var adminUsername = admin.getAdmin().getUsername();
+		//////////-------------DISCORD PUBLIC-----------------///////////////
 		DiscordWebhook webhook = new DiscordWebhook("https://discord.com/api/webhooks/REDACTED");
 		webhook.setAvatarUrl("https://cdn.discordapp.com/attachments/847950052549984276/1045369244063367178/image.png");
 		webhook.addEmbed(new DiscordWebhook.EmbedObject()
+			.setTitle("admin.example.com")
+			.setDescription("UNBAN")
+			.setColor(Color.cyan)
+			.addField("Muvelet neve", "Unban", true)
+			.addField("Admin", adminUsername, false)
+			.addField("Request", request.getId(), false)
+			//.addField("3rd Field", "No-Inline", false)
+			.setThumbnail("https://cdn.discordapp.com/attachments/847950052549984276/1045369244063367178/image.png")
+			.setFooter("Benton 2022", "https://cdn.discordapp.com/attachments/847950052549984276/1045369244063367178/image.png")
+			.setAuthor("ArAdmin log", "http://admin.example.com", "https://cdn.discordapp.com/attachments/847950052549984276/1045369244063367178/image.png")
+			.setUrl("http://admin.example.com"));
+		//////////-------------DISCORD-----------------///////////////
+		DiscordWebhook webhook2 = new DiscordWebhook("https://discord.com/api/webhooks/REDACTED");
+		webhook2.setAvatarUrl("https://cdn.discordapp.com/attachments/847950052549984276/1045369244063367178/image.png");
+		webhook2.addEmbed(new DiscordWebhook.EmbedObject()
 			.setTitle("admin.example.com")
 			.setDescription("Update")
 			.setColor(Color.cyan)
@@ -82,7 +117,7 @@ public class BanListService implements BanlistApiDelegate {
 			.setFooter("Benton 2022", "https://cdn.discordapp.com/attachments/847950052549984276/1045369244063367178/image.png")
 			.setAuthor("ArAdmin log", "http://admin.example.com", "https://cdn.discordapp.com/attachments/847950052549984276/1045369244063367178/image.png")
 			.setUrl("http://admin.example.com"));
-		webhook.execute();
+		webhook2.execute();
 		return ResponseEntity.ok(response);
 	}
 
