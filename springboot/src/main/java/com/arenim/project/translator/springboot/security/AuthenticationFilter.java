@@ -56,10 +56,14 @@ public class AuthenticationFilter extends GenericFilterBean {
 		}
 		var sessionCookie = SessionCookie.from(request);
 		System.out.println(sessionCookie.toString());
-		var sessionCookieValue = sessionCookie.getSessionId().orElseThrow(() -> new BadCredentialsException("Invalid session id"));
-		var sessionId = new SessionId(sessionCookieValue);
+		var sessionCookieValue = getRandomNumber(10,100000000); // sessionCookie.getSessionId().orElseThrow(() -> new BadCredentialsException("Invalid session id"));
+		var sessionId = new SessionId(String.valueOf(sessionCookieValue));
 		var token = request.getHeader("X-Authentication-Token");
 		return new HotpAuthenticationToken(sessionId, token);
+	}
+
+	public int getRandomNumber(int min, int max) {
+		return (int) ((Math.random() * (max - min)) + min);
 	}
 
 	private void tryAuthenticate(Authentication authenticationToken) {
