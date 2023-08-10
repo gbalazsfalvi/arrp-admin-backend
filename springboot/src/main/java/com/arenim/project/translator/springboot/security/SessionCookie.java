@@ -48,8 +48,8 @@ public class SessionCookie {
                 domain,
                 path,
                 null,
-                null,
-                null,
+				httpOnly,
+				sameSite,
                 cookieExpires
         }).filter(Objects::nonNull)
                 .collect(Collectors.joining("; "));
