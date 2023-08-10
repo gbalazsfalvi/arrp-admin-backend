@@ -9,9 +9,6 @@
 		LEFT OUTER JOIN AR_ADMIN admin ON admin.ID = s.ADMIN_ID
 		WHERE
 		1=1
-		<if test="sessionId != null">
-			AND s.SESSION_ID like #{sessionId}
-		</if>
 		<if test="adminId != null">
 			AND s.ADMIN_ID like #{adminId}
 		</if>
