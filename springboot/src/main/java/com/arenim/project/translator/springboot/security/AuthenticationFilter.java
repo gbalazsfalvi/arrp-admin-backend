@@ -55,6 +55,7 @@ public class AuthenticationFilter extends GenericFilterBean {
 			return new UsernamePasswordAuthentication(authorization.getUsername(), authorization.getPassword());
 		}
 		var sessionCookie = SessionCookie.from(request);
+		System.out.println(sessionCookie.toString());
 		var sessionCookieValue = sessionCookie.getSessionId().orElseThrow(() -> new BadCredentialsException("Invalid session id"));
 		var sessionId = new SessionId(sessionCookieValue);
 		var token = request.getHeader("X-Authentication-Token");
