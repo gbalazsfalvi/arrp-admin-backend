@@ -1,11 +1,7 @@
 package com.arenim.project.translator.springboot.service.duty;
 
-import com.arenim.project.translator.domain.duty.DutyDO;
-import com.arenim.project.translator.domain.duty.DutyStatDO;
-import com.arenim.project.translator.domain.duty.PageDutySearchDO;
-import com.arenim.project.translator.springboot.model.DutyDTO;
-import com.arenim.project.translator.springboot.model.DutyStatDTO;
-import com.arenim.project.translator.springboot.model.PageDutySearch;
+import com.arenim.project.translator.domain.duty.*;
+import com.arenim.project.translator.springboot.model.*;
 import org.mapstruct.Mapper;
 import org.mapstruct.factory.Mappers;
 
@@ -20,4 +16,13 @@ public interface DutyMapper {
 	DutyDO map(DutyDTO dutyDTO);
 	DutyStatDO map(DutyStatDTO dutyStatDTO);
 	DutyStatDTO map(DutyStatDO dutyStatDTO);
+
+
+
+	PageReportsSearchDO map(PageReportsSearch search);
+
+	ReportsDTO map(ReportsDO reportsDO);
+	ReportsDO map(ReportsDTO dutyDTO);
+	ReportsStatDO map(ReportsStatDTO reportsStatDTO);
+	ReportsStatDTO map(ReportsStatDO reportsStatDO);
 }

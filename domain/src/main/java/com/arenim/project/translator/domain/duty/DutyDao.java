@@ -10,5 +10,9 @@ public interface DutyDao {
 
 	List<DutyStatDO> getAllDuty();
 
+	PagedData<ReportsDO> pageReports(PagedRequest pageCriteria, PageReportsSearchDO searchCriteria);
+
+	List<ReportsStatDO> getAllReports();
+
 	void create(DutyDO dutyDO);
 }

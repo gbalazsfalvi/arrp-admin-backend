@@ -41,6 +41,42 @@ paths:
             application/json:
               schema:
                 $ref: '#/components/schemas/GetAllDutyResponse'
+  /duty/page-reports:
+    post:
+      description: 'Duty list'
+      tags:
+        - duty-controller
+      operationId: pageReports
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/PageReportsRequest'
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/PageReportsResponse'
+  /duty/getall-reports:
+    post:
+      description: 'Duty all for statistics'
+      tags:
+        - duty-controller
+      operationId: getAllReports
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/GetAllReportsRequest'
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/GetAllReportsResponse'
   /duty/create:
     post:
       description: 'Duty create'
@@ -86,6 +122,61 @@ components:
               type: array
               items:
                 $ref: '#/components/schemas/DutyStatDTO'
+    GetAllReportsRequest:
+      type: object
+      properties:
+        secCode:
+          $ref: '../common/common.yaml#/components/schemas/count'
+    GetAllReportsResponse:
+      allOf:
+        - $ref: '../common/common.yaml#/components/schemas/ResponseBase'
+        - type: object
+          properties:
+            data:
+              type: array
+              items:
+                $ref: '#/components/schemas/ReportsStatDTO'
+    PageReportsRequest:
+      type: object
+      required:
+        - page
+        - search
+      properties:
+        page:
+          $ref: '../common/common.yaml#/components/schemas/PageData'
+        search:
+          $ref: '#/components/schemas/PageReportsSearch'
+    PageReportsSearch:
+      allOf:
+        - $ref: '../common/common.yaml#/components/schemas/PageValueSearch'
+        - type: object
+          properties:
+            identifier:
+              $ref: '../common/common.yaml#/components/schemas/description'
+            name:
+              $ref: '../common/common.yaml#/components/schemas/description'
+            fromDate:
+              $ref: '../common/common.yaml#/components/schemas/dateTime'
+            toDate:
+              $ref: '../common/common.yaml#/components/schemas/dateTime'
+            count:
+              $ref: '../common/common.yaml#/components/schemas/count'
+    PageReportsResponse:
+      allOf:
+        - $ref: '../common/common.yaml#/components/schemas/ResponseBase'
+        - type: object
+          required:
+            - data
+            - totalCount
+          properties:
+            data:
+              type: array
+              items:
+                $ref: '#/components/schemas/ReportsDTO'
+            totalCount:
+              description: Return total records by search rules
+              type: integer
+              format: int64
     PageDutyRequest:
       type: object
       required:
@@ -149,5 +240,26 @@ components:
           $ref: '../common/common.yaml#/components/schemas/count'
         date:
           $ref: '../common/common.yaml#/components/schemas/date'
-
+    ReportsDTO:
+      type: object
+      properties:
+        identifier:
+          $ref: '../common/common.yaml#/components/schemas/description'
+        name:
+          type: string
+        savedate:
+          $ref: '../common/common.yaml#/components/schemas/dateTime'
+        count:
+          $ref: '../common/common.yaml#/components/schemas/count'
+    ReportsStatDTO:
+      type: object
+      properties:
+        identifier:
+          $ref: '../common/common.yaml#/components/schemas/description'
+        name:
+          $ref: '../common/common.yaml#/components/schemas/description'
+        count:
+          $ref: '../common/common.yaml#/components/schemas/count'
+        date:
+          $ref: '../common/common.yaml#/components/schemas/date'
 
