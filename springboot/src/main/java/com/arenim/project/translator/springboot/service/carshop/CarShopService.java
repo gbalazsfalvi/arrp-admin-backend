@@ -41,7 +41,7 @@ public class CarShopService implements CarshopApiDelegate {
 	}
 
 	private HashMap<String, String> GetCarNamesFromFile() throws FileNotFoundException {
-		Scanner scanner = new Scanner(new FileReader("/home/webpanel/americanadmin/springboot/src/main/java/com/arenim/project/translator/springboot/carnames.csv"));
+		Scanner scanner = new Scanner(new FileReader("/home/aradmin/americanadmin/springboot/src/main/java/com/arenim/project/translator/springboot/carnames.csv"));
 		//Scanner scanner = new Scanner(new FileReader("E:\\artest\\translator-backend\\springboot\\src\\main\\java\\com\\arenim\\project\\translator\\springboot\\carnames.csv"));
 
 		HashMap<String, String> map = new HashMap<String, String>();
