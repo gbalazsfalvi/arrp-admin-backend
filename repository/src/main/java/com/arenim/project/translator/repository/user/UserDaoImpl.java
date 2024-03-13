@@ -73,9 +73,9 @@ public class UserDaoImpl implements UserDao {
 		totalStatDO.setTotalUnknown(userDaoMapper.getTotalUnknown());
 		totalStatDO.setTotalUsers(userDaoMapper.getTotalUsers());
 		totalStatDO.setTotalJobs(userDaoMapper.getTotalJobs());
-		totalStatDO.setTotalHouses(userDaoMapper.getTotalHouses());
+		totalStatDO.setTotalHouses(0L);
 		totalStatDO.setTotalStored(userDaoMapper.getTotalStored());
-		totalStatDO.setTotalUnique(userDaoMapper.getTotalUnique());
+		totalStatDO.setTotalUnique(0L);
 		totalStatDO.setTotalUnemployed(userDaoMapper.getTotalUnemployed());
 
 		return totalStatDO;
