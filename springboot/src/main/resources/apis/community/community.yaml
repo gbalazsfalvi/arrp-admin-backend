@@ -1,0 +1,95 @@
+openapi: 3.0.0
+info:
+  description: Api Documentation
+  title: Api Documentation
+  version: "1.0"
+
+paths:
+  /community/page:
+    post:
+      description: 'Community list'
+      tags:
+        - community-controller
+      operationId: pageCommunity
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/PageCommunityRequest'
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/PageCommunityResponse'
+components:
+  schemas:
+    PageCommunityRequest:
+      type: object
+      required:
+        - page
+        - search
+      properties:
+        page:
+          $ref: '../common/common.yaml#/components/schemas/PageData'
+        search:
+          $ref: '#/components/schemas/PageCommunitySearch'
+    PageCommunitySearch:
+      allOf:
+        - $ref: '../common/common.yaml#/components/schemas/PageValueSearch'
+        - type: object
+          properties:
+            identifier:
+              $ref: '../common/common.yaml#/components/schemas/description'
+            lastAdmin:
+              $ref: '../common/common.yaml#/components/schemas/description'
+            lastMessage:
+              $ref: '../common/common.yaml#/components/schemas/description'
+            onlyActive:
+              type: boolean
+            onlyNewData:
+              type: boolean
+    PageCommunityResponse:
+      allOf:
+        - $ref: '../common/common.yaml#/components/schemas/ResponseBase'
+        - type: object
+          required:
+            - data
+            - totalCount
+          properties:
+            data:
+              type: array
+              items:
+                $ref: '#/components/schemas/CommunityDTO'
+            totalCount:
+              description: Return total records by search rules
+              type: integer
+              format: int64
+    CommunityDTO:
+      type: object
+      properties:
+        identifier:
+          $ref: '../common/common.yaml#/components/schemas/description'
+        name:
+          type: string
+        currentCommunityValue:
+          $ref: '../common/common.yaml#/components/schemas/count'
+        totalCommunityValue:
+          $ref: '../common/common.yaml#/components/schemas/count'
+        sepruk:
+          $ref: '../common/common.yaml#/components/schemas/count'
+        lastMessage:
+          type: string
+        lastAdmin:
+          type: string
+        typeOfCommunityWork:
+          $ref: '../common/common.yaml#/components/schemas/count'
+        firstName:
+          type: string
+        lastName:
+          type: string
+        koziszorzo:
+          type: string
+
+

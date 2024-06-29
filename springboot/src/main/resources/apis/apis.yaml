@@ -168,3 +168,7 @@ paths:
   #Carshop
   /carshop/page:
     $ref: './carshop/carshop.yaml#/paths/~1carshop~1page'
+
+  #community
+  /community/page:
+    $ref: './community/community.yaml#/paths/~1community~1page'

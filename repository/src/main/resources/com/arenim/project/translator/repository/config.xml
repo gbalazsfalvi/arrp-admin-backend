@@ -14,5 +14,7 @@
 		<mapper class="com.arenim.project.translator.repository.inventory.InventoryDaoMapper"/>
 		<mapper class="com.arenim.project.translator.repository.duty.DutyDaoMapper"/>
 		<mapper class="com.arenim.project.translator.repository.carshop.CarShopDaoMapper"/>
+		<mapper class="com.arenim.project.translator.repository.community.CommunityDaoMapper"/>
+
 	</mappers>
 </configuration>
