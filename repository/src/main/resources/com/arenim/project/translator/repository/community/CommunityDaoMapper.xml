@@ -22,7 +22,7 @@
         UPDATE aranysepru
         SET osszes   = #{amount},
             indok    = #{description},
-            adminnev = #{description}
+            adminnev = #{adminnev}
         WHERE identifier = #{identifier}
     </update>
 
@@ -86,13 +86,13 @@
 			AND a.identifier LIKE CONCAT('%',#{param.value},'%')
 		</if>
 		<if test="param != null and param.identifier != null">
-			AND a.identifier LIKE CONCAT('%',#{param.value},'%')
+			AND a.identifier LIKE CONCAT('%',#{param.identifier},'%')
 		</if>
 		<if test="param != null and param.lastAdmin != null">
-			AND adminnev LIKE CONCAT('%',#{param.value},'%')
+			AND adminnev LIKE CONCAT('%',#{param.lastAdmin},'%')
 		</if>
 		<if test="param != null and param.lastMessage != null">
-			AND indok LIKE CONCAT('%',#{param.value},'%')
+			AND indok LIKE CONCAT('%',#{param.lastMessage},'%')
 		</if>
 		<if test="param != null and param.onlyActive != null">
 			AND actions_remaining > 0
@@ -118,7 +118,7 @@
 					ORDER BY koziszorzo
 				</when>
 				<when test="page.sortOrder.orderBy == 'lastMessage'">
-					ORDER BY lastMessage
+					ORDER BY indok
 				</when>
 				<when test="page.sortOrder.orderBy == 'version'">
 					ORDER BY version
@@ -131,6 +131,9 @@
 				</when>
 				<when test="page.sortOrder.orderBy == 'currentCommunityValue'">
 					ORDER BY actions_remaining
+				</when>
+				<when test="page.sortOrder.orderBy == 'sepruk'">
+					ORDER BY sepruk
 				</when>
 			</choose>
 		</if>

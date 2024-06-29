@@ -9,6 +9,7 @@ import com.arenim.project.translator.springboot.service.paging.PaginationCriteri
 import com.arenim.project.translator.springboot.service.rc.ReturnCode;
 import com.arenim.project.translator.springboot.service.rc.SuccessReponse;
 import com.arenim.project.translator.springboot.service.rc.exception.InvalidAdministratorException;
+import com.arenim.project.translator.springboot.service.rc.exception.KeyAlreadyExistException;
 import org.springframework.http.ResponseEntity;
 import org.springframework.security.core.context.SecurityContextHolder;
 
@@ -67,7 +68,7 @@ public class CommunityService implements CommunityApiDelegate {
 	public ResponseEntity<CreateCommunityResponse> createCommunity(CreateCommunityRequest request) throws Exception {
 		var isLicenseValid = communityDao.checkLicenseValidOrNot(request.getIdentifier());
 		if(!isLicenseValid){
-			throw new InvalidAdministratorException("Nincs ilyen license");
+			throw new KeyAlreadyExistException("Nincs ilyen license");
 		}
 		var admin = (AdminSessionDO) SecurityContextHolder.getContext().getAuthentication().getDetails();
 		var adminUsername = admin.getAdmin().getUsername();
