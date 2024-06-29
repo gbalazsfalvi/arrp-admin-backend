@@ -15,4 +15,6 @@ public interface CommunityDaoMapper {
 	List<CommunityDO> page(@Param("page") PagedRequest pageRequest,@Param("ids") List<String> ids);
 
 	Long count(@Param("param") PageCommunitySearchDO searchParams);
+
+	void delete(@Param("identifier") String identifier);
 }

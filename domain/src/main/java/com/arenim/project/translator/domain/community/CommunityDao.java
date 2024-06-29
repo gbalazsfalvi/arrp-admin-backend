@@ -7,4 +7,5 @@ public interface CommunityDao {
 
 	PagedData<CommunityDO> page(PagedRequest pageCriteria, PageCommunitySearchDO searchCriteria);
 
+	void delete(String identifier);
 }

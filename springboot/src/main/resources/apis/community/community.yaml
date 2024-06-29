@@ -23,6 +23,24 @@ paths:
             application/json:
               schema:
                 $ref: '#/components/schemas/PageCommunityResponse'
+  /community/delete:
+    post:
+      description: 'Community delete'
+      tags:
+        - community-controller
+      operationId: deleteCommunity
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/DeleteCommunityRequest'
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/DeleteCommunityResponse'
 components:
   schemas:
     PageCommunityRequest:
@@ -66,6 +84,14 @@ components:
               description: Return total records by search rules
               type: integer
               format: int64
+    DeleteCommunityRequest:
+      type: object
+      properties:
+        identifier:
+          type: string
+    DeleteCommunityResponse:
+      oneOf:
+        - $ref: '../common/common.yaml#/components/schemas/ResponseBase'
     CommunityDTO:
       type: object
       properties:

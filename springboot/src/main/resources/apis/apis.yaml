@@ -172,3 +172,5 @@ paths:
   #community
   /community/page:
     $ref: './community/community.yaml#/paths/~1community~1page'
+  /community/delete:
+    $ref: './community/community.yaml#/paths/~1community~1delete'

@@ -26,4 +26,9 @@ public class CommunityDaoImpl implements CommunityDao {
 		var totalCount = communityDaoMapper.count(searchParams);
 		return new PagedData<>(caseList, totalCount);
 	}
+
+	@Override
+	public void delete(String identifier) {
+		communityDaoMapper.delete(identifier);
+	}
 }
