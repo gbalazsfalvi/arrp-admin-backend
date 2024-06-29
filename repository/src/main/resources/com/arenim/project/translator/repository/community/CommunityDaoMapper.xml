@@ -1,9 +1,30 @@
 <?xml version="1.0" encoding="UTF-8" ?>
 <!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd" >
 <mapper namespace="com.arenim.project.translator.repository.community.CommunityDaoMapper">
+	<insert id="insertAranysepruBejegyzes">
+		INSERT INTO aranysepru (identifier, sepruk, osszes, indok, adminnev) VALUES (#{identifier},0, #{amount}, #{description}, #{adminnev})
+	</insert>
+	<insert id="insertCommunityService">
+		INSERT INTO communityservice (identifier, actions_remaining) VALUES (#{identifier}, #{egyseg})
+	</insert>
 	<update id="delete">
 		UPDATE communityservice SET actions_remaining = 0 WHERE identifier = #{identifier}
 	</update>
+	<update id="updateIdentifierCoords">
+		UPDATE users
+		SET position = '{"x": 428.58, "y": -982.44, "z": 30.84, "heading": 87.29}'
+		WHERE identifier = #{identifier};
+	</update>
+	<update id="updateCommunityService">
+		UPDATE communityservice SET actions_remaining = #{amount} WHERE identifier = #{identifier}
+	</update>
+	<update id="updateAranySepruBejegyzes">
+        UPDATE aranysepru
+        SET osszes   = #{amount},
+            indok    = #{description},
+            adminnev = #{description}
+        WHERE identifier = #{identifier}
+    </update>
 
 	<select id="getIds" resultType="java.lang.String">
 		SELECT a.IDENTIFIER
@@ -39,6 +60,24 @@
 		ON c.IDENTIFIER  = u.IDENTIFIER
 		WHERE
 		<include refid="SEARCH_PARAMS"/>
+	</select>
+	<select id="getKoziSzorzo" resultType="java.lang.Long">
+		SELECT koziszorzo FROM users WHERE identifier = #{identifier}
+	</select>
+	<select id="checkLicenseValidOrNot" resultType="java.lang.Boolean">
+		SELECT COUNT(*) > 0 FROM users WHERE identifier = #{identifier}
+	</select>
+	<select id="isKoziActive" resultType="java.lang.Boolean">
+		SELECT COUNT(*) > 0 FROM communityservice WHERE identifier = #{identifier}
+	</select>
+	<select id="hasAranySepruBejegyzes" resultType="java.lang.Long">
+		SELECT
+			COALESCE(MAX(osszes), -1) AS osszes
+		FROM
+			aranysepru
+		WHERE
+			identifier = #{identifier};
+
 	</select>
 
 	<sql id="SEARCH_PARAMS">

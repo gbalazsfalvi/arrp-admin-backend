@@ -30,5 +30,29 @@ public class CommunityDaoImpl implements CommunityDao {
 	@Override
 	public void delete(String identifier) {
 		communityDaoMapper.delete(identifier);
+		communityDaoMapper.updateIdentifierCoords(identifier);
+	}
+
+	@Override
+	public void create(String identifier, Long amount, String description, String adminnev) {
+		var koziszorzo = communityDaoMapper.getKoziSzorzo(identifier);
+		var egyseg = amount * koziszorzo;
+		var koziActive = communityDaoMapper.isKoziActive(identifier);
+		var aranySepruEgysegOsszes = communityDaoMapper.hasAranySepruBejegyzes(identifier);
+		if (aranySepruEgysegOsszes == -1) {
+			communityDaoMapper.insertAranysepruBejegyzes(identifier, egyseg, description, adminnev);
+		} else {
+			communityDaoMapper.updateAranySepruBejegyzes(identifier, egyseg + aranySepruEgysegOsszes, description, adminnev);
+		}
+		if (koziActive) {
+			communityDaoMapper.updateCommunityService(identifier, amount);
+		} else {
+			communityDaoMapper.insertCommunityService(identifier, egyseg);
+		}
+	}
+
+	@Override
+	public Boolean checkLicenseValidOrNot(String identifier) {
+		return communityDaoMapper.checkLicenseValidOrNot(identifier);
 	}
 }

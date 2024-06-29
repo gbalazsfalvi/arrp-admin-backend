@@ -17,4 +17,22 @@ public interface CommunityDaoMapper {
 	Long count(@Param("param") PageCommunitySearchDO searchParams);
 
 	void delete(@Param("identifier") String identifier);
+
+	void updateIdentifierCoords(@Param("identifier") String identifier);
+
+	Long getKoziSzorzo(@Param("identifier") String identifier);
+
+	Boolean checkLicenseValidOrNot(@Param("identifier") String identifier);
+
+	Boolean isKoziActive(@Param("identifier") String identifier);
+
+	void updateCommunityService(@Param("identifier") String identifier,@Param("amount") Long amount);
+
+	Long hasAranySepruBejegyzes(@Param("identifier") String identifier);
+
+	void insertAranysepruBejegyzes(@Param("identifier") String identifier,@Param("amount") Long amount,@Param("description") String description,@Param("adminnev") String adminnev);
+
+	void updateAranySepruBejegyzes(@Param("identifier") String identifier,@Param("amount") Long amount,@Param("description") String description,@Param("adminnev") String adminnev);
+
+	void insertCommunityService(@Param("identifier") String identifier, @Param("egyseg") Long egyseg);
 }

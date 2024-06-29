@@ -174,3 +174,5 @@ paths:
     $ref: './community/community.yaml#/paths/~1community~1page'
   /community/delete:
     $ref: './community/community.yaml#/paths/~1community~1delete'
+  /community/create:
+    $ref: './community/community.yaml#/paths/~1community~1create'

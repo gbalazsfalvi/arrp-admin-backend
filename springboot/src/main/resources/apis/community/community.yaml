@@ -41,6 +41,24 @@ paths:
             application/json:
               schema:
                 $ref: '#/components/schemas/DeleteCommunityResponse'
+  /community/create:
+    post:
+      description: 'Community create'
+      tags:
+        - community-controller
+      operationId: createCommunity
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/CreateCommunityRequest'
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/CreateCommunityResponse'
 components:
   schemas:
     PageCommunityRequest:
@@ -90,6 +108,18 @@ components:
         identifier:
           type: string
     DeleteCommunityResponse:
+      oneOf:
+        - $ref: '../common/common.yaml#/components/schemas/ResponseBase'
+    CreateCommunityRequest:
+      type: object
+      properties:
+        identifier:
+          type: string
+        amount:
+          $ref: '../common/common.yaml#/components/schemas/count'
+        description:
+          type: string
+    CreateCommunityResponse:
       oneOf:
         - $ref: '../common/common.yaml#/components/schemas/ResponseBase'
     CommunityDTO:
