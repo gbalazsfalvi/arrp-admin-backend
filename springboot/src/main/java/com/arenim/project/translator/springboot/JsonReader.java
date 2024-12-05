@@ -3,6 +3,7 @@ package com.arenim.project.translator.springboot;
 import java.io.*;
 import java.net.URL;
 import java.nio.charset.Charset;
+import java.nio.charset.StandardCharsets;
 import java.util.HashMap;
 import java.util.Scanner;
 
@@ -33,15 +34,13 @@ public class JsonReader {
 	}
 
 	public static void main(String[] args) throws IOException, JSONException {
-
-		Scanner scanner = new Scanner(new FileReader("springboot/src/main/java/com/arenim/project/translator/springboot/carnames.csv"));
-
-		HashMap<String,String> map = new HashMap<String,String>();
+		InputStream inputStream = new URL("https://media.example.com/benton/carnames.csv").openStream();
+		Scanner scanner = new Scanner(new InputStreamReader(inputStream, StandardCharsets.UTF_8));
+		HashMap<String, String> map = new HashMap<>();
 
 		while (scanner.hasNextLine()) {
 			String[] columns = scanner.nextLine().split(";");
-
-			map.put(columns[0],columns[1]);
+			map.put(columns[0], columns[1]);
 		}
 
 		System.out.println(map.get("689090322"));

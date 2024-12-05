@@ -11,8 +11,10 @@ import org.springframework.http.ResponseEntity;
 import org.springframework.security.core.context.SecurityContextHolder;
 
 import java.awt.*;
-import java.io.FileNotFoundException;
-import java.io.FileReader;
+import java.io.*;
+import java.net.MalformedURLException;
+import java.net.URL;
+import java.nio.charset.StandardCharsets;
 import java.util.HashMap;
 import java.util.Scanner;
 import java.util.stream.Collectors;
@@ -109,9 +111,9 @@ public class CarsService implements CarsApiDelegate {
 		return ResponseEntity.ok(SuccessReponse.newSuccessResponse(ChangePlateResponse.class));
 	}
 
-	private HashMap<String, String> GetCarNamesFromFile() throws FileNotFoundException {
-		Scanner scanner = new Scanner(new FileReader("/home/aradmin/americanadmin/springboot/src/main/java/com/arenim/project/translator/springboot/carnames.csv"));
-
+	private HashMap<String, String> GetCarNamesFromFile() throws IOException {
+		InputStream inputStream = new URL("https://media.example.com/benton/carnames.csv").openStream();
+		Scanner scanner = new Scanner(new InputStreamReader(inputStream, StandardCharsets.UTF_8));
 		HashMap<String, String> map = new HashMap<String, String>();
 
 		while (scanner.hasNextLine()) {
