@@ -1,0 +1,158 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd" >
+<mapper namespace="hu.balazsfalvi.arrp.admin.repository.duty.DutyDaoMapper">
+	<insert id="create">
+		INSERT INTO admin_duty (identifier,
+		                        minutes,
+		                        savedate,
+		                        name)
+		VALUES (#{dutyDO.identifier},
+				#{dutyDO.minutes},
+				UNIX_TIMESTAMP(#{dutyDO.savedate}),
+				#{dutyDO.name})
+	</insert>
+
+	<select id="page" resultMap="dutyMap">
+		SELECT *,FROM_UNIXTIME(savedate) as converteddate FROM  admin_duty a
+		WHERE
+		<include refid="SEARCH_PARAMS"/>
+		<include refid="SORT"/>
+		LIMIT ${page.pageNumber * page.pageSize},#{page.pageSize}
+	</select>
+	<select id="count" resultType="java.lang.Long">
+		SELECT COUNT(*)
+		FROM admin_duty a
+		WHERE
+		<include refid="SEARCH_PARAMS"/>
+	</select>
+	<select id="getAll" resultMap="dutyStatMap">
+		SELECT identifier,name,SUM(minutes) as minutes,CAST(FROM_UNIXTIME(savedate) as date ) as date
+		FROM `admin_duty` WHERE ((ROUND(UNIX_TIMESTAMP(NOW())) - 5184000) &lt; `savedate`) GROUP BY identifier, date
+		ORDER BY `date` DESC
+	</select>
+    <select id="pageReports" resultMap="reportMap">
+		SELECT *,FROM_UNIXTIME(savedate) as converteddate FROM  admin_reports a
+		WHERE
+		<include refid="SEARCH_PARAMS_REPORTS"/>
+		<include refid="SORT_REPORTS"/>
+		LIMIT ${page.pageNumber * page.pageSize},#{page.pageSize}
+	</select>
+	<select id="countReports" resultType="java.lang.Long">
+		SELECT COUNT(*)
+		FROM admin_reports a
+		WHERE
+		<include refid="SEARCH_PARAMS_REPORTS"/>
+	</select>
+	<select id="getAllReports" resultMap="reportStatMap">
+		SELECT identifier,name,SUM(count) as count,CAST(FROM_UNIXTIME(savedate) as date ) as date
+		FROM `admin_reports` WHERE ((ROUND(UNIX_TIMESTAMP(NOW())) - 5184000) &lt; `savedate`) GROUP BY identifier, date
+		ORDER BY `date` DESC
+	</select>
+
+	<sql id="SEARCH_PARAMS_REPORTS">
+		1=1
+		<if test="param != null and param.identifier != null">
+			AND a.identifier LIKE CONCAT('%',#{param.identifier},'%')
+		</if>
+		<if test="param != null and param.name != null">
+			AND a.name LIKE CONCAT('%',#{param.name},'%')
+		</if>
+		<if test="param != null and param.count != null">
+			AND a.count LIKE CONCAT('%',#{param.count},'%')
+		</if>
+		<if test="param != null and param.fromDate != null">
+			AND converteddate >= #{param.FromDate}
+		</if>
+		<if test="param != null and param.toDate != null">
+			AND converteddate &lt;= #{param.FromDate}
+		</if>
+	</sql>
+
+	<sql id="SORT_REPORTS">
+		<if test="page != null and page.sortOrder != null and page.sortOrder.orderBy != null">
+			<choose>
+				<when test="page.sortOrder.orderBy == 'identifier'">
+					ORDER BY a.identifier
+				</when>
+				<when test="page.sortOrder.orderBy == 'name'">
+					ORDER BY a.name
+				</when>
+				<when test="page.sortOrder.orderBy == 'date'">
+					ORDER BY converteddate
+				</when>
+			</choose>
+		</if>
+		<if test="page.sortOrder.orderBy == 'identifier' or page.sortOrder.orderBy == 'name' or page.sortOrder.orderBy == 'date'">
+			<choose>
+				<when test="page.sortOrder.direction == 'asc' or page.sortOrder.direction == 'ASC'">ASC</when>
+				<when test="page.sortOrder.direction == 'desc' or page.sortOrder.direction == 'DESC'">DESC</when>
+			</choose>
+		</if>
+	</sql>
+
+	<sql id="SEARCH_PARAMS">
+		1=1
+		<if test="param != null and param.identifier != null">
+			AND a.identifier LIKE CONCAT('%',#{param.identifier},'%')
+		</if>
+		<if test="param != null and param.name != null">
+			AND a.name LIKE CONCAT('%',#{param.name},'%')
+		</if>
+		<if test="param != null and param.minutes != null">
+			AND a.minutes LIKE CONCAT('%',#{param.minutes},'%')
+		</if>
+		<if test="param != null and param.fromDate != null">
+			AND converteddate >= #{param.FromDate}
+		</if>
+		<if test="param != null and param.toDate != null">
+			AND converteddate &lt;= #{param.FromDate}
+		</if>
+	</sql>
+
+	<sql id="SORT">
+		<if test="page != null and page.sortOrder != null and page.sortOrder.orderBy != null">
+			<choose>
+				<when test="page.sortOrder.orderBy == 'identifier'">
+					ORDER BY a.identifier
+				</when>
+				<when test="page.sortOrder.orderBy == 'name'">
+					ORDER BY a.name
+				</when>
+				<when test="page.sortOrder.orderBy == 'date'">
+					ORDER BY converteddate
+				</when>
+			</choose>
+		</if>
+		<if test="page.sortOrder.orderBy == 'identifier' or page.sortOrder.orderBy == 'name' or page.sortOrder.orderBy == 'date'">
+			<choose>
+				<when test="page.sortOrder.direction == 'asc' or page.sortOrder.direction == 'ASC'">ASC</when>
+				<when test="page.sortOrder.direction == 'desc' or page.sortOrder.direction == 'DESC'">DESC</when>
+			</choose>
+		</if>
+	</sql>
+	<resultMap id="dutyMap" type="hu.balazsfalvi.arrp.admin.domain.duty.DutyDO">
+		<id property="identifier" column="identifier"/>
+		<result property="name" column="name"/>
+		<result property="minutes" column="minutes"/>
+		<result property="savedate" column="converteddate"/>
+	</resultMap>
+	<resultMap id="dutyStatMap" type="hu.balazsfalvi.arrp.admin.domain.duty.DutyStatDO">
+		<id property="identifier" column="identifier"/>
+		<result property="name" column="name"/>
+		<result property="minutes" column="minutes"/>
+		<result property="date" column="date"/>
+	</resultMap>
+
+	<resultMap id="reportMap" type="hu.balazsfalvi.arrp.admin.domain.duty.ReportsDO">
+		<id property="identifier" column="identifier"/>
+		<result property="name" column="name"/>
+		<result property="count" column="count"/>
+		<result property="savedate" column="converteddate"/>
+	</resultMap>
+	<resultMap id="reportStatMap" type="hu.balazsfalvi.arrp.admin.domain.duty.ReportsStatDO">
+		<id property="identifier" column="identifier"/>
+		<result property="name" column="name"/>
+		<result property="count" column="count"/>
+		<result property="date" column="date"/>
+	</resultMap>
+</mapper>

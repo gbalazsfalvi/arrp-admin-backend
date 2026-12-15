@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE configuration PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-config.dtd">
+
+<configuration>
+	<mappers>
+		<mapper class="hu.balazsfalvi.arrp.admin.repository.admin.AdminDaoMapper"/>
+		<mapper class="hu.balazsfalvi.arrp.admin.repository.auth.AdminSessionDaoMapper"/>
+		<mapper class="hu.balazsfalvi.arrp.admin.repository.user.UserDaoMapper"/>
+		<mapper class="hu.balazsfalvi.arrp.admin.repository.banlist.BanListDaoMapper"/>
+		<mapper class="hu.balazsfalvi.arrp.admin.repository.jobs.JobDaoMapper"/>
+		<mapper class="hu.balazsfalvi.arrp.admin.repository.jobgrades.JobGradesDaoMapper"/>
+		<mapper class="hu.balazsfalvi.arrp.admin.repository.cars.CarDaoMapper"/>
+		<mapper class="hu.balazsfalvi.arrp.admin.repository.bank.BankDaoMapper"/>
+		<mapper class="hu.balazsfalvi.arrp.admin.repository.inventory.InventoryDaoMapper"/>
+		<mapper class="hu.balazsfalvi.arrp.admin.repository.duty.DutyDaoMapper"/>
+		<mapper class="hu.balazsfalvi.arrp.admin.repository.carshop.CarShopDaoMapper"/>
+		<mapper class="hu.balazsfalvi.arrp.admin.repository.community.CommunityDaoMapper"/>
+
+	</mappers>
+</configuration>

@@ -4,8 +4,8 @@
 		 xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 http://maven.apache.org/xsd/maven-4.0.0.xsd">
 	<modelVersion>4.0.0</modelVersion>
 
-	<groupId>com.arenim.project.translator</groupId>
-	<artifactId>translator</artifactId>
+	<groupId>hu.balazsfalvi.arrp.admin</groupId>
+	<artifactId>arrp-admin</artifactId>
 	<packaging>pom</packaging>
 	<version>0-SNAPSHOT</version>
 	<modules>
@@ -28,13 +28,13 @@
 
 		<dependencies>
 			<dependency>
-				<groupId>com.arenim.project.translator</groupId>
-				<artifactId>translator-repository</artifactId>
+				<groupId>hu.balazsfalvi.arrp.admin</groupId>
+				<artifactId>arrp-admin-repository</artifactId>
 				<version>${project.version}</version>
 			</dependency>
 			<dependency>
-				<groupId>com.arenim.project.translator</groupId>
-				<artifactId>translator-domain</artifactId>
+				<groupId>hu.balazsfalvi.arrp.admin</groupId>
+				<artifactId>arrp-admin-domain</artifactId>
 				<version>${project.version}</version>
 			</dependency>
 			<dependency>
@@ -166,10 +166,10 @@
 						<skip>${jib.skip}</skip>
 						<container>
 							<jvmFlags>-Dfile.encoding=UTF-8</jvmFlags>
-							<mainClass>com.arenim.project.translator.springboot.TranslatorApplication</mainClass>
+							<mainClass>hu.balazsfalvi.arrp.admin.springboot.TranslatorApplication</mainClass>
 						</container>
 						<to>
-							<image>registry.example.com/translator/translator-backend</image>
+							<image>registry.example.com/arrp/arrp-admin-backend</image>
 							<tags>
 								<tag>${build.version}</tag>
 							</tags>

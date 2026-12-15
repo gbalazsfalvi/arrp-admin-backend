@@ -1,0 +1,162 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd" >
+<mapper namespace="hu.balazsfalvi.arrp.admin.repository.community.CommunityDaoMapper">
+	<insert id="insertAranysepruBejegyzes">
+		INSERT INTO aranysepru (identifier, sepruk, osszes, indok, adminnev) VALUES (#{identifier},0, #{amount}, #{description}, #{adminnev})
+	</insert>
+	<insert id="insertCommunityService">
+		INSERT INTO communityservice (identifier, actions_remaining) VALUES (#{identifier}, #{egyseg})
+	</insert>
+	<update id="delete">
+		UPDATE communityservice SET actions_remaining = 0 WHERE identifier = #{identifier}
+	</update>
+	<update id="updateIdentifierCoords">
+		UPDATE users
+		SET position = '{"x": 428.58, "y": -982.44, "z": 30.84, "heading": 87.29}'
+		WHERE identifier = #{identifier};
+	</update>
+	<update id="updateCommunityService">
+		UPDATE communityservice SET actions_remaining = #{amount} WHERE identifier = #{identifier}
+	</update>
+	<update id="updateAranySepruBejegyzes">
+        UPDATE aranysepru
+        SET osszes   = #{amount},
+            indok    = #{description},
+            adminnev = #{adminnev}
+        WHERE identifier = #{identifier}
+    </update>
+
+	<select id="getIds" resultType="java.lang.String">
+		SELECT a.IDENTIFIER
+		FROM aranysepru a
+		LEFT OUTER JOIN communityservice c
+		ON c.IDENTIFIER = a.IDENTIFIER COLLATE utf8mb4_hungarian_ci
+		LEFT OUTER JOIN users u
+		ON c.IDENTIFIER  = u.IDENTIFIER
+		WHERE
+		<include refid="SEARCH_PARAMS"/>
+		<include refid="SORT"/>
+		<if test="page.pageNumber!=null and page.pageSize!=null">
+			LIMIT ${page.pageNumber * page.pageSize},#{page.pageSize}
+		</if>
+	</select>
+	<select id="page" resultMap="communityMap">
+		SELECT a.*, c.*, u.koziszorzo, u.firstname, u.lastname
+		FROM aranysepru a
+		LEFT OUTER JOIN communityservice c
+		ON c.IDENTIFIER = a.IDENTIFIER COLLATE utf8mb4_hungarian_ci
+		LEFT OUTER JOIN users u
+		ON a.IDENTIFIER COLLATE utf8mb4_hungarian_ci  = u.IDENTIFIER
+		WHERE a.IDENTIFIER IN
+		<foreach collection="ids" open="(" item="id" separator="," close=")">#{id}</foreach>
+		<include refid="SORT"/>
+	</select>
+	<select id="count" resultType="java.lang.Long">
+		SELECT COUNT(*)
+		FROM aranysepru a
+		LEFT OUTER JOIN communityservice c
+		ON c.IDENTIFIER  = a.IDENTIFIER COLLATE utf8mb4_hungarian_ci
+		LEFT OUTER JOIN users u
+		ON c.IDENTIFIER  = u.IDENTIFIER
+		WHERE
+		<include refid="SEARCH_PARAMS"/>
+	</select>
+	<select id="getKoziSzorzo" resultType="java.lang.Long">
+		SELECT koziszorzo FROM users WHERE identifier = #{identifier}
+	</select>
+	<select id="checkLicenseValidOrNot" resultType="java.lang.Boolean">
+		SELECT COUNT(*) > 0 FROM users WHERE identifier = #{identifier}
+	</select>
+	<select id="isKoziActive" resultType="java.lang.Boolean">
+		SELECT COUNT(*) > 0 FROM communityservice WHERE identifier = #{identifier}
+	</select>
+	<select id="hasAranySepruBejegyzes" resultType="java.lang.Long">
+		SELECT
+			COALESCE(MAX(osszes), -1) AS osszes
+		FROM
+			aranysepru
+		WHERE
+			identifier = #{identifier};
+
+	</select>
+
+	<sql id="SEARCH_PARAMS">
+		1=1
+		<if test="param != null and param.value != null">
+			AND a.identifier LIKE CONCAT('%',#{param.value},'%')
+		</if>
+		<if test="param != null and param.identifier != null">
+			AND a.identifier LIKE CONCAT('%',#{param.identifier},'%')
+		</if>
+		<if test="param != null and param.lastAdmin != null">
+			AND adminnev LIKE CONCAT('%',#{param.lastAdmin},'%')
+		</if>
+		<if test="param != null and param.lastMessage != null">
+			AND indok LIKE CONCAT('%',#{param.lastMessage},'%')
+		</if>
+		<if test="param != null and param.onlyActive != null">
+			AND actions_remaining > 0
+		</if>
+		<if test="param != null and param.onlyNewData != null and param.onlyNewData == true">
+			AND adminnev NOT LIKE ''
+		</if>
+	</sql>
+
+	<sql id="SORT">
+		<if test="page != null and page.sortOrder != null and page.sortOrder.orderBy != null">
+			<choose>
+				<when test="page.sortOrder.orderBy == 'identifier'">
+					ORDER BY a.identifier
+				</when>
+				<when test="page.sortOrder.orderBy == 'name'">
+					ORDER BY `name`
+				</when>
+				<when test="page.sortOrder.orderBy == 'adminnev'">
+					ORDER BY adminnev
+				</when>
+				<when test="page.sortOrder.orderBy == 'koziszorzo'">
+					ORDER BY koziszorzo
+				</when>
+				<when test="page.sortOrder.orderBy == 'lastMessage'">
+					ORDER BY indok
+				</when>
+				<when test="page.sortOrder.orderBy == 'version'">
+					ORDER BY version
+				</when>
+				<when test="page.sortOrder.orderBy == 'name'">
+					ORDER BY firstname
+				</when>
+				<when test="page.sortOrder.orderBy == 'totalCommunityValue'">
+					ORDER BY osszes
+				</when>
+				<when test="page.sortOrder.orderBy == 'currentCommunityValue'">
+					ORDER BY actions_remaining
+				</when>
+				<when test="page.sortOrder.orderBy == 'sepruk'">
+					ORDER BY sepruk
+				</when>
+			</choose>
+		</if>
+
+			<choose>
+				<when test="page.sortOrder.direction == 'asc' or page.sortOrder.direction == 'ASC'">ASC</when>
+				<when test="page.sortOrder.direction == 'desc' or page.sortOrder.direction == 'DESC'">DESC</when>
+			</choose>
+
+	</sql>
+
+    <resultMap id="communityMap" type="hu.balazsfalvi.arrp.admin.domain.community.CommunityDO">
+		<id property="identifier" column="identifier"/>
+		<result property="name" column="name"/>
+		<result property="currentCommunityValue" column="actions_remaining"/>
+		<result property="totalCommunityValue" column="osszes"/>
+		<result property="sepruk" column="sepruk"/>
+		<result property="lastMessage" column="indok"/>
+		<result property="lastAdmin" column="adminnev"/>
+		<result property="typeOfCommunityWork" column="version"/>
+		<result property="firstName" column="firstname"/>
+		<result property="lastName" column="lastname"/>
+		<result property="koziszorzo" column="koziszorzo"/>
+
+	</resultMap>
+</mapper>
